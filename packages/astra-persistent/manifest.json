@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "slug": "astra-persistent",
+  "title": "SkyRush",
+  "blurb": "Six sections of Meridian Heights, seven checkpoints; a clean sprint takes about 72 s.",
+  "model": {
+    "family": "GPT-6.3-Astra",
+    "id": "gpt-6.3-astra",
+    "provider": "codex",
+    "effort": "persistent"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-11T22:17:45.607Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "skyrush.meridian.v1"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Stands at the 01 takeoff marker; sprinting reaches the first red barrier with a Hold E to vault prompt. Its own test suite passes."
+  },
+  "fixRounds": [],
+  "notes": "Run by the user in Codex's persistent mode for about an hour, outside the bench harness, and supplied as a zip; not seeded by new-run.mjs, so the brief it was given isn't verified."
+}

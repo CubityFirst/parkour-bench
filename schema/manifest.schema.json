@@ -16,7 +16,7 @@
         "family": { "type": "string", "minLength": 1 },
         "id": { "type": "string", "minLength": 1 },
         "provider": { "type": "string", "minLength": 1 },
-        "effort": { "enum": ["low", "medium", "high", "xhigh", "max"] }
+        "effort": { "enum": ["low", "medium", "high", "xhigh", "max", "persistent", "default"] }
       }
     },
     "status": { "enum": ["complete", "partial", "failed"] },
