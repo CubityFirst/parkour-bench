@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f9fc">
+  <link rel="icon" type="image/svg+xml" href="/wing.svg">
+  <title>SkyRush — Rooftop Parkour</title>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+    <symbol id="shrink" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4"/></symbol>
+    <symbol id="gear" viewBox="0 0 24 24"><path d="m10 2-.7 2.6-2.1 1.2-2.6-.6-2 3.6 1.9 1.9v2.6l-1.9 1.9 2 3.6 2.6-.6 2.1 1.2.7 2.6h4l.7-2.6 2.1-1.2 2.6.6 2-3.6-1.9-1.9v-2.6l1.9-1.9-2-3.6-2.6.6-2.1-1.2L14 2z"/><circle cx="12" cy="12" r="3.25"/></symbol>
+    <symbol id="keys" viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="14" rx="2"/><path d="M5 9h.4m3 0h.4m3 0h.4m3 0h.4m3 0h.4M5 12h.4m3 0h.4m3 0h.4m3 0h.4m3 0h.4M8 15.5h8"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4 20 12 6 20z" fill="currentColor"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="arrows" viewBox="0 0 24 24"><path d="m4 5 7 7-7 7m9-14 7 7-7 7" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8"/><path d="M10 2h4m-2 0v4m7 1 1.5-1.5M12 14l3-4"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5.5-8 12-8 12s-8-6.5-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="m9 5-7 7 7 7m-7-7h19"/></symbol>
+    <symbol id="restart" viewBox="0 0 24 24"><path d="M3 10A9 9 0 1 1 5 18M3 4v6h6"/></symbol>
+    <symbol id="exit" viewBox="0 0 24 24"><path d="M11 4H3v16h8m-2-8h12m-5-5 5 5-5 5"/></symbol>
+    <symbol id="pauseIcon" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4" stroke-linecap="square"/></symbol>
+  </svg>
+  <canvas id="world" aria-label="SkyRush rooftop parkour course"></canvas>
+  <div id="fx" aria-hidden="true"></div>
+  <main id="menu">
+    <header>
+      <div id="brand"><img src="/wing.svg" alt="">Rooftop parkour</div>
+      <nav>
+        <button class="icon" id="audio" aria-label="Mute sound"><svg><use href="#sound"/></svg></button>
+        <button class="icon" id="fullscreen" aria-label="Enter fullscreen"><svg><use href="#expand"/></svg></button>
+      </nav>
+    </header>
+    <div class="stack">
+      <section id="home">
+        <h1 aria-label="SkyRush"><span>SKY</span><em>RUSH</em></h1>
+        <div class="location"><svg><use href="#pin"/></svg> Meridian City <i></i> 6 sectors <i></i> 735 m</div>
+        <div class="actions">
+          <button data-action="start" class="primary"><svg><use href="#play"/></svg>Start run<svg><use href="#arrows"/></svg></button>
+          <button data-action="controls"><svg><use href="#keys"/></svg>Controls<svg><use href="#next"/></svg></button>
+          <button data-action="settings"><svg><use href="#gear"/></svg>Settings<svg><use href="#next"/></svg></button>
+        </div>
+      </section>
+      <section id="pause" hidden>
+        <h2>Paused</h2>
+        <div id="pause-place" class="location"></div>
+        <div class="actions">
+          <button data-action="resume" class="primary"><svg><use href="#play"/></svg>Resume<svg><use href="#arrows"/></svg></button>
+          <button data-action="restart"><svg><use href="#restart"/></svg>Restart run</button>
+          <button data-action="controls"><svg><use href="#keys"/></svg>Controls<svg><use href="#next"/></svg></button>
+          <button data-action="settings"><svg><use href="#gear"/></svg>Settings<svg><use href="#next"/></svg></button>
+          <button data-action="menu"><svg><use href="#exit"/></svg>Main menu</button>
+        </div>
+      </section>
+      <section id="controls" hidden>
+        <h2>Controls</h2>
+        <dl>
+          <div><dt>Move</dt><dd><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dd></div>
+          <div><dt>Look around</dt><dd><kbd>Mouse</kbd></dd></div>
+          <div><dt>Sprint</dt><dd><kbd>Shift</kbd></dd></div>
+          <div><dt>Jump <small>Hold for height</small></dt><dd><kbd>Space</kbd></dd></div>
+          <div><dt>Slide</dt><dd><kbd>Ctrl</kbd> or <kbd>C</kbd></dd></div>
+          <div><dt>Vault / climb</dt><dd><kbd>E</kbd></dd></div>
+          <div><dt>Retry checkpoint</dt><dd><kbd>R</kbd></dd></div>
+          <div><dt>Pause</dt><dd><kbd>Esc</kbd></dd></div>
+        </dl>
+        <p>Sprint and jump alongside a red wall to run across it. Keep moving forward or jump again to push off.</p>
+        <button class="back" data-action="back"><svg><use href="#back"/></svg>Back</button>
+      </section>
+      <section id="settings" hidden>
+        <h2>Settings</h2>
+        <div class="sliders">
+          <label for="sense">Mouse sensitivity <output id="sense-value"></output></label>
+          <input type="range" id="sense" min="20" max="240" step="5" value="100">
+          <label for="volume">Sound volume <output id="volume-value"></output></label>
+          <input type="range" id="volume" min="0" max="100" step="5" value="65">
+          <label for="reduce">Reduce camera motion <input type="checkbox" id="reduce"></label>
+        </div>
+        <button class="back" data-action="back"><svg><use href="#back"/></svg>Back</button>
+      </section>
+      <section id="finish" hidden>
+        <div id="medal" class="location"></div>
+        <h2>Level <em>complete</em></h2>
+        <div class="scores">
+          <div>Run time <strong id="time-final"></strong></div>
+          <div>Best time <strong class="record"></strong></div>
+        </div>
+        <div class="actions">
+          <button data-action="start" class="primary"><svg><use href="#restart"/></svg>Restart<svg><use href="#arrows"/></svg></button>
+          <button data-action="menu"><svg><use href="#exit"/></svg>Main menu</button>
+        </div>
+      </section>
+    </div>
+    <footer><svg><use href="#clock"/></svg><span>Best time</span><b class="record">--:--.--</b></footer>
+  </main>
+  <div id="hud" hidden>
+    <div id="split">
+      <div id="timer"><svg><use href="#clock"/></svg><span id="time">00:00.00</span></div>
+      <div id="section"><b id="section-index">01 / 06</b><span id="section-name">First light</span></div>
+      <div id="progress"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div id="pause-key"><kbd>Esc</kbd><svg><use href="#pauseIcon"/></svg></div>
+    <div id="reticle"></div>
+    <div id="toast" aria-live="polite"></div>
+    <div id="hint"></div>
+    <div id="velocity"><div><b id="speed">00</b> km/h</div><div id="meter"></div></div>
+    <div id="lock-help" hidden>Drag to look around</div>
+  </div>
+  <div id="loading"><img src="/wing.svg" alt="">Loading course</div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
