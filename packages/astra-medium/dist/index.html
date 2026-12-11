@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Skybreak — Central Heights</title>
+    <script type="module" crossorigin src="./assets/index-7Qo811iC.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-DUY82la7.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-CJGk_m71.css">
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <div id="hud" hidden>
+      <div id="timing"><small id="section"></small><b id="clock"></b></div>
+      <div id="dot"></div>
+      <div id="notice"></div>
+      <div id="hint"></div>
+      <div id="speed"></div>
+      <div id="track"><div id="progress"></div></div>
+    </div>
+    <main>
+      <div id="brand">
+        <svg width="46" height="29" viewBox="0 0 46 29" fill="currentColor">
+          <path d="M0 28 16 1h8L8 28zm13 0L29 1h8L21 28zm13 0 11-18h8L34 28z" />
+        </svg>
+        URBAN PARKOUR
+      </div>
+      <div id="panel">
+        <h1>SKY<span>BREAK</span></h1>
+        <div id="route"><i></i> CENTRAL HEIGHTS <em>/</em> 620 M</div>
+        <div id="results"></div>
+        <button id="play">
+          <span>Start game</span
+          ><svg
+            width="29"
+            height="22"
+            viewBox="0 0 29 22"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+          >
+            <path d="M0 11h26M16 1l10 10-10 10" />
+          </svg>
+        </button>
+        <button id="controls">
+          Controls
+          <svg
+            width="26"
+            height="18"
+            viewBox="0 0 26 18"
+            stroke="currentColor"
+            fill="none"
+            stroke-width="1.5"
+          >
+            <rect x="1" y="1" width="24" height="16" rx="2" />
+            <path
+              d="M4 6h2m2 0h2m2 0h2m2 0h2m2 0h2M4 9h2m2 0h2m2 0h2m2 0h2m2 0h2M8 13h10"
+            />
+          </svg>
+        </button>
+        <div id="settings">
+          <label
+            >Mouse sensitivity <output></output
+            ><input type="range" id="sens" min="20" max="200" value="100"
+          /></label>
+          <label
+            >Camera motion<select id="motion">
+              <option>Full</option>
+              <option>Reduced</option>
+            </select></label
+          >
+        </div>
+      </div>
+      <div id="help" hidden>
+        <h2>Controls</h2>
+        <dl></dl>
+        <p>
+          Follow red markings to the finish. Hold jump for distance. Sprint and
+          jump alongside a red wall to run across it.
+        </p>
+        <button id="back">Back <span>←</span></button>
+      </div>
+      <footer>01 <b></b> 06 &nbsp; SECTORS</footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "slug": "astra-medium",
+  "title": "Skybreak",
+  "blurb": "620 m through Central Heights in six sections; route bot finishes in 66.5 s.",
+  "model": {
+    "family": "GPT-6.3-Astra",
+    "id": "gpt-6.3-astra",
+    "provider": "codex",
+    "effort": "medium"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-11T20:51:04.686Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "skyBest",
+    "skyMotion",
+    "skySens"
+  ],
+  "storageDirect": [
+    "skyBest",
+    "skyMotion",
+    "skySens"
+  ],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Stands on the start roof; sprinting reaches the first red barrier with a Hold E Vault prompt. Saves via direct localStorage properties (skyBest, skyMotion, skySens), which hub isolation can't namespace; no other package uses these keys."
+  },
+  "fixRounds": [],
+  "notes": ""
+}

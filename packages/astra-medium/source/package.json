@@ -1,0 +1,22 @@
+{
+  "name": "skybreak",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "tsx test.ts"
+  },
+  "dependencies": {
+    "three": "0.180.0",
+    "@fontsource/barlow-condensed": "^5.2.5",
+    "@fontsource/barlow": "^5.2.5"
+  },
+  "devDependencies": {
+    "@types/three": "^0.180.0",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "tsx": "^4.20.0"
+  }
+}
