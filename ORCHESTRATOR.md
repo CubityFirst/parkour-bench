@@ -36,6 +36,11 @@ substitute silently.
     workspace's Privacy settings.
   - "requires Global regions": the workspace's Privacy region setting.
   - "Insufficient account funds": pay-per-use credit is empty.
+  - Claude (2026-12-11): `claude-sonnet-5` fails at once with "403 model claude-sonnet-5 is
+    not available for this API key", and `claude-haiku-4-5` with "400 unknown provider for
+    model claude-haiku-4-5", although both are listed by `orchestrator_capabilities`.
+    `claude-opus-5` works. Start one test run before starting a batch on a Claude model
+    that has not been used before.
 - **Concurrency:** five OpenCode Go runs in parallel used up the Go usage cap in about
   20 minutes, so run **at most 2 Go jobs at once**. The Grok subscription (`grok`
   provider) hit "Grok usage limit reached" with 4 runs at once, and again with 4 in flight
