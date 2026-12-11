@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "slug": "sonnet5-low",
+  "title": "Rooftop Flow",
+  "blurb": "Six sections from tutorial to final sprint, with ducts, wall-run gaps and checkpoints.",
+  "model": {
+    "family": "Sonnet 5",
+    "id": "claude-sonnet-5",
+    "provider": "claudeAgent",
+    "effort": "low"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-11T23:29:10.228Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "rooftop-flow-best-time",
+    "rooftop-flow-settings"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "After fix round 1, stands on the start roof. Sprinting carries the player past the first red block; the view then holds still from 2 s to 5 s, so the run stops somewhere further along. Plain untextured blocks."
+  },
+  "fixRounds": [
+    {
+      "issue": "Camera spawns at or just under the start roof surface: roof seen edge-on at the horizon, sky visible below it, floor never visible while idle or sprinting.",
+      "at": "2026-12-11T23:27:06.478Z"
+    }
+  ],
+  "notes": ""
+}
