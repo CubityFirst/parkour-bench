@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "slug": "sonnet5-medium",
+  "title": "Rooftop Flow",
+  "blurb": "Six sections with a slide-duct gauntlet, wall-run gap and four checkpoints.",
+  "model": {
+    "family": "Sonnet 5",
+    "id": "claude-sonnet-5",
+    "provider": "claudeAgent",
+    "effort": "medium"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-11T23:38:24.650Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "rooftop-flow-best-time"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Keys are ignored until pointer lock, which headless Chrome denies, so headless sprint frames show no movement. With shoot.mjs --headed: stands on the start roof; sprinting climbs onto the first red block by 2 s and holds there. Large red-sleeved arms with white gloves at the bottom of the view."
+  },
+  "fixRounds": [],
+  "notes": ""
+}

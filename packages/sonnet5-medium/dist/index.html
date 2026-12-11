@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ROOFTOP FLOW</title>
+    <script type="module" crossorigin src="./assets/index-VRSy0AFp.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CUEJN6z6.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas"></canvas>
+
+      <div id="crosshair"></div>
+
+      <div id="hud" class="hidden">
+        <div id="hud-timer">00:00.00</div>
+        <div id="hud-checkpoint" class="hud-toast hidden">Checkpoint</div>
+        <div id="hud-hint" class="hud-toast-left"></div>
+      </div>
+
+      <div id="menu-screen" class="screen">
+        <div class="menu-panel">
+          <h1 class="title">ROOFTOP FLOW</h1>
+          <p class="subtitle">a first-person parkour run</p>
+          <button id="btn-start" class="btn btn-primary">START RUN</button>
+          <button id="btn-controls" class="btn">CONTROLS</button>
+          <div class="settings-row">
+            <label for="sensitivity">Mouse Sensitivity</label>
+            <input type="range" id="sensitivity" min="0.2" max="3" step="0.1" value="1" />
+          </div>
+          <div class="settings-row">
+            <label for="reduce-motion">Reduce Camera Motion</label>
+            <input type="checkbox" id="reduce-motion" />
+          </div>
+        </div>
+      </div>
+
+      <div id="controls-screen" class="screen hidden">
+        <div class="menu-panel">
+          <h2 class="title-sm">CONTROLS</h2>
+          <ul class="controls-list">
+            <li><span>WASD</span><span>Move</span></li>
+            <li><span>MOUSE</span><span>Look</span></li>
+            <li><span>SHIFT</span><span>Sprint</span></li>
+            <li><span>SPACE</span><span>Jump</span></li>
+            <li><span>CTRL / C</span><span>Slide</span></li>
+            <li><span>E</span><span>Vault / Interact</span></li>
+            <li><span>R</span><span>Restart at Checkpoint</span></li>
+            <li><span>ESC</span><span>Pause</span></li>
+          </ul>
+          <button id="btn-controls-back" class="btn btn-primary">BACK</button>
+        </div>
+      </div>
+
+      <div id="pause-screen" class="screen hidden">
+        <div class="menu-panel">
+          <h2 class="title-sm">PAUSED</h2>
+          <button id="btn-resume" class="btn btn-primary">RESUME</button>
+          <button id="btn-restart-checkpoint" class="btn">RESTART AT CHECKPOINT</button>
+          <button id="btn-quit" class="btn">QUIT TO MENU</button>
+        </div>
+      </div>
+
+      <div id="finish-screen" class="screen hidden">
+        <div class="menu-panel">
+          <h2 class="title-sm">LEVEL COMPLETE</h2>
+          <div class="finish-time" id="finish-time">00:00.00</div>
+          <div class="finish-best" id="finish-best">Best: --:--.--</div>
+          <button id="btn-restart" class="btn btn-primary">RESTART</button>
+          <button id="btn-finish-menu" class="btn">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

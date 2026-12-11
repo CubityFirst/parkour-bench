@@ -1,5 +1,7 @@
 // Drives a built game in headless Chrome and saves screenshots for the orchestrator to judge.
-//   node tools/shoot.mjs --url http://127.0.0.1:5173/ --out <dir> [--start "start|run"]
+//   node tools/shoot.mjs --url http://127.0.0.1:5173/ --out <dir> [--start "start|run"] [--headed]
+//   --headed opens a visible Chrome window. Headless Chrome denies pointer lock, so use it for games
+//   that ignore keys until the mouse is captured.
 // Frames: menu.png, idle-500/2000/5000.png (no input after Enter on the start button) and
 // sprint-2000/5000.png (W + Shift held). The game is started with the keyboard, not the mouse,
 // so no stray mouse movement turns the camera.
@@ -13,12 +15,12 @@ const SPRINT = [2000, 5000];
 // U+FFFD in visible text means a source file wasn't saved as UTF-8.
 const badChars = (page) => page.evaluate(() => (document.body.innerText.match(/�/g) ?? []).length);
 
-export async function shoot({ url, outDir, start = 'start|play|run' }) {
+export async function shoot({ url, outDir, start = 'start|play|run', headed = false }) {
   const { chromium } = await import('playwright-core');
   mkdirSync(outDir, { recursive: true });
   // System Chrome on the real GPU; headless SwiftShader is too slow for these scenes.
   const args = ['--enable-gpu', '--ignore-gpu-blocklist', ...(process.platform === 'win32' ? ['--use-angle=d3d11'] : [])];
-  const browser = await chromium.launch({ channel: 'chrome', headless: true, args });
+  const browser = await chromium.launch({ channel: 'chrome', headless: !headed, args });
   const result = { url, pageErrors: [], consoleErrors: [], replacementChars: 0, renderer: null, startButton: false, frames: [] };
   try {
     for (const [name, times, keys] of [['idle', IDLE, []], ['sprint', SPRINT, ['KeyW', 'ShiftLeft']]]) {
@@ -71,6 +73,6 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
     console.error('usage: node tools/shoot.mjs --url <url> --out <dir> [--start "<regex>"]');
     process.exit(1);
   }
-  const result = await shoot({ url: args.url, outDir: resolve(args.out), start: args.start });
+  const result = await shoot({ url: args.url, outDir: resolve(args.out), start: args.start, headed: args.headed === true || args.headed === 'true' });
   console.log(JSON.stringify(result, null, 2));
 }

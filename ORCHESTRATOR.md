@@ -115,6 +115,11 @@ Never stop a process that doesn't belong to a run you started.
      moved forward.
 
    An upside-down or "under the city" view means a spawn or collision bug.
+
+   If the idle and sprint frames are identical, check whether the game ignores keys until
+   the mouse is captured (`if (!this.locked) return` in its key handler). Headless Chrome
+   denies pointer lock, so re-run `tools/shoot.mjs` with `--headed`, which opens a visible
+   Chrome window, before reporting a bug.
 4. Record what you saw:
 
    ```bash
