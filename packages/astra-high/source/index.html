@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rooftop Rush</title>
+    <meta name="theme-color" content="#ee1230" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M11 4H20L10 28H1ZM23 4H32L22 28H13Z' fill='%23ed1230'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="arrows" viewBox="0 0 28 24">
+        <path d="m3 3 9 9-9 9m12-18 9 9-9 9" stroke-width="3.4" />
+      </symbol>
+      <symbol id="keyboard" viewBox="0 0 24 24">
+        <rect x="1" y="5" width="22" height="14" rx="2" />
+        <path d="M4 9h2m2 0h2m2 0h2m2 0h3M4 12h2m2 0h2m2 0h2m2 0h3M7 15h10" />
+      </symbol>
+      <symbol id="adjust" viewBox="0 0 24 24">
+        <path d="M2 7h4m5 0h11M2 17h11m5 0h4" />
+        <circle cx="8.5" cy="7" r="2.5" />
+        <circle cx="15.5" cy="17" r="2.5" />
+      </symbol>
+      <symbol id="speaker" viewBox="0 0 24 24">
+        <path d="M2 9h4l6-5v16l-6-5H2Zm13-1q4 4 0 8m3-11q7 7 0 14" />
+      </symbol>
+      <symbol id="mute" viewBox="0 0 24 24"><path d="M2 9h4l6-5v16l-6-5H2Zm14 0 6 6m-6 0 6-6" /></symbol>
+      <symbol id="pin" viewBox="0 0 24 24">
+        <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+        <circle cx="12" cy="10" r="2.5" />
+      </symbol>
+    </svg>
+    <main id="overlay">
+      <section id="menu">
+        <div class="eyebrow"><i></i> First-person parkour</div>
+        <h1>Rooftop<br /><em>Rush</em><span class="slashes"></span></h1>
+        <div class="actions">
+          <button id="start" class="primary">
+            <span>Start run</span><svg><use href="#arrows" /></svg>
+          </button>
+          <button data-to="controls">
+            <svg><use href="#keyboard" /></svg> Controls
+          </button>
+          <button data-to="settings">
+            <svg><use href="#adjust" /></svg> Settings
+          </button>
+        </div>
+      </section>
+      <section id="pause" hidden>
+        <div class="eyebrow"><i></i> Rooftop Rush</div>
+        <h2>Paused</h2>
+        <div class="actions">
+          <button id="resume" class="primary">
+            <span>Resume</span><svg><use href="#arrows" /></svg>
+          </button>
+          <button id="restart">Restart run</button>
+          <button data-to="controls">Controls</button>
+          <button data-to="settings">Settings</button>
+          <button data-to="menu">Main menu</button>
+        </div>
+      </section>
+      <section id="controls" hidden>
+        <div class="eyebrow"><i></i> Rooftop Rush</div>
+        <h2>Controls</h2>
+        <dl>
+          <div>
+            <dt>Move / Look</dt>
+            <dd>W A S D &nbsp; / &nbsp; Mouse</dd>
+          </div>
+          <div>
+            <dt>Sprint</dt>
+            <dd>Shift</dd>
+          </div>
+          <div>
+            <dt>Jump higher</dt>
+            <dd>Hold Space</dd>
+          </div>
+          <div>
+            <dt>Slide / Crouch</dt>
+            <dd>C or Ctrl</dd>
+          </div>
+          <div>
+            <dt>Vault / Climb</dt>
+            <dd>E</dd>
+          </div>
+          <div>
+            <dt>Wall run</dt>
+            <dd>Sprint + jump beside wall</dd>
+          </div>
+          <div>
+            <dt>Jump off wall</dt>
+            <dd>Space</dd>
+          </div>
+          <div>
+            <dt>Retry checkpoint</dt>
+            <dd>R</dd>
+          </div>
+          <div>
+            <dt>Pause</dt>
+            <dd>Esc</dd>
+          </div>
+        </dl>
+        <button class="back">← &nbsp; Back</button>
+      </section>
+      <section id="settings" hidden>
+        <div class="eyebrow"><i></i> Rooftop Rush</div>
+        <h2>Settings</h2>
+        <label>Mouse sensitivity <output id="value"></output></label>
+        <input
+          type="range"
+          id="sensitivity"
+          aria-label="Mouse sensitivity"
+          min="0.2"
+          max="2.5"
+          step="0.1"
+          value="1"
+        />
+        <label for="motion">Reduce camera motion <input type="checkbox" id="motion" /></label>
+        <label for="audio">Sound effects <input type="checkbox" id="audio" checked /></label>
+        <button class="back">← &nbsp; Back</button>
+      </section>
+      <section id="finish" hidden>
+        <div class="eyebrow"><i></i> Meridian City</div>
+        <h2>Level<br /><em>complete</em></h2>
+        <dl>
+          <div>
+            <dt>Run time</dt>
+            <dd id="total"></dd>
+          </div>
+          <div>
+            <dt>Personal best</dt>
+            <dd id="best"></dd>
+          </div>
+        </dl>
+        <div class="actions">
+          <button class="primary" id="again">
+            <span>Restart</span><svg><use href="#arrows" /></svg>
+          </button>
+          <button data-to="menu">Main menu</button>
+        </div>
+      </section>
+      <button id="sound">
+        <svg><use href="#speaker" /></svg><span>Sound on</span>
+      </button>
+      <div id="location">
+        <svg><use href="#pin" /></svg> Meridian City <b></b> <span>0.70 km</span>
+      </div>
+    </main>
+    <div id="hud" hidden>
+      <aside>
+        <div id="timer">00:00.00</div>
+        <div id="stage"></div>
+      </aside>
+      <div id="cross"></div>
+      <div id="notice"></div>
+      <div id="hint"></div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

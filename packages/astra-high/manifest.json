@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "slug": "astra-high",
+  "title": "Rooftop Rush",
+  "blurb": "696 m of Meridian City rooftops in six sections; route bot finishes in about 68 s.",
+  "model": {
+    "family": "GPT-6.3-Astra",
+    "id": "gpt-6.3-astra",
+    "provider": "codex",
+    "effort": "high"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-11T20:35:23.240Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "rush."
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Stands at the 01 start marker; sprinting reaches the first red barrier with an E vault prompt."
+  },
+  "fixRounds": [],
+  "notes": ""
+}
