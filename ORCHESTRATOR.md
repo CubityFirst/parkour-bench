@@ -120,6 +120,8 @@ Never stop a process that doesn't belong to a run you started.
    the mouse is captured (`if (!this.locked) return` in its key handler). Headless Chrome
    denies pointer lock, so re-run `tools/shoot.mjs` with `--headed`, which opens a visible
    Chrome window, before reporting a bug.
+   The captured window takes the real mouse for the run: if the camera swings away mid-run,
+   that is likely someone moving the mouse, not a game bug.
 4. Record what you saw:
 
    ```bash

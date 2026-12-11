@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "opus5-low",
+  "title": "Rooftop Flow",
+  "blurb": "About 350 m in six sections and six checkpoints; its route bot finishes in 76-80 s.",
+  "model": {
+    "family": "Opus 5",
+    "id": "claude-opus-5",
+    "provider": "claudeAgent",
+    "effort": "low"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-11T23:55:56.359Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "rooftop-flow.best",
+    "rooftop-flow.settings"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Keys need pointer lock, so headless sprint frames show 0 km/h. In visible Chrome with the lock: stands on the start roof; sprinting reaches 38-48 km/h and the hints advance to the vault crate and slide duct. The camera pitched up mid-run, most likely from real mouse movement during the visible-window test."
+  },
+  "fixRounds": [],
+  "notes": ""
+}

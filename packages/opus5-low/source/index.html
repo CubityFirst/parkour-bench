@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ROOFTOP FLOW</title>
+  </head>
+  <body>
+    <canvas id="game-canvas"></canvas>
+
+    <!-- ============ HUD ============ -->
+    <div id="hud" class="hidden">
+      <div id="crosshair"><span class="ch ch-c"></span></div>
+      <div id="timer">00:00.00</div>
+      <div id="speed"><span id="speed-val">0</span><span class="unit">km/h</span></div>
+      <div id="section-label"></div>
+      <div id="hint"></div>
+      <div id="toast"></div>
+      <div id="vignette"></div>
+      <div id="fall-flash"></div>
+    </div>
+
+    <!-- ============ MAIN MENU ============ -->
+    <div id="menu" class="screen">
+      <div class="menu-inner">
+        <div class="brand">
+          <h1>ROOFTOP<span class="accent">FLOW</span></h1>
+          <p class="tagline">A first-person rooftop parkour run.</p>
+        </div>
+
+        <div class="panel" id="panel-main">
+          <button class="btn btn-primary" id="btn-start">START RUN</button>
+          <button class="btn" id="btn-controls">CONTROLS</button>
+          <div class="best-line">BEST TIME <strong id="menu-best">—</strong></div>
+        </div>
+
+        <div class="panel hidden" id="panel-controls">
+          <h2>CONTROLS</h2>
+          <ul class="keys">
+            <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Move</span></li>
+            <li><kbd>Mouse</kbd><span>Look</span></li>
+            <li><kbd>Shift</kbd><span>Sprint</span></li>
+            <li><kbd>Space</kbd><span>Jump &middot; hold for height &middot; wall jump</span></li>
+            <li><kbd>Ctrl</kbd><kbd>C</kbd><span>Slide</span></li>
+            <li><kbd>E</kbd><span>Vault obstacle</span></li>
+            <li><kbd>R</kbd><span>Respawn at checkpoint</span></li>
+            <li><kbd>Esc</kbd><span>Pause</span></li>
+          </ul>
+          <div class="setting">
+            <label for="sens">MOUSE SENSITIVITY</label>
+            <input type="range" id="sens" min="0.3" max="3" step="0.05" />
+            <output id="sens-val">1.00</output>
+          </div>
+          <div class="setting setting-row">
+            <label for="motion">REDUCE CAMERA MOTION</label>
+            <input type="checkbox" id="motion" />
+          </div>
+          <div class="setting setting-row">
+            <label for="audio-on">SOUND</label>
+            <input type="checkbox" id="audio-on" checked />
+          </div>
+          <button class="btn" id="btn-back">BACK</button>
+        </div>
+
+        <p class="footnote">Run the red. Keep your speed.</p>
+      </div>
+    </div>
+
+    <!-- ============ PAUSE ============ -->
+    <div id="pause" class="screen hidden">
+      <div class="menu-inner">
+        <h2 class="screen-title">PAUSED</h2>
+        <div class="panel">
+          <button class="btn btn-primary" id="btn-resume">RESUME</button>
+          <button class="btn" id="btn-restart-cp">RESTART CHECKPOINT</button>
+          <button class="btn" id="btn-quit">QUIT TO MENU</button>
+          <div class="setting">
+            <label for="sens2">MOUSE SENSITIVITY</label>
+            <input type="range" id="sens2" min="0.3" max="3" step="0.05" />
+            <output id="sens-val2">1.00</output>
+          </div>
+          <div class="setting setting-row">
+            <label for="motion2">REDUCE CAMERA MOTION</label>
+            <input type="checkbox" id="motion2" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ FINISH ============ -->
+    <div id="finish" class="screen hidden">
+      <div class="menu-inner">
+        <h2 class="screen-title">LEVEL <span class="accent">COMPLETE</span></h2>
+        <div class="panel panel-finish">
+          <div class="time-row">
+            <span class="time-label">TIME</span>
+            <span class="time-big" id="finish-time">00:00.00</span>
+          </div>
+          <div class="time-row sub">
+            <span class="time-label">BEST</span>
+            <span class="time-small" id="finish-best">00:00.00</span>
+          </div>
+          <div id="pb-badge" class="hidden">NEW PERSONAL BEST</div>
+          <button class="btn btn-primary" id="btn-again">RUN AGAIN</button>
+          <button class="btn" id="btn-menu">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ CLICK-TO-LOCK ============ -->
+    <div id="lock-prompt" class="hidden"><span>CLICK TO RESUME</span></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
