@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Skybreak — Rooftop Run</title>
+    <script type="module" crossorigin src="./assets/index-BcJfLL8P.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-HOABu9Tc.css">
+  </head>
+  <body>
+    <div id="menu">
+      <header>
+        <svg width="45" height="28" viewBox="0 0 45 28" fill="#ff263d">
+          <path d="M0 28 17 0H27L10 28ZM15 28 32 0H42L25 28Z" />
+        </svg>
+        APEX <span>/</span> RUN SERIES
+      </header>
+      <main>
+        <div class="tag" id="tag">01 &nbsp; / &nbsp; FORWARD DISTRICT</div>
+        <h1 id="title">SKY<span>BREAK</span></h1>
+        <div id="stats">ROOFTOP TIME TRIAL <b></b> 582 M <b></b> 6 SECTORS</div>
+        <div class="actions">
+          <button id="play"><i>&#9654;</i> START RUN</button
+          ><button id="controls">CONTROLS</button>
+        </div>
+        <section id="help" hidden>
+          WASD &nbsp; Move / Mouse &nbsp; Look / Shift &nbsp; Sprint<br />Space
+          &nbsp; Jump or wall kick / E &nbsp; Vault<br />Ctrl or C &nbsp; Slide
+          / R &nbsp; Retry sector / Esc &nbsp; Pause
+        </section>
+      </main>
+      <footer>
+        <label
+          >SENSITIVITY
+          <input id="sens" type="range" min="1" max="20" value="8" /><strong
+            id="value"
+            >0.8</strong
+          ></label
+        ><button id="motion">CAMERA MOTION <span>FULL</span></button>
+      </footer>
+    </div>
+    <div id="hud" hidden>
+      <div id="sector"></div>
+      <div id="timer"></div>
+      <div id="cross"></div>
+      <div id="hint"></div>
+    </div>
+  </body>
+</html>
