@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#eef4f8" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f6f8fa'/%3E%3Crect x='6' y='6' width='20' height='6' fill='%23e2231a'/%3E%3Crect x='6' y='16' width='12' height='4' fill='%2315181b'/%3E%3C/svg%3E"
+    />
+    <title>ROOFTOP FLOW</title>
+    <script type="module" crossorigin src="./assets/index-CqrQmmXs.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bf_rvmOE.css">
+  </head>
+  <body>
+    <canvas id="game-canvas"></canvas>
+
+    <!-- ===================== HUD ===================== -->
+    <div id="hud" class="hidden" aria-hidden="true">
+      <div id="crosshair"><span class="ch-dot"></span></div>
+
+      <div id="timer-wrap">
+        <div id="timer">00:00.00</div>
+        <div id="timer-label">run time</div>
+      </div>
+
+      <div id="speed-wrap">
+        <div id="speed-bar"><div id="speed-fill"></div></div>
+        <div id="speed-text"><span id="speed-value">0</span><span class="unit">km/h</span></div>
+      </div>
+
+      <div id="section-wrap">
+        <div id="section-name">SECTION 1 &mdash; FIRST STEPS</div>
+        <div id="section-progress"><div id="section-fill"></div></div>
+      </div>
+
+      <div id="state-tag"></div>
+      <div id="hint"></div>
+      <div id="toast"></div>
+      <div id="flash"></div>
+      <div id="speedlines"></div>
+      <div id="fps" class="hidden">60 fps</div>
+    </div>
+
+    <!-- ===================== OVERLAYS ===================== -->
+    <div id="overlay">
+      <!-- Main menu -->
+      <section id="screen-menu" class="screen">
+        <div class="menu-shell">
+          <div class="brand">
+            <div class="brand-mark"></div>
+            <h1 class="title">ROOFTOP<span class="title-accent">FLOW</span></h1>
+            <p class="tagline">First-person parkour above the glass city</p>
+          </div>
+
+          <nav class="menu-actions">
+            <button class="btn btn-primary" id="btn-play">START RUN</button>
+            <button class="btn" id="btn-controls">CONTROLS</button>
+            <button class="btn" id="btn-settings">SETTINGS</button>
+          </nav>
+
+          <div class="menu-foot">
+            <div class="stat"><span class="stat-label">BEST TIME</span><span class="stat-value" id="menu-best">--:--.--</span></div>
+            <div class="stat"><span class="stat-label">ROUTE</span><span class="stat-value">6 SECTIONS</span></div>
+          </div>
+        </div>
+        <div class="corner-note">Click START RUN &middot; mouse is captured &middot; ESC to pause</div>
+      </section>
+
+      <!-- Controls -->
+      <section id="screen-controls" class="screen hidden">
+        <div class="panel">
+          <h2 class="panel-title">CONTROLS</h2>
+          <ul class="keylist">
+            <li><span class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span class="act">Move</span></li>
+            <li><span class="keys"><kbd>Mouse</kbd></span><span class="act">Look around</span></li>
+            <li><span class="keys"><kbd>Shift</kbd></span><span class="act">Sprint &mdash; hold for top speed</span></li>
+            <li><span class="keys"><kbd>Space</kbd></span><span class="act">Jump &mdash; hold longer to jump higher</span></li>
+            <li><span class="keys"><kbd>Ctrl</kbd><span class="or">/</span><kbd>C</kbd></span><span class="act">Slide &mdash; while running, pass under obstacles</span></li>
+            <li><span class="keys"><kbd>E</kbd></span><span class="act">Vault / climb ledge</span></li>
+            <li><span class="keys"><kbd>R</kbd></span><span class="act">Restart from last checkpoint</span></li>
+            <li><span class="keys"><kbd>Esc</kbd></span><span class="act">Pause &mdash; release mouse</span></li>
+          </ul>
+          <div class="panel-note">
+            <strong>WALL RUN</strong> &mdash; sprint along a red-striped wall and jump into it while airborne.
+            The runner sticks for a moment; press <kbd>Space</kbd> again to launch off.
+            <br />
+            <strong>LEDGES</strong> &mdash; hitting a rooftop edge below you auto-mantles if you are holding forward.
+            <br />
+            <strong>RED</strong> means route: red ducts, ramps, walls and doors mark the way through.
+          </div>
+          <button class="btn btn-back" data-back>BACK</button>
+        </div>
+      </section>
+
+      <!-- Settings -->
+      <section id="screen-settings" class="screen hidden">
+        <div class="panel">
+          <h2 class="panel-title">SETTINGS</h2>
+
+          <div class="setting">
+            <label for="set-sens">MOUSE SENSITIVITY</label>
+            <div class="setting-row">
+              <input type="range" id="set-sens" min="0.4" max="4" step="0.05" value="1.4" />
+              <output id="set-sens-val">1.40</output>
+            </div>
+          </div>
+
+          <div class="setting">
+            <label for="set-motion">CAMERA MOTION</label>
+            <div class="setting-row">
+              <select id="set-motion">
+                <option value="1">Full &mdash; head bob, roll, FOV kick</option>
+                <option value="0.45">Reduced &mdash; subtle</option>
+                <option value="0">Minimal &mdash; no bob or roll</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="setting">
+            <label for="set-fov">BASE FIELD OF VIEW</label>
+            <div class="setting-row">
+              <input type="range" id="set-fov" min="70" max="105" step="1" value="82" />
+              <output id="set-fov-val">82</output>
+            </div>
+          </div>
+
+          <div class="setting">
+            <label for="set-bloom">BLOOM</label>
+            <div class="setting-row">
+              <select id="set-bloom">
+                <option value="1">On &mdash; soft sunlit glow</option>
+                <option value="0">Off &mdash; fastest</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="setting">
+            <label for="set-audio">AUDIO</label>
+            <div class="setting-row">
+              <select id="set-audio">
+                <option value="1">On</option>
+                <option value="0">Muted</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="setting">
+            <label for="set-fps">FPS COUNTER</label>
+            <div class="setting-row">
+              <select id="set-fps">
+                <option value="0">Hidden</option>
+                <option value="1">Shown</option>
+              </select>
+            </div>
+          </div>
+
+          <button class="btn btn-back" data-back>BACK</button>
+        </div>
+      </section>
+
+      <!-- Pause -->
+      <section id="screen-pause" class="screen hidden">
+        <div class="menu-shell compact">
+          <h2 class="title small">PAUSED</h2>
+          <div class="pause-time">RUN <span id="pause-time">00:00.00</span></div>
+          <nav class="menu-actions">
+            <button class="btn btn-primary" id="btn-resume">RESUME</button>
+            <button class="btn" id="btn-checkpoint">BACK TO CHECKPOINT</button>
+            <button class="btn" id="btn-restart-run">RESTART RUN</button>
+            <button class="btn" id="btn-pause-settings">SETTINGS</button>
+            <button class="btn btn-quiet" id="btn-quit">MAIN MENU</button>
+          </nav>
+        </div>
+      </section>
+
+      <!-- Finish -->
+      <section id="screen-finish" class="screen hidden">
+        <div class="menu-shell compact finish">
+          <div class="finish-flag"></div>
+          <h2 class="title small">LEVEL COMPLETE</h2>
+          <div class="result">
+            <div class="result-main"><span class="result-label">TIME</span><span id="finish-time">00:00.00</span></div>
+            <div class="result-sub">
+              <span><span class="result-label">BEST</span><span id="finish-best">--:--.--</span></span>
+              <span><span class="result-label">FALLS</span><span id="finish-falls">0</span></span>
+            </div>
+            <div id="finish-record" class="record hidden">NEW PERSONAL BEST</div>
+          </div>
+          <nav class="menu-actions">
+            <button class="btn btn-primary" id="btn-again">RUN AGAIN</button>
+            <button class="btn btn-quiet" id="btn-finish-menu">MAIN MENU</button>
+          </nav>
+        </div>
+      </section>
+
+      <!-- Click-to-resume catcher -->
+      <section id="screen-loading" class="screen">
+        <div class="loading">
+          <div class="loading-bar"><div class="loading-fill"></div></div>
+          <div class="loading-text">BUILDING THE CITY</div>
+        </div>
+      </section>
+    </div>
+
+  </body>
+</html>
