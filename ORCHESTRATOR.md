@@ -126,6 +126,14 @@ Never stop a process that doesn't belong to a run you started.
    Chrome window, before reporting a bug.
    The captured window takes the real mouse for the run: if the camera swings away mid-run,
    that is likely someone moving the mouse, not a game bug.
+
+   The 2 s and 5 s sprint frames can miss a fall/respawn loop. Older models (Opus 4.6/4.7,
+   Sonnet 4.6, 2026-12-12) often spawned facing away from the course, because their yaw-0
+   forward is -Z while the level was laid out along +Z, and they only checked that the
+   game builds. So also take frames every 0.25-0.5 s for about 6-10 s of Shift+W, and look
+   for: the course never in view, the same frame repeating, or a speed readout that drops
+   to 0 and climbs again. Some games clear held keys on respawn on purpose (look for
+   `keys = {}` or `resetInput()` in the respawn code); that is not a bug.
 4. Record what you saw:
 
    ```bash
