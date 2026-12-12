@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ROOFTOP FLOW</title>
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas"></canvas>
+
+      <div id="hud" class="hidden">
+        <div id="crosshair"></div>
+        <div id="hud-top">
+          <div id="timer">0:00.00</div>
+        </div>
+        <div id="checkpoint-toast" class="hidden">CHECKPOINT</div>
+        <div id="hint-bar"></div>
+      </div>
+
+      <div id="pause-overlay" class="overlay hidden">
+        <div class="panel">
+          <h1>PAUSED</h1>
+          <button id="resume-btn" class="btn btn-primary">Resume</button>
+          <button id="pause-restart-btn" class="btn">Restart From Checkpoint</button>
+          <button id="quit-btn" class="btn">Quit To Menu</button>
+          <div class="settings-row">
+            <label for="pause-sensitivity">Mouse Sensitivity</label>
+            <input id="pause-sensitivity" type="range" min="0.2" max="3" step="0.05" />
+          </div>
+          <div class="settings-row settings-row-checkbox">
+            <label><input id="pause-reduced-motion" type="checkbox" /> Reduce Camera Motion</label>
+          </div>
+        </div>
+      </div>
+
+      <div id="main-menu" class="overlay">
+        <div class="panel menu-panel">
+          <h1 class="title">ROOFTOP FLOW</h1>
+          <p class="subtitle">Sprint, slide and wall-run across the skyline.</p>
+          <button id="start-btn" class="btn btn-primary">Start Game</button>
+          <button id="controls-btn" class="btn">Controls</button>
+          <div class="settings-row">
+            <label for="menu-sensitivity">Mouse Sensitivity</label>
+            <input id="menu-sensitivity" type="range" min="0.2" max="3" step="0.05" />
+          </div>
+          <div class="settings-row settings-row-checkbox">
+            <label><input id="menu-reduced-motion" type="checkbox" /> Reduce Camera Motion</label>
+          </div>
+          <div id="best-time-display" class="best-time"></div>
+        </div>
+      </div>
+
+      <div id="controls-overlay" class="overlay hidden">
+        <div class="panel">
+          <h2>Controls</h2>
+          <ul class="controls-list">
+            <li><span>WASD</span>Move</li>
+            <li><span>Mouse</span>Look around</li>
+            <li><span>Shift</span>Sprint</li>
+            <li><span>Space</span>Jump (hold for higher jump)</li>
+            <li><span>Ctrl / C</span>Slide</li>
+            <li><span>E</span>Vault</li>
+            <li><span>R</span>Restart from checkpoint</li>
+            <li><span>Esc</span>Pause / unlock mouse</li>
+          </ul>
+          <button id="controls-close-btn" class="btn btn-primary">Back</button>
+        </div>
+      </div>
+
+      <div id="finish-overlay" class="overlay hidden">
+        <div class="panel">
+          <h1>LEVEL COMPLETE</h1>
+          <div id="finish-time" class="finish-time"></div>
+          <div id="finish-best" class="finish-best"></div>
+          <button id="finish-restart-btn" class="btn btn-primary">Restart</button>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
