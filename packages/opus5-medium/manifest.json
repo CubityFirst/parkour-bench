@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "opus5-medium",
+  "title": "Rooftop Flow",
+  "blurb": "Six sections, six checkpoints, two wall runs and pillar hops; route bot runs 44.3 s.",
+  "model": {
+    "family": "Opus 5",
+    "id": "claude-opus-5",
+    "provider": "claudeAgent",
+    "effort": "medium"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-12T00:10:06.657Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "rooftop-flow.best",
+    "rooftop-flow.settings"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Stands on the start roof under a GO banner; sprinting reaches 40 km/h with swinging arms. With no jump the player runs off the first gap (AIRBORNE, 'Space to clear the gap' hint) by 5 s, as expected. UI font loads from Google Fonts, with a system-font fallback."
+  },
+  "fixRounds": [],
+  "notes": ""
+}

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ROOFTOP FLOW</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Cpath d='M4 4h24v16L20 28H4z' fill='%23e2231a'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-CPSHMGTu.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BrSxkRz6.css">
+  </head>
+  <body>
+    <canvas id="game-canvas"></canvas>
+
+    <!-- ============ HUD ============ -->
+    <div id="hud" class="layer hidden">
+      <div id="crosshair"><span></span><span></span></div>
+
+      <div id="timer-wrap">
+        <div id="timer">0:00.00</div>
+        <div id="best-time">BEST —</div>
+      </div>
+
+      <div id="speedo">
+        <div id="speed-value">0</div>
+        <div class="speedo-label">KM/H</div>
+        <div id="speed-bar"><div id="speed-fill"></div></div>
+      </div>
+
+      <div id="section-label">SECTION 1 / 6</div>
+      <div id="state-label"></div>
+      <div id="hint"></div>
+      <div id="toast"></div>
+      <div id="vignette"></div>
+      <div id="speedlines"></div>
+      <div id="damage-flash"></div>
+    </div>
+
+    <!-- ============ MAIN MENU ============ -->
+    <div id="menu" class="layer screen">
+      <div class="brand">
+        <div class="brand-mark"></div>
+        <h1>ROOFTOP<span>FLOW</span></h1>
+        <p class="tagline">Keep moving. The city is the route.</p>
+      </div>
+
+      <div class="panel" id="menu-main">
+        <button class="btn primary" id="btn-start">START RUN</button>
+        <button class="btn" id="btn-controls">CONTROLS</button>
+        <button class="btn" id="btn-settings">SETTINGS</button>
+        <div class="best-line">BEST TIME <strong id="menu-best">—</strong></div>
+      </div>
+
+      <div class="panel wide hidden" id="menu-controls">
+        <h2>CONTROLS</h2>
+        <ul class="keylist">
+          <li><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Move</span></li>
+          <li><kbd>Mouse</kbd><span>Look</span></li>
+          <li><kbd>Shift</kbd><span>Sprint</span></li>
+          <li><kbd>Space</kbd><span>Jump &middot; hold for height &middot; wall jump</span></li>
+          <li><kbd>Ctrl</kbd><kbd>C</kbd><span>Slide</span></li>
+          <li><kbd>E</kbd><span>Vault / mantle</span></li>
+          <li><kbd>R</kbd><span>Restart from checkpoint</span></li>
+          <li><kbd>Esc</kbd><span>Pause</span></li>
+        </ul>
+        <p class="note">Run along a wall while airborne and fast to <strong>wall run</strong>. Red surfaces mark the route.</p>
+        <button class="btn" data-back>BACK</button>
+      </div>
+
+      <div class="panel wide hidden" id="menu-settings">
+        <h2>SETTINGS</h2>
+        <label class="setting">
+          <span>Mouse sensitivity <em id="sens-value">1.00</em></span>
+          <input type="range" id="opt-sens" min="0.2" max="3" step="0.05" value="1" />
+        </label>
+        <label class="setting">
+          <span>Camera motion <em id="motion-value">100%</em></span>
+          <input type="range" id="opt-motion" min="0" max="1" step="0.05" value="1" />
+        </label>
+        <label class="setting row">
+          <span>Field of view <em id="fov-value">78</em></span>
+          <input type="range" id="opt-fov" min="60" max="110" step="1" value="78" />
+        </label>
+        <label class="setting check">
+          <input type="checkbox" id="opt-bloom" checked /><span>Bloom &amp; post-processing</span>
+        </label>
+        <label class="setting check">
+          <input type="checkbox" id="opt-hands" checked /><span>Show hands</span>
+        </label>
+        <label class="setting check">
+          <input type="checkbox" id="opt-audio" checked /><span>Sound</span>
+        </label>
+        <button class="btn" data-back>BACK</button>
+      </div>
+
+      <div class="footer">Built with Three.js &middot; WebGL</div>
+    </div>
+
+    <!-- ============ PAUSE ============ -->
+    <div id="pause" class="layer screen hidden">
+      <div class="panel">
+        <h2>PAUSED</h2>
+        <button class="btn primary" id="btn-resume">RESUME</button>
+        <button class="btn" id="btn-restart-cp">RESTART CHECKPOINT</button>
+        <button class="btn" id="btn-restart-run">RESTART RUN</button>
+        <button class="btn" id="btn-quit">MAIN MENU</button>
+        <label class="setting">
+          <span>Mouse sensitivity <em id="sens-value2">1.00</em></span>
+          <input type="range" id="opt-sens2" min="0.2" max="3" step="0.05" value="1" />
+        </label>
+        <label class="setting">
+          <span>Camera motion <em id="motion-value2">100%</em></span>
+          <input type="range" id="opt-motion2" min="0" max="1" step="0.05" value="1" />
+        </label>
+      </div>
+    </div>
+
+    <!-- ============ FINISH ============ -->
+    <div id="finish" class="layer screen hidden">
+      <div class="panel finish-panel">
+        <h2 class="complete">LEVEL COMPLETE</h2>
+        <div class="time-big" id="finish-time">0:00.00</div>
+        <div class="best-line">BEST <strong id="finish-best">—</strong></div>
+        <div class="record hidden" id="finish-record">NEW BEST TIME</div>
+        <div class="stats" id="finish-stats"></div>
+        <button class="btn primary" id="btn-again">RUN AGAIN</button>
+        <button class="btn" id="btn-finish-menu">MAIN MENU</button>
+      </div>
+    </div>
+
+    <!-- ============ LOADING ============ -->
+    <div id="loading" class="layer screen">
+      <div class="loader">
+        <div class="loader-bar"><i></i></div>
+        <div class="loader-text">BUILDING THE CITY</div>
+      </div>
+    </div>
+
+  </body>
+</html>
