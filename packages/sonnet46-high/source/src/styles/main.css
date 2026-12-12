@@ -1,0 +1,331 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #000;
+  overflow: hidden;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  user-select: none;
+}
+
+#app {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#ui-overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+}
+
+/* ── Menu ── */
+#main-menu {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.75);
+  pointer-events: all;
+  gap: 0;
+}
+
+.menu-title {
+  font-size: 72px;
+  font-weight: 900;
+  letter-spacing: 12px;
+  color: #fff;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  line-height: 1;
+}
+
+.menu-subtitle {
+  font-size: 14px;
+  letter-spacing: 6px;
+  color: #e63946;
+  text-transform: uppercase;
+  margin-bottom: 56px;
+}
+
+.menu-btn {
+  background: transparent;
+  border: 2px solid #fff;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  padding: 14px 40px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  margin: 6px 0;
+  min-width: 220px;
+  pointer-events: all;
+}
+
+.menu-btn:hover, .menu-btn.primary {
+  background: #e63946;
+  border-color: #e63946;
+  color: #fff;
+}
+
+.menu-btn.primary:hover {
+  background: #c1121f;
+  border-color: #c1121f;
+}
+
+.menu-settings {
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: #ccc;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.setting-row label { text-transform: uppercase; min-width: 180px; text-align: right; }
+.setting-row input[type=range] { width: 120px; accent-color: #e63946; pointer-events: all; }
+.setting-val { min-width: 32px; color: #fff; }
+
+/* ── Controls overlay ── */
+#controls-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.85);
+  pointer-events: all;
+  color: #fff;
+  gap: 10px;
+}
+
+#controls-screen h2 {
+  font-size: 24px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  color: #e63946;
+}
+
+.ctrl-grid {
+  display: grid;
+  grid-template-columns: 100px 200px;
+  gap: 8px 24px;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.ctrl-key { color: #e63946; font-weight: 700; text-align: right; }
+.ctrl-desc { color: #ccc; }
+
+/* ── HUD ── */
+#hud {
+  position: absolute;
+  inset: 0;
+  display: none;
+  pointer-events: none;
+}
+
+#hud.visible { display: block; }
+
+#crosshair {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  width: 16px; height: 16px;
+}
+
+#crosshair::before, #crosshair::after {
+  content: '';
+  position: absolute;
+  background: rgba(255,255,255,0.7);
+}
+
+#crosshair::before {
+  width: 2px; height: 16px;
+  left: 7px; top: 0;
+}
+
+#crosshair::after {
+  width: 16px; height: 2px;
+  top: 7px; left: 0;
+}
+
+#timer {
+  position: absolute;
+  top: 20px; right: 24px;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #fff;
+  text-shadow: 0 0 8px rgba(0,0,0,0.8);
+}
+
+#checkpoint-msg {
+  position: absolute;
+  top: 60px; left: 50%;
+  transform: translateX(-50%);
+  font-size: 18px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #e63946;
+  opacity: 0;
+  transition: opacity 0.3s;
+  text-shadow: 0 0 8px rgba(0,0,0,0.9);
+}
+
+#checkpoint-msg.show { opacity: 1; }
+
+#hint {
+  position: absolute;
+  bottom: 32px; left: 50%;
+  transform: translateX(-50%);
+  font-size: 13px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.6);
+  text-align: center;
+}
+
+#speed-indicator {
+  position: absolute;
+  bottom: 24px; right: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.speed-bar-bg {
+  width: 80px; height: 3px;
+  background: rgba(255,255,255,0.2);
+}
+
+.speed-bar-fill {
+  height: 3px;
+  background: #e63946;
+  transition: width 0.1s;
+}
+
+/* ── Pause ── */
+#pause-menu {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.6);
+  pointer-events: all;
+  gap: 12px;
+}
+
+#pause-menu h2 {
+  font-size: 36px;
+  letter-spacing: 8px;
+  text-transform: uppercase;
+  color: #fff;
+  margin-bottom: 24px;
+}
+
+/* ── Finish ── */
+#finish-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.75);
+  pointer-events: all;
+  gap: 10px;
+}
+
+#finish-screen h1 {
+  font-size: 56px;
+  font-weight: 900;
+  letter-spacing: 10px;
+  text-transform: uppercase;
+  color: #fff;
+  margin-bottom: 8px;
+}
+
+.finish-time {
+  font-size: 48px;
+  font-weight: 700;
+  color: #e63946;
+  letter-spacing: 4px;
+  margin-bottom: 4px;
+}
+
+.finish-best {
+  font-size: 16px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #aaa;
+  margin-bottom: 32px;
+}
+
+.finish-best span { color: #fff; }
+
+/* ── Click-to-start overlay ── */
+#click-to-start {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.5);
+  pointer-events: all;
+  color: #fff;
+  font-size: 20px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* ── Fall fade ── */
+#fall-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.6) 100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+#fall-vignette.show { opacity: 1; }
+
+/* ── Speed vignette ── */
+#speed-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 60%, rgba(230,57,70,0.15) 100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}

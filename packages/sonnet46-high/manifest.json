@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "slug": "sonnet46-high",
+  "title": "Rooftop Flow",
+  "blurb": "Six sections with wall-runs, vaults and mantles, plus speed and fall vignettes on the HUD.",
+  "model": {
+    "family": "Sonnet 4.6",
+    "id": "claude-sonnet-4-6",
+    "provider": "claudeAgent",
+    "effort": "high"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-12T15:07:25.063Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "rooftopflow_best"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Stands on the start roof facing the course; sprinting reaches the roof's far edge and stops at the lip by the red jump marker before the first gap. The model built the project in a game/ subfolder; the orchestrator moved it up to the run folder unchanged so it could be packaged."
+  },
+  "fixRounds": [],
+  "notes": ""
+}
