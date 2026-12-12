@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "opus48-high",
+  "title": "Rooftop Flow",
+  "blurb": "Six sections with red chevrons, wall-run walls tuned to wide gaps, and a red finish gate.",
+  "model": {
+    "family": "Opus 4.8",
+    "id": "claude-opus-4-8",
+    "provider": "claudeAgent",
+    "effort": "high"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-12T15:18:57.509Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "rooftopflow.besttime",
+    "rooftopflow.settings"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Stands on the start roof facing the course; sprinting reaches 35 km/h and stops at the red vault block. At 640x360 the top-left controls hint runs into the centred timer (cosmetic)."
+  },
+  "fixRounds": [],
+  "notes": ""
+}
