@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "slug": "opus46-medium",
+  "title": "Rooftop Flow",
+  "blurb": "Six sections from tutorial to final sprint, with slides, a wall-run and a red finish.",
+  "model": {
+    "family": "Opus 4.6",
+    "id": "claude-opus-4-6",
+    "provider": "claudeAgent",
+    "effort": "medium"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-12T15:04:16.934Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "rooftop-flow-best"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "After fix round 1 (an edge-collision bug froze the player at the start roof's far edge), sprinting crosses to the next roof and reaches checkpoint 1, then drops into the following gap (needs a jump) and respawns there."
+  },
+  "fixRounds": [
+    {
+      "issue": "Holding Shift+W, the player stops at the far edge of the start roof (by the railing) at 3.2 s and the view stays frozen there for 11 s+ while the timer runs; never reaches the next roof.",
+      "at": "2026-12-12T14:58:01.575Z"
+    }
+  ],
+  "notes": ""
+}

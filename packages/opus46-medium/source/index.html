@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROOFTOP FLOW</title>
+  <link rel="stylesheet" href="/src/styles/main.css" />
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="game-canvas"></canvas>
+  </div>
+
+  <div id="menu-screen" class="screen">
+    <div class="menu-content">
+      <h1 class="game-title">ROOFTOP<br/><span class="title-accent">FLOW</span></h1>
+      <div class="menu-buttons">
+        <button id="btn-start" class="menu-btn">START RUN</button>
+        <button id="btn-controls" class="menu-btn">CONTROLS</button>
+      </div>
+      <div class="menu-settings">
+        <label>MOUSE SENSITIVITY
+          <input type="range" id="sensitivity-slider" min="1" max="20" value="8" />
+        </label>
+        <label>CAMERA MOTION
+          <input type="range" id="motion-slider" min="0" max="10" value="7" />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div id="controls-screen" class="screen" style="display:none;">
+    <div class="controls-content">
+      <h2>CONTROLS</h2>
+      <div class="controls-grid">
+        <div class="key-row"><span class="key">W A S D</span><span>Move</span></div>
+        <div class="key-row"><span class="key">MOUSE</span><span>Look</span></div>
+        <div class="key-row"><span class="key">SHIFT</span><span>Sprint</span></div>
+        <div class="key-row"><span class="key">SPACE</span><span>Jump</span></div>
+        <div class="key-row"><span class="key">CTRL / C</span><span>Slide</span></div>
+        <div class="key-row"><span class="key">E</span><span>Vault / Interact</span></div>
+        <div class="key-row"><span class="key">R</span><span>Restart checkpoint</span></div>
+        <div class="key-row"><span class="key">ESC</span><span>Pause</span></div>
+      </div>
+      <button id="btn-back" class="menu-btn">BACK</button>
+    </div>
+  </div>
+
+  <div id="hud" style="display:none;">
+    <div id="crosshair">+</div>
+    <div id="timer">0:00.000</div>
+    <div id="checkpoint-msg"></div>
+    <div id="hint-msg"></div>
+    <div id="speed-bar"><div id="speed-fill"></div></div>
+  </div>
+
+  <div id="pause-screen" class="screen" style="display:none;">
+    <div class="menu-content">
+      <h2>PAUSED</h2>
+      <button id="btn-resume" class="menu-btn">RESUME</button>
+      <button id="btn-restart" class="menu-btn">RESTART</button>
+      <button id="btn-quit" class="menu-btn">QUIT TO MENU</button>
+    </div>
+  </div>
+
+  <div id="finish-screen" class="screen" style="display:none;">
+    <div class="menu-content">
+      <h1 class="finish-title">LEVEL COMPLETE</h1>
+      <div id="finish-time" class="finish-stat"></div>
+      <div id="best-time" class="finish-stat"></div>
+      <button id="btn-finish-restart" class="menu-btn">RUN AGAIN</button>
+      <button id="btn-finish-menu" class="menu-btn">MENU</button>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
