@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "sonnet46-max",
+  "title": "Rooftop Flow",
+  "blurb": "Six sections from tutorial to final sprint, with zero-gravity wall-runs and smooth vaults.",
+  "model": {
+    "family": "Sonnet 4.6",
+    "id": "claude-sonnet-4-6",
+    "provider": "claudeAgent",
+    "effort": "max"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-12T15:20:12.269Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "rf_best",
+    "rf_sens"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Stands on the start roof facing the course; sprinting crosses it and stops at the red vault block. Roofs read grey rather than white."
+  },
+  "fixRounds": [],
+  "notes": ""
+}

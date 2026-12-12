@@ -1,0 +1,170 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: #000;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  color: #fff;
+}
+
+#game-canvas {
+  position: fixed; top: 0; left: 0;
+  width: 100%; height: 100%;
+  display: block;
+}
+
+#ui-root {
+  position: fixed; top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+}
+
+/* ── Menu ──────────────────────────────────────────────── */
+#menu {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  background: rgba(0,0,0,0.75);
+  pointer-events: all;
+  gap: 0;
+}
+
+#menu h1 {
+  font-size: 4rem; font-weight: 900;
+  letter-spacing: 0.15em;
+  color: #fff;
+  text-shadow: 0 0 40px rgba(255,255,255,0.3);
+  margin-bottom: 0.25rem;
+}
+
+#menu .subtitle {
+  font-size: 0.9rem; letter-spacing: 0.4em;
+  color: #e63e3e; margin-bottom: 3rem;
+  text-transform: uppercase;
+}
+
+.menu-btn {
+  background: transparent;
+  border: 2px solid #fff;
+  color: #fff;
+  font-size: 1rem; letter-spacing: 0.2em;
+  padding: 0.75rem 2.5rem;
+  cursor: pointer; margin: 0.4rem;
+  text-transform: uppercase;
+  transition: background 0.15s, color 0.15s;
+  pointer-events: all;
+}
+.menu-btn:hover { background: #e63e3e; border-color: #e63e3e; }
+.menu-btn.red { background: #e63e3e; border-color: #e63e3e; }
+.menu-btn.red:hover { background: #c02020; border-color: #c02020; }
+
+.settings-row {
+  display: flex; align-items: center; gap: 1rem;
+  color: #ccc; font-size: 0.9rem; letter-spacing: 0.1em;
+  margin: 0.5rem 0;
+}
+.settings-row label { width: 160px; text-align: right; }
+.settings-row input[type=range] { width: 180px; accent-color: #e63e3e; }
+.settings-row span { width: 40px; }
+
+.controls-list {
+  display: grid; grid-template-columns: auto auto;
+  gap: 0.3rem 2rem; margin: 1.5rem 0;
+  font-size: 0.85rem; color: #ccc; letter-spacing: 0.05em;
+}
+.controls-list .key { color: #e63e3e; font-weight: 700; }
+
+/* ── HUD ──────────────────────────────────────────────── */
+#hud {
+  position: absolute; inset: 0;
+  display: none;
+  pointer-events: none;
+}
+#hud.visible { display: block; }
+
+#crosshair {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 16px; height: 16px;
+}
+#crosshair::before, #crosshair::after {
+  content: ''; position: absolute;
+  background: rgba(255,255,255,0.8);
+  border-radius: 2px;
+}
+#crosshair::before { width: 2px; height: 16px; top: 0; left: 7px; }
+#crosshair::after  { width: 16px; height: 2px; top: 7px; left: 0; }
+
+#timer {
+  position: absolute; top: 1.5rem; right: 2rem;
+  font-size: 1.5rem; font-weight: 700;
+  letter-spacing: 0.1em; color: #fff;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+}
+
+#hint {
+  position: absolute; bottom: 2.5rem; left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.85rem; letter-spacing: 0.15em;
+  color: rgba(255,255,255,0.7);
+  text-transform: uppercase;
+  text-align: center;
+  transition: opacity 0.5s;
+}
+
+#checkpoint-notify {
+  position: absolute; top: 30%; left: 50%;
+  transform: translateX(-50%);
+  background: rgba(230,62,62,0.9);
+  color: #fff; font-size: 0.9rem;
+  letter-spacing: 0.2em; padding: 0.5rem 1.5rem;
+  text-transform: uppercase;
+  opacity: 0; transition: opacity 0.3s;
+  pointer-events: none;
+}
+#checkpoint-notify.show { opacity: 1; }
+
+#state-label {
+  position: absolute; bottom: 5rem; left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.75rem; letter-spacing: 0.15em;
+  color: rgba(230,62,62,0.8);
+  text-transform: uppercase;
+}
+
+/* ── Pause ─────────────────────────────────────────────── */
+#pause-menu {
+  position: absolute; inset: 0;
+  display: none; flex-direction: column;
+  align-items: center; justify-content: center;
+  background: rgba(0,0,0,0.65);
+  pointer-events: all;
+  gap: 1rem;
+}
+#pause-menu.visible { display: flex; }
+#pause-menu h2 { font-size: 2rem; letter-spacing: 0.2em; margin-bottom: 1rem; }
+
+/* ── Finish ─────────────────────────────────────────────── */
+#finish-screen {
+  position: absolute; inset: 0;
+  display: none; flex-direction: column;
+  align-items: center; justify-content: center;
+  background: rgba(0,0,0,0.75);
+  pointer-events: all;
+  gap: 0.5rem;
+}
+#finish-screen.visible { display: flex; }
+#finish-screen h2 { font-size: 3rem; font-weight: 900; letter-spacing: 0.2em; color: #e63e3e; margin-bottom: 1rem; }
+#finish-screen .time-label { font-size: 1.1rem; color: #ccc; letter-spacing: 0.1em; }
+#finish-screen .time-value { font-size: 2.5rem; font-weight: 700; letter-spacing: 0.05em; }
+#finish-screen .best-label { font-size: 0.9rem; color: #aaa; letter-spacing: 0.1em; margin-bottom: 1.5rem; }
+
+/* ── Death fade ───────────────────────────────────────── */
+#death-overlay {
+  position: absolute; inset: 0;
+  background: rgba(180,0,0,0.0);
+  pointer-events: none;
+  transition: background 0.3s;
+}
+#death-overlay.flash { background: rgba(180,0,0,0.5); }
