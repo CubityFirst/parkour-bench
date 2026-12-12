@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <title>ROOFTOP FLOW</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20fill%3D%22%23fff%22%2F%3E%3Cpolygon%20points%3D%2216%2C3%2029%2C16%2016%2C29%203%2C16%22%20fill%3D%22%23ea1c23%22%2F%3E%3C%2Fsvg%3E" />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="view"></canvas>
+
+      <!-- Crosshair -->
+      <div id="crosshair" class="hidden" aria-hidden="true">
+        <span></span><span></span>
+      </div>
+
+      <!-- HUD -->
+      <div id="hud" class="hidden">
+        <div class="hud-top">
+          <div id="timer" class="timer">00:00.00</div>
+          <div id="section-label" class="section-label"></div>
+        </div>
+        <div id="hint" class="hint"></div>
+        <div id="speed" class="speed"></div>
+        <div id="state-tag" class="state-tag"></div>
+        <div id="toast" class="toast"></div>
+      </div>
+
+      <!-- Main menu -->
+      <div id="menu" class="overlay">
+        <div class="brand">
+          <div class="brand-mark"></div>
+          <h1>ROOFTOP<span>FLOW</span></h1>
+          <p class="tagline">a first-person rooftop parkour run</p>
+        </div>
+
+        <div class="menu-panel">
+          <button id="btn-start" class="primary">START RUN</button>
+          <button id="btn-controls" class="secondary">CONTROLS</button>
+
+          <div class="settings">
+            <label>
+              <span>Mouse sensitivity</span>
+              <input id="opt-sensitivity" type="range" min="0.2" max="3" step="0.05" value="1" />
+              <span id="opt-sensitivity-val" class="opt-val">1.00</span>
+            </label>
+            <label class="toggle">
+              <input id="opt-motion" type="checkbox" checked />
+              <span>Camera motion (bob, roll, tilt)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="brand-foot">
+          <span>WASD · Mouse · Shift · Space · Ctrl · E · R · Esc</span>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div id="controls" class="overlay hidden">
+        <div class="panel">
+          <h2>CONTROLS</h2>
+          <table class="keys">
+            <tr><td>Move</td><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></td></tr>
+            <tr><td>Look</td><td><kbd>Mouse</kbd></td></tr>
+            <tr><td>Sprint</td><td><kbd>Shift</kbd></td></tr>
+            <tr><td>Jump</td><td><kbd>Space</kbd></td></tr>
+            <tr><td>Slide</td><td><kbd>Ctrl</kbd> / <kbd>C</kbd></td></tr>
+            <tr><td>Vault / mantle</td><td><kbd>E</kbd> (auto on contact too)</td></tr>
+            <tr><td>Wall-run</td><td>run alongside a red wall mid-air</td></tr>
+            <tr><td>Restart to checkpoint</td><td><kbd>R</kbd></td></tr>
+            <tr><td>Pause / release mouse</td><td><kbd>Esc</kbd></td></tr>
+          </table>
+          <button id="btn-controls-back" class="primary">BACK</button>
+        </div>
+      </div>
+
+      <!-- Pause -->
+      <div id="pause" class="overlay hidden">
+        <div class="panel">
+          <h2>PAUSED</h2>
+          <button id="btn-resume" class="primary">RESUME</button>
+          <button id="btn-restart-run" class="secondary">RESTART FROM CHECKPOINT</button>
+          <button id="btn-restart-level" class="secondary">RESTART LEVEL</button>
+          <button id="btn-quit" class="secondary">QUIT TO MENU</button>
+          <div class="settings compact">
+            <label>
+              <span>Sensitivity</span>
+              <input id="pause-sensitivity" type="range" min="0.2" max="3" step="0.05" value="1" />
+            </label>
+            <label class="toggle">
+              <input id="pause-motion" type="checkbox" checked />
+              <span>Camera motion</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Finish -->
+      <div id="finish" class="overlay hidden">
+        <div class="panel finish-panel">
+          <div class="finish-line"></div>
+          <h2>LEVEL COMPLETE</h2>
+          <div class="finish-row">
+            <div class="finish-time">
+              <small>TIME</small>
+              <div id="finish-time">00:00.00</div>
+            </div>
+            <div class="finish-time best">
+              <small>BEST</small>
+              <div id="finish-best">—</div>
+            </div>
+          </div>
+          <div id="finish-delta" class="finish-delta"></div>
+          <button id="btn-retry" class="primary">RUN AGAIN</button>
+          <button id="btn-quit-finish" class="secondary">MENU</button>
+        </div>
+      </div>
+
+      <!-- Click to focus -->
+      <div id="focus-prompt" class="focus-prompt hidden">
+        <div>CLICK TO RESUME</div>
+        <small>Pointer locks. Press ESC to release.</small>
+      </div>
+
+      <!-- Loading -->
+      <div id="loading" class="loading">
+        <div class="load-bar"><div class="fill"></div></div>
+        <div>building city…</div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
