@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23e32219'/%3E%3C/svg%3E" />
+    <title>ROOFTOP FLOW — Rooftop Parkour</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- In-game HUD -->
+      <div id="hud" class="hidden">
+        <div id="crosshair"></div>
+        <div id="timer">0:00.0</div>
+        <div id="toast"></div>
+        <div id="hint"></div>
+      </div>
+
+      <!-- Main menu -->
+      <div id="menu" class="overlay">
+        <div class="panel menu-panel" id="menu-main">
+          <h1 class="title">ROOFTOP<span>FLOW</span></h1>
+          <p class="tagline">A MINIMALIST ROOFTOP PARKOUR RUN</p>
+          <button id="btn-start" class="btn primary">START RUN</button>
+          <button id="btn-controls" class="btn">CONTROLS</button>
+          <div class="settings">
+            <label class="setting-row">
+              <span>MOUSE SENSITIVITY</span>
+              <input id="set-sens" type="range" min="0.2" max="3" step="0.05" value="1" />
+            </label>
+            <label class="setting-row check">
+              <input id="set-motion" type="checkbox" />
+              <span>REDUCED CAMERA MOTION</span>
+            </label>
+          </div>
+          <p class="best" id="menu-best"></p>
+        </div>
+
+        <div class="panel hidden" id="menu-controls">
+          <h2 class="panel-title">CONTROLS</h2>
+          <table class="controls-table">
+            <tbody>
+              <tr><td class="key">W A S D</td><td>Move</td></tr>
+              <tr><td class="key">MOUSE</td><td>Look</td></tr>
+              <tr><td class="key">SHIFT</td><td>Sprint</td></tr>
+              <tr><td class="key">SPACE</td><td>Jump (hold for height)</td></tr>
+              <tr><td class="key">CTRL / C</td><td>Slide</td></tr>
+              <tr><td class="key">E</td><td>Vault</td></tr>
+              <tr><td class="key">R</td><td>Restart from checkpoint</td></tr>
+              <tr><td class="key">ESC</td><td>Pause</td></tr>
+            </tbody>
+          </table>
+          <p class="tip">Chain moves to keep momentum: sprint into jumps, slide under ducts, run red walls.</p>
+          <button id="btn-controls-back" class="btn">BACK</button>
+        </div>
+      </div>
+
+      <!-- Pause menu -->
+      <div id="pause" class="overlay hidden">
+        <div class="panel">
+          <h2 class="panel-title">PAUSED</h2>
+          <button id="btn-resume" class="btn primary">RESUME</button>
+          <button id="btn-restart" class="btn">RESTART RUN</button>
+          <button id="btn-quit" class="btn">QUIT TO MENU</button>
+          <div class="settings">
+            <label class="setting-row">
+              <span>MOUSE SENSITIVITY</span>
+              <input id="pause-sens" type="range" min="0.2" max="3" step="0.05" value="1" />
+            </label>
+            <label class="setting-row check">
+              <input id="pause-motion" type="checkbox" />
+              <span>REDUCED CAMERA MOTION</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Finish screen -->
+      <div id="finish" class="overlay hidden">
+        <div class="panel">
+          <h2 class="panel-title finish-title">LEVEL COMPLETE</h2>
+          <div id="finish-newbest" class="newbest hidden">NEW BEST</div>
+          <div class="times">
+            <div class="time-row"><span>TIME</span><strong id="finish-time">0:00.0</strong></div>
+            <div class="time-row"><span>BEST</span><strong id="finish-best">—</strong></div>
+          </div>
+          <button id="btn-again" class="btn primary">RUN AGAIN</button>
+          <button id="btn-finish-menu" class="btn">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
