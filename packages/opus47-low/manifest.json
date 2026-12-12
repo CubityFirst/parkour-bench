@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "slug": "opus47-low",
+  "title": "Rooftop Flow",
+  "blurb": "Six sections and five checkpoints, from a tutorial roof to a final sprint to a red finish.",
+  "model": {
+    "family": "Opus 4.7",
+    "id": "claude-opus-4-7",
+    "provider": "claudeAgent",
+    "effort": "low"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-12T14:58:31.720Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "rooftop-flow-best"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "After fix round 1 (spawned facing away from the course, showing only arms and sky), it faces the course; sprinting reaches 12 m/s past the red vault block and stops against the low raised step that needs a jump."
+  },
+  "fixRounds": [
+    {
+      "issue": "Player spawns facing away from the course (level runs +Z, forward at yaw 0 is -Z); the view shows only arms and empty sky and sprinting never reaches the first section.",
+      "at": "2026-12-12T14:55:23.349Z"
+    }
+  ],
+  "notes": ""
+}
