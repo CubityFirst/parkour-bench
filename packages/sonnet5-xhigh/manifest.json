@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "slug": "sonnet5-xhigh",
+  "title": "Rooftop Flow",
+  "blurb": "About 250 m in six sections and six checkpoints, with a forced wall-run gap.",
+  "model": {
+    "family": "Sonnet 5",
+    "id": "claude-sonnet-5",
+    "provider": "claudeAgent",
+    "effort": "xhigh"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-12T00:08:23.990Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "rooftop-flow.best-time",
+    "rooftop-flow.settings"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "After fix round 1 (pause on lock-lost transition, retry on pointerlockerror): in visible Chrome the timer runs, the player sprints over the first red block and stops at a red-marked gap edge. Headless frames still show PAUSED because headless Chrome denies pointer lock."
+  },
+  "fixRounds": [
+    {
+      "issue": "Game pauses on the first frame after Start: Game.frame pauses whenever playing and not pointer-locked, but pointer lock lands asynchronously, so even a granted lock shows the PAUSED screen with the timer at 0.",
+      "at": "2026-12-12T00:00:25.834Z"
+    }
+  ],
+  "notes": ""
+}

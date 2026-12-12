@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROOFTOP FLOW</title>
+  <link rel="stylesheet" href="/src/styles/main.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="viewport"></canvas>
+
+    <div id="crosshair"></div>
+
+    <div id="hud" class="hidden">
+      <div id="hud-timer">00:00.0</div>
+      <div id="hud-checkpoint"></div>
+      <div id="hud-hint"></div>
+      <div id="speed-fov-indicator"></div>
+    </div>
+
+    <div id="menu-screen" class="screen">
+      <div class="panel menu-panel">
+        <h1 class="title">ROOFTOP FLOW</h1>
+        <p class="subtitle">a first-person parkour sprint across the skyline</p>
+        <div class="menu-buttons">
+          <button id="btn-start" class="btn btn-primary">START GAME</button>
+          <button id="btn-controls" class="btn">CONTROLS</button>
+        </div>
+        <div class="settings">
+          <label class="setting-row">
+            <span>Mouse Sensitivity</span>
+            <input id="sensitivity-slider" type="range" min="0.2" max="3" step="0.05" value="1" />
+          </label>
+          <label class="setting-row">
+            <span>Reduce Camera Motion</span>
+            <input id="reduced-motion-toggle" type="checkbox" />
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div id="controls-screen" class="screen hidden">
+      <div class="panel">
+        <h2>CONTROLS</h2>
+        <table class="controls-table">
+          <tr><td>WASD</td><td>Move</td></tr>
+          <tr><td>Mouse</td><td>Look</td></tr>
+          <tr><td>Shift</td><td>Sprint</td></tr>
+          <tr><td>Space</td><td>Jump</td></tr>
+          <tr><td>Ctrl / C</td><td>Slide</td></tr>
+          <tr><td>E</td><td>Vault / Interact</td></tr>
+          <tr><td>R</td><td>Restart from Checkpoint</td></tr>
+          <tr><td>Esc</td><td>Pause</td></tr>
+        </table>
+        <button id="btn-controls-back" class="btn btn-primary">BACK</button>
+      </div>
+    </div>
+
+    <div id="pause-screen" class="screen hidden">
+      <div class="panel">
+        <h2>PAUSED</h2>
+        <div class="menu-buttons">
+          <button id="btn-resume" class="btn btn-primary">RESUME</button>
+          <button id="btn-restart-pause" class="btn">RESTART FROM CHECKPOINT</button>
+          <button id="btn-quit" class="btn">QUIT TO MENU</button>
+        </div>
+        <div class="settings">
+          <label class="setting-row">
+            <span>Mouse Sensitivity</span>
+            <input id="sensitivity-slider-pause" type="range" min="0.2" max="3" step="0.05" value="1" />
+          </label>
+          <label class="setting-row">
+            <span>Reduce Camera Motion</span>
+            <input id="reduced-motion-toggle-pause" type="checkbox" />
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div id="finish-screen" class="screen hidden">
+      <div class="panel">
+        <h2 class="finish-title">LEVEL COMPLETE</h2>
+        <div class="finish-time">
+          <div class="finish-row"><span>Time</span><strong id="finish-time-value">00:00.0</strong></div>
+          <div class="finish-row"><span>Best</span><strong id="finish-best-value">--:--.-</strong></div>
+        </div>
+        <button id="btn-restart-finish" class="btn btn-primary">RESTART</button>
+      </div>
+    </div>
+
+    <div id="loading-screen" class="screen">
+      <div class="panel">
+        <h2>LOADING...</h2>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
