@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ROOFTOP FLOW</title>
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game"></canvas>
+
+      <!-- In-game HUD -->
+      <div id="hud" class="hidden">
+        <div class="crosshair"></div>
+        <div id="section" class="section"></div>
+        <div id="timer" class="timer">0:00.00</div>
+        <div id="hint" class="hint"></div>
+        <div id="checkpoint" class="toast"></div>
+        <div id="speed" class="speed">0.0 M/S</div>
+      </div>
+
+      <div id="fade"></div>
+
+      <!-- Main menu + controls -->
+      <div id="menu" class="overlay">
+        <div class="panel">
+          <div id="menu-main">
+            <h1>ROOFTOP FLOW</h1>
+            <p class="tagline">Run the city. Keep the momentum.</p>
+            <button id="btn-start">Start Game</button>
+            <button id="btn-controls" class="secondary">Controls</button>
+            <div class="settings">
+              <label>
+                <span>Mouse sensitivity <b id="sens-val">1.0×</b></span>
+                <input id="sens" type="range" min="0.5" max="3" step="0.1" value="1" />
+              </label>
+              <label>
+                <span>Camera motion</span>
+                <select id="motion">
+                  <option value="full">Full</option>
+                  <option value="reduced">Reduced</option>
+                </select>
+              </label>
+            </div>
+            <p class="best">Best time: <span id="best-menu">--</span></p>
+          </div>
+
+          <div id="menu-controls" class="hidden">
+            <h2>CONTROLS</h2>
+            <table class="keys">
+              <tr><td>W A S D</td><td>Move</td></tr>
+              <tr><td>Mouse</td><td>Look around</td></tr>
+              <tr><td>Shift</td><td>Sprint</td></tr>
+              <tr><td>Space</td><td>Jump (hold for higher jump, tap airborne near a wall to wall-run)</td></tr>
+              <tr><td>Ctrl / C</td><td>Slide (while running)</td></tr>
+              <tr><td>E</td><td>Vault / interact</td></tr>
+              <tr><td>R</td><td>Restart from checkpoint</td></tr>
+              <tr><td>Esc</td><td>Pause / unlock mouse</td></tr>
+            </table>
+            <button id="btn-back" class="secondary">Back</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pause -->
+      <div id="pause" class="overlay hidden">
+        <div class="panel">
+          <h2>PAUSED</h2>
+          <button id="btn-resume">Resume</button>
+          <button id="btn-pause-restart" class="secondary">Restart from checkpoint</button>
+          <button id="btn-pause-menu" class="secondary">Main menu</button>
+        </div>
+      </div>
+
+      <!-- Finish -->
+      <div id="finish" class="overlay hidden">
+        <div class="panel">
+          <h2>LEVEL COMPLETE</h2>
+          <p class="stat">Time <b id="final-time">--</b></p>
+          <p class="stat">Best <b id="best-time">--</b> <span id="new-best" class="new-best hidden">NEW BEST</span></p>
+          <button id="btn-restart">Restart</button>
+          <button id="btn-finish-menu" class="secondary">Main menu</button>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
