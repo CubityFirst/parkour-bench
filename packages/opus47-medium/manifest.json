@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "slug": "opus47-medium",
+  "title": "Rooftop Flow",
+  "blurb": "Six sections with a slide tunnel, a wall-run gap, five checkpoints and a red finish gate.",
+  "model": {
+    "family": "Opus 4.7",
+    "id": "claude-opus-4-7",
+    "provider": "claudeAgent",
+    "effort": "medium"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-12T15:08:30.417Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "After fix round 1 (canvas laid out below the viewport so only the page background showed, and spawn facing away from the course), the course is visible; sprinting reaches 10.5 m/s and stops at the red vault block. No storage keys found, so best time may not persist."
+  },
+  "fixRounds": [
+    {
+      "issue": "After Start the view is nothing but flat sky, idle and sprinting; the speed readout swings 3-36 m/s as if falling and respawning; no rooftop ever visible.",
+      "at": "2026-12-12T14:58:01.649Z"
+    }
+  ],
+  "notes": ""
+}
