@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ROOFTOP FLOW</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- ===== In-game HUD ===== -->
+      <div id="hud" class="hidden">
+        <div id="crosshair"></div>
+        <div id="timer">00:00.00</div>
+        <div id="speedo"><span id="speed-value">0</span><span class="unit">km/h</span></div>
+        <div id="state-tag"></div>
+        <div id="toast"></div>
+        <div id="hint"></div>
+        <div id="vignette"></div>
+      </div>
+
+      <!-- ===== Main menu ===== -->
+      <div id="menu" class="screen">
+        <div class="menu-inner">
+          <div class="brandline"></div>
+          <h1 class="title">ROOFTOP<span class="accent">FLOW</span></h1>
+          <p class="subtitle">First-person rooftop parkour</p>
+
+          <div class="panel" id="panel-main">
+            <button class="btn primary" id="btn-start">START RUN</button>
+            <button class="btn" id="btn-controls">CONTROLS</button>
+            <div class="setting">
+              <label for="sens">MOUSE SENSITIVITY</label>
+              <div class="setting-row">
+                <input type="range" id="sens" min="0.3" max="3" step="0.05" value="1" />
+                <span class="setting-value" id="sens-value">1.00</span>
+              </div>
+            </div>
+            <div class="setting">
+              <label for="motion">CAMERA MOTION</label>
+              <div class="setting-row">
+                <input type="range" id="motion" min="0" max="1" step="0.05" value="1" />
+                <span class="setting-value" id="motion-value">100%</span>
+              </div>
+            </div>
+            <div class="best-line">BEST TIME <span id="menu-best">—</span></div>
+          </div>
+
+          <div class="panel hidden" id="panel-controls">
+            <h2>CONTROLS</h2>
+            <ul class="keylist">
+              <li><kbd>W A S D</kbd><span>Move</span></li>
+              <li><kbd>Mouse</kbd><span>Look</span></li>
+              <li><kbd>Shift</kbd><span>Sprint</span></li>
+              <li><kbd>Space</kbd><span>Jump &middot; hold for height &middot; jump off walls</span></li>
+              <li><kbd>Ctrl / C</kbd><span>Slide</span></li>
+              <li><kbd>E</kbd><span>Vault / mantle</span></li>
+              <li><kbd>R</kbd><span>Respawn at checkpoint</span></li>
+              <li><kbd>Esc</kbd><span>Pause</span></li>
+            </ul>
+            <p class="tip">
+              Run along a <strong class="accent">red</strong> wall while airborne to wall&#8209;run.
+              Red marks the route &mdash; follow it.
+            </p>
+            <button class="btn" id="btn-back">BACK</button>
+          </div>
+
+          <p class="footnote">Click START, then move the mouse to look. Press ESC to release the cursor.</p>
+        </div>
+      </div>
+
+      <!-- ===== Pause ===== -->
+      <div id="pause" class="screen hidden">
+        <div class="menu-inner narrow">
+          <h1 class="title small">PAUSED</h1>
+          <div class="panel">
+            <button class="btn primary" id="btn-resume">RESUME</button>
+            <button class="btn" id="btn-restart-cp">RESTART CHECKPOINT</button>
+            <button class="btn" id="btn-quit">QUIT TO MENU</button>
+            <div class="setting">
+              <label for="sens2">MOUSE SENSITIVITY</label>
+              <div class="setting-row">
+                <input type="range" id="sens2" min="0.3" max="3" step="0.05" value="1" />
+                <span class="setting-value" id="sens2-value">1.00</span>
+              </div>
+            </div>
+            <div class="setting">
+              <label for="motion2">CAMERA MOTION</label>
+              <div class="setting-row">
+                <input type="range" id="motion2" min="0" max="1" step="0.05" value="1" />
+                <span class="setting-value" id="motion2-value">100%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== Finish ===== -->
+      <div id="finish" class="screen hidden">
+        <div class="menu-inner narrow">
+          <div class="brandline"></div>
+          <h1 class="title small">LEVEL <span class="accent">COMPLETE</span></h1>
+          <div class="panel">
+            <div class="result-row big"><span>TIME</span><strong id="finish-time">00:00.00</strong></div>
+            <div class="result-row"><span>BEST</span><strong id="finish-best">00:00.00</strong></div>
+            <div class="result-row"><span>CHECKPOINT RESETS</span><strong id="finish-resets">0</strong></div>
+            <div id="pb-banner" class="pb hidden">NEW PERSONAL BEST</div>
+            <button class="btn primary" id="btn-again">RUN AGAIN</button>
+            <button class="btn" id="btn-menu">MAIN MENU</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="loading" class="screen">
+        <div class="menu-inner narrow">
+          <h1 class="title small">LOADING</h1>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
