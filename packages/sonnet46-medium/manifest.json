@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "slug": "sonnet46-medium",
+  "title": "Rooftop Flow",
+  "blurb": "Six sections with spinning red checkpoint pillars, wall-runs, vaults and a final sprint.",
+  "model": {
+    "family": "Sonnet 4.6",
+    "id": "claude-sonnet-4-6",
+    "provider": "claudeAgent",
+    "effort": "medium"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-12T15:14:58.877Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "rf_best"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "After fix round 1 (landing put the player's feet inside the floor, so they sank through roofs in a fall/respawn loop, and spawn faced away from the course), it stands on the start roof facing the course; sprinting crosses it and stops at the red vault block."
+  },
+  "fixRounds": [
+    {
+      "issue": "After Start the player stands among tall columns over a dark-grey floor, not on a rooftop; holding Shift+W cycles through fall/respawn about every 1.7 s with no rooftop ever under the player.",
+      "at": "2026-12-12T15:05:47.894Z"
+    }
+  ],
+  "notes": ""
+}
