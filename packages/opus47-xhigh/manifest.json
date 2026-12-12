@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "slug": "opus47-xhigh",
+  "title": "Rooftop Flow",
+  "blurb": "Six sections tuned to the movement, with a wall-run gap that can't be crossed without it.",
+  "model": {
+    "family": "Opus 4.7",
+    "id": "claude-opus-4-7",
+    "provider": "claudeAgent",
+    "effort": "xhigh"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-12T15:14:03.363Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "rooftop-flow.best-time.v1"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Stands on the start roof facing the course; sprinting holds 9.4 m/s past the red checkpoint ring, drops into the first gap (needs a jump) and respawns. Respawn deliberately clears held keys, so movement resumes on the next key press."
+  },
+  "fixRounds": [],
+  "notes": ""
+}
