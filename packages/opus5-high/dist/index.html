@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Crect x='6' y='6' width='20' height='20' fill='%23e8382b'/%3E%3C/svg%3E"
+    />
+    <title>ROOFTOP FLOW</title>
+    <script type="module" crossorigin src="./assets/index-CY5-yvd3.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CRZb405C.css">
+  </head>
+  <body>
+    <canvas id="viewport"></canvas>
+
+    <!-- ===================== HUD ===================== -->
+    <div id="hud" class="layer hidden">
+      <div id="crosshair"><span></span><span></span></div>
+
+      <div id="hud-top">
+        <div id="timer">00:00.00</div>
+        <div id="section-label">SECTION 1 — WARM UP</div>
+      </div>
+
+      <div id="hud-left">
+        <div id="speed-wrap">
+          <div id="speed-bar"><i></i></div>
+          <div id="speed-value">0.0 <small>m/s</small></div>
+        </div>
+      </div>
+
+      <div id="state-badge"></div>
+      <div id="hint"></div>
+      <div id="toast"></div>
+      <div id="vignette"></div>
+      <div id="speedlines"></div>
+      <div id="flash"></div>
+    </div>
+
+    <!-- ===================== MAIN MENU ===================== -->
+    <div id="menu" class="layer overlay">
+      <div class="panel">
+        <h1 class="title">ROOFTOP<span class="accent">FLOW</span></h1>
+        <p class="tagline">First-person rooftop parkour. Keep your momentum.</p>
+
+        <div class="menu-body">
+          <div id="menu-main" class="menu-page">
+            <button id="btn-start" class="btn primary">START RUN</button>
+            <button id="btn-controls" class="btn">CONTROLS</button>
+            <button id="btn-settings" class="btn">SETTINGS</button>
+            <div class="best-line">BEST TIME <b id="menu-best">--:--.--</b></div>
+          </div>
+
+          <div id="menu-controls" class="menu-page hidden">
+            <table class="keys">
+              <tr><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></td><td>Move</td></tr>
+              <tr><td><kbd>Mouse</kbd></td><td>Look</td></tr>
+              <tr><td><kbd>Shift</kbd></td><td>Sprint (hold)</td></tr>
+              <tr><td><kbd>Space</kbd></td><td>Jump — hold for higher, tap for short</td></tr>
+              <tr><td><kbd>Ctrl</kbd> / <kbd>C</kbd></td><td>Slide while running &mdash; hold to stay crouched</td></tr>
+              <tr><td><kbd>E</kbd></td><td>Vault obstacle / interact</td></tr>
+              <tr><td><kbd>R</kbd></td><td>Respawn at last checkpoint</td></tr>
+              <tr><td><kbd>Esc</kbd></td><td>Pause / release mouse</td></tr>
+            </table>
+            <p class="small">Sprint into a wall beside a long gap while airborne to <b class="accent">wall run</b>.
+              Jump toward a ledge you are just under to <b class="accent">mantle</b> up.
+              Red surfaces always mark the route.</p>
+            <button class="btn back">BACK</button>
+          </div>
+
+          <div id="menu-settings" class="menu-page hidden">
+            <label class="setting">
+              <span>MOUSE SENSITIVITY <b id="val-sens">1.00</b></span>
+              <input id="set-sens" type="range" min="0.2" max="3" step="0.05" value="1" />
+            </label>
+            <label class="setting">
+              <span>CAMERA MOTION <b id="val-motion">100%</b></span>
+              <input id="set-motion" type="range" min="0" max="1" step="0.05" value="1" />
+            </label>
+            <label class="setting">
+              <span>FIELD OF VIEW <b id="val-fov">72</b></span>
+              <input id="set-fov" type="range" min="60" max="95" step="1" value="72" />
+            </label>
+            <label class="setting row">
+              <span>BLOOM</span>
+              <input id="set-bloom" type="checkbox" checked />
+            </label>
+            <label class="setting row">
+              <span>SHADOWS</span>
+              <input id="set-shadows" type="checkbox" checked />
+            </label>
+            <label class="setting row">
+              <span>AUDIO</span>
+              <input id="set-audio" type="checkbox" checked />
+            </label>
+            <label class="setting row">
+              <span>SHOW HANDS</span>
+              <input id="set-hands" type="checkbox" checked />
+            </label>
+            <button class="btn back">BACK</button>
+          </div>
+        </div>
+      </div>
+      <div class="footer-note">Click START, then move the mouse to look around.</div>
+    </div>
+
+    <!-- ===================== PAUSE ===================== -->
+    <div id="pause" class="layer overlay hidden">
+      <div class="panel small-panel">
+        <h2>PAUSED</h2>
+        <div id="pause-time" class="mono-big">00:00.00</div>
+        <button id="btn-resume" class="btn primary">RESUME</button>
+        <button id="btn-restart-cp" class="btn">RESTART AT CHECKPOINT</button>
+        <button id="btn-restart-run" class="btn">RESTART RUN</button>
+        <button id="btn-quit" class="btn ghost">MAIN MENU</button>
+      </div>
+    </div>
+
+    <!-- ===================== FINISH ===================== -->
+    <div id="finish" class="layer overlay hidden">
+      <div class="panel small-panel">
+        <h2 class="accent">LEVEL COMPLETE</h2>
+        <div class="result-row"><span>TIME</span><b id="finish-time" class="mono-big">00:00.00</b></div>
+        <div class="result-row"><span>BEST</span><b id="finish-best" class="mono-big">00:00.00</b></div>
+        <div id="finish-new" class="newbest hidden">NEW PERSONAL BEST</div>
+        <div class="result-row sub"><span>FALLS</span><b id="finish-falls">0</b></div>
+        <button id="btn-again" class="btn primary">RUN AGAIN</button>
+        <button id="btn-finish-menu" class="btn ghost">MAIN MENU</button>
+      </div>
+    </div>
+
+    <!-- ===================== LOADING ===================== -->
+    <div id="loading" class="layer overlay">
+      <div class="loading-inner">
+        <div class="loading-bar"><i></i></div>
+        <div class="loading-text">BUILDING CITY…</div>
+      </div>
+    </div>
+
+  </body>
+</html>

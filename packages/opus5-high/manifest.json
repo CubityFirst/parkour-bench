@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "opus5-high",
+  "title": "Rooftop Flow",
+  "blurb": "Six sections with wall runs, slide gates and mantles; autopilot finishes in 39.7 s.",
+  "model": {
+    "family": "Opus 5",
+    "id": "claude-opus-5",
+    "provider": "claudeAgent",
+    "effort": "high"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-12T01:19:03.434Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "rooftopflow.best.v1",
+    "rooftopflow.settings.v1"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Stands on the start roof (timer waits for movement); sprinting reaches 11.6 m/s with chevrons and a slide prompt, then stops at the red duct."
+  },
+  "fixRounds": [],
+  "notes": ""
+}
