@@ -1,0 +1,251 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  overflow: hidden;
+  background: #000;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: #fff;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#game-container {
+  position: fixed;
+  inset: 0;
+}
+
+#game-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+}
+
+.hidden { display: none !important; }
+
+.menu-content {
+  text-align: center;
+  max-width: 500px;
+  padding: 40px;
+}
+
+.game-title {
+  font-size: 64px;
+  font-weight: 900;
+  letter-spacing: 8px;
+  margin-bottom: 8px;
+  line-height: 1;
+}
+
+.red { color: #e63946; }
+
+.subtitle {
+  font-size: 14px;
+  letter-spacing: 6px;
+  color: #888;
+  margin-bottom: 48px;
+}
+
+.menu-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 36px;
+}
+
+.menu-btn {
+  background: transparent;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  color: #fff;
+  font-size: 16px;
+  letter-spacing: 4px;
+  padding: 14px 32px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+  text-transform: uppercase;
+}
+
+.menu-btn:hover {
+  border-color: #e63946;
+  color: #e63946;
+  background: rgba(230, 57, 70, 0.08);
+}
+
+.menu-btn.primary {
+  border-color: #e63946;
+  background: #e63946;
+  color: #fff;
+}
+
+.menu-btn.primary:hover {
+  background: #c1303f;
+  border-color: #c1303f;
+}
+
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.settings label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: #aaa;
+}
+
+.settings input[type="range"] {
+  width: 140px;
+  accent-color: #e63946;
+}
+
+.settings select {
+  background: transparent;
+  color: #fff;
+  border: 1px solid #555;
+  padding: 4px 8px;
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.settings select option {
+  background: #111;
+}
+
+.controls-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 24px;
+  text-align: left;
+  margin: 32px 0;
+  font-size: 14px;
+}
+
+.controls-grid .key {
+  text-align: right;
+  color: #e63946;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+.controls-grid .action {
+  color: #ccc;
+  letter-spacing: 1px;
+}
+
+#hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+
+#crosshair {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 20px;
+  color: rgba(255, 255, 255, 0.5);
+  font-weight: 300;
+  text-shadow: 0 0 4px rgba(0,0,0,0.5);
+}
+
+#timer {
+  position: absolute;
+  top: 24px;
+  right: 32px;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+  font-variant-numeric: tabular-nums;
+}
+
+#checkpoint-flash {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -80px);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 8px;
+  color: #e63946;
+  text-shadow: 0 2px 12px rgba(230, 57, 70, 0.5);
+  animation: checkpoint-pop 1.5s ease-out forwards;
+}
+
+@keyframes checkpoint-pop {
+  0% { opacity: 0; transform: translate(-50%, -60px) scale(0.8); }
+  15% { opacity: 1; transform: translate(-50%, -80px) scale(1); }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -100px); }
+}
+
+#hint {
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 14px;
+  letter-spacing: 3px;
+  color: rgba(255, 255, 255, 0.7);
+  text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+  transition: opacity 0.3s;
+}
+
+#speed-indicator {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+}
+
+#speed-indicator::after {
+  content: '';
+  display: block;
+  height: 100%;
+  background: #e63946;
+  border-radius: 2px;
+  width: var(--speed, 0%);
+  transition: width 0.1s;
+}
+
+.big-time {
+  font-size: 56px;
+  font-weight: 900;
+  letter-spacing: 4px;
+  margin: 24px 0 8px;
+}
+
+.best-time {
+  font-size: 16px;
+  color: #888;
+  letter-spacing: 2px;
+  margin-bottom: 36px;
+}
