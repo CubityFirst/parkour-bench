@@ -40,7 +40,11 @@ substitute silently.
     not available for this API key", and `claude-haiku-4-5` with "400 unknown provider for
     model claude-haiku-4-5", although both are listed by `orchestrator_capabilities`.
     `claude-opus-5` works. Start one test run before starting a batch on a Claude model
-    that has not been used before.
+    that has not been used before. Sonnet 5 worked once the user enabled it.
+  - Claude (2026-12-12): `claude-haiku-4-5` (again) and `claude-opus-4-5` fail with "400
+    unknown provider"; `claude-opus-4-8`, `claude-opus-4-7`, `claude-opus-4-6` and
+    `claude-sonnet-4-6` work. The 4.6 models have no `xhigh` effort (low, medium, high,
+    max, ultrathink), so their sets have four levels.
 - **Concurrency:** five OpenCode Go runs in parallel used up the Go usage cap in about
   20 minutes, so run **at most 2 Go jobs at once**. The Grok subscription (`grok`
   provider) hit "Grok usage limit reached" with 4 runs at once, and again with 4 in flight
