@@ -9,7 +9,8 @@ export const runsDir = join(root, 'runs');
 export const packagesDir = join(root, 'packages');
 export const briefDir = join(root, 'brief');
 // 'default' is for models that offer no effort setting (e.g. Kimi K2.7 Code).
-export const EFFORTS = ['low', 'medium', 'high', 'xhigh', 'max', 'persistent', 'default'];
+// 'low-ultracode' is low effort with Claude Code's ultracode (multi-agent workflow) mode on.
+export const EFFORTS = ['low', 'low-ultracode', 'medium', 'high', 'xhigh', 'max', 'persistent', 'default'];
 export const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 // `--key value` and `--flag` pairs; anything else is positional.
