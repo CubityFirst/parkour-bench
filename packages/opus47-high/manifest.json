@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "slug": "opus47-high",
+  "title": "Rooftop Flow",
+  "blurb": "Six sections with a slide corridor, a wall-run and a finish gate, set in a 260-tower city.",
+  "model": {
+    "family": "Opus 4.7",
+    "id": "claude-opus-4-7",
+    "provider": "claudeAgent",
+    "effort": "high"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-12T15:17:16.987Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "rooftop-flow.best"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "After fix round 1 (spawn faced a parapet and the player wedged against it, grounded, so the fall respawn never fired), it faces the course; sprinting holds 40 km/h between the AC units, runs off the roof into the first gap, falls and respawns. The fix also removed the start-roof and finish parapets."
+  },
+  "fixRounds": [
+    {
+      "issue": "Holding Shift+W, the player leaves the start roof at about 2 s and then sits frozen at 0 km/h below/beyond it, over the visual ground plane, for 8 s+ with no respawn (soft-lock).",
+      "at": "2026-12-12T15:03:50.941Z"
+    }
+  ],
+  "notes": ""
+}

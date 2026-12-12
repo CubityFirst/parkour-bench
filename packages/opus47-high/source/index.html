@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ROOFTOP FLOW</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fafbfc'/%3E%3Crect x='4' y='18' width='24' height='10' fill='%23e63025'/%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas"></canvas>
+
+      <div id="menu" class="overlay">
+        <div class="menu-inner">
+          <h1 class="title">ROOFTOP<span class="accent">FLOW</span></h1>
+          <p class="subtitle">a first-person parkour sprint across a minimalist skyline</p>
+          <button id="start-btn" class="btn primary">START RUN</button>
+          <button id="controls-btn" class="btn">CONTROLS</button>
+          <div class="settings">
+            <label>
+              Mouse sensitivity
+              <input id="sensitivity" type="range" min="0.05" max="0.6" step="0.01" value="0.18" />
+              <span id="sensitivity-value">0.18</span>
+            </label>
+            <label class="checkbox">
+              <input id="reduce-motion" type="checkbox" />
+              Reduce camera motion
+            </label>
+          </div>
+          <p class="hint">Desktop browser only. Pointer-lock required.</p>
+        </div>
+      </div>
+
+      <div id="controls-screen" class="overlay hidden">
+        <div class="menu-inner narrow">
+          <h2>CONTROLS</h2>
+          <table class="controls-table">
+            <tr><td>WASD</td><td>Move</td></tr>
+            <tr><td>Mouse</td><td>Look</td></tr>
+            <tr><td>Shift</td><td>Sprint</td></tr>
+            <tr><td>Space</td><td>Jump (hold higher)</td></tr>
+            <tr><td>Ctrl / C</td><td>Slide</td></tr>
+            <tr><td>E</td><td>Vault</td></tr>
+            <tr><td>R</td><td>Reset to checkpoint</td></tr>
+            <tr><td>Esc</td><td>Pause</td></tr>
+          </table>
+          <button id="controls-back" class="btn">BACK</button>
+        </div>
+      </div>
+
+      <div id="hud" class="hud hidden">
+        <div id="crosshair"></div>
+        <div id="timer">0:00.00</div>
+        <div id="speed">0 u/s</div>
+        <div id="checkpoint-toast" class="toast hidden"></div>
+        <div id="context-hint" class="context-hint hidden"></div>
+        <div id="action-hint" class="action-hint hidden"></div>
+      </div>
+
+      <div id="pause" class="overlay hidden">
+        <div class="menu-inner">
+          <h2>PAUSED</h2>
+          <button id="resume-btn" class="btn primary">RESUME</button>
+          <button id="restart-btn" class="btn">RESTART LEVEL</button>
+          <button id="quit-btn" class="btn">QUIT TO MENU</button>
+        </div>
+      </div>
+
+      <div id="finish" class="overlay hidden">
+        <div class="menu-inner">
+          <h2 class="finish-title">LEVEL <span class="accent">COMPLETE</span></h2>
+          <div class="time-display">
+            <div><span class="time-label">TIME</span><span id="finish-time">0:00.00</span></div>
+            <div><span class="time-label">BEST</span><span id="best-time">0:00.00</span></div>
+          </div>
+          <button id="finish-restart" class="btn primary">RUN AGAIN</button>
+          <button id="finish-quit" class="btn">QUIT</button>
+        </div>
+      </div>
+
+      <div id="pointer-lock-lost" class="toast center hidden">Click to resume</div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
