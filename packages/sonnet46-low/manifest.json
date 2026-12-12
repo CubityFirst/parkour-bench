@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "slug": "sonnet46-low",
+  "title": "Rooftop Flow",
+  "blurb": "Six sections with slide ducts, a 12 m wall-run gap and a red-carpeted finish line.",
+  "model": {
+    "family": "Sonnet 4.6",
+    "id": "claude-sonnet-4-6",
+    "provider": "claudeAgent",
+    "effort": "low"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-12T15:12:00.173Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "rooftopflow_best"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Stands on the start roof facing the course; sprinting runs to the first gap, drops in (needs a jump) and respawns at the start. Visuals are sparse: flat roofs, no background city in view."
+  },
+  "fixRounds": [],
+  "notes": ""
+}
