@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROOFTOP FLOW</title>
+</head>
+<body>
+  <div id="app"></div>
+
+  <div id="hud" class="hidden">
+    <div id="crosshair"></div>
+    <div id="timer">00:00.00</div>
+    <div id="section"></div>
+    <div id="speed"><span id="speed-val">0</span><small>m/s</small></div>
+    <div id="hint"></div>
+    <div id="toast"></div>
+    <div id="vignette"></div>
+  </div>
+
+  <div id="menu" class="screen">
+    <div class="panel">
+      <div class="brand"><span class="bar"></span><h1>ROOFTOP<b>FLOW</b></h1></div>
+      <p class="tag">A first-person rooftop run. Keep moving.</p>
+      <div class="buttons">
+        <button id="btn-start" class="primary">START RUN</button>
+        <button id="btn-controls">CONTROLS</button>
+      </div>
+      <div class="settings">
+        <label>Mouse sensitivity <span id="sens-val">1.00</span>
+          <input id="sens" type="range" min="0.2" max="3" step="0.05" />
+        </label>
+        <label>Volume <span id="vol-val">70</span>
+          <input id="vol" type="range" min="0" max="1" step="0.05" />
+        </label>
+        <label class="check"><input id="reduced" type="checkbox" /> Reduced camera motion</label>
+      </div>
+      <p class="best">Best time: <span id="best-menu">—</span></p>
+    </div>
+  </div>
+
+  <div id="controls" class="screen hidden">
+    <div class="panel">
+      <h2>CONTROLS</h2>
+      <table>
+        <tr><td>W A S D</td><td>Move</td></tr>
+        <tr><td>Mouse</td><td>Look</td></tr>
+        <tr><td>Shift</td><td>Sprint</td></tr>
+        <tr><td>Space</td><td>Jump (hold for higher) · wall-jump off walls</td></tr>
+        <tr><td>Ctrl / C</td><td>Slide (while running)</td></tr>
+        <tr><td>E</td><td>Vault / climb</td></tr>
+        <tr><td>R</td><td>Restart from checkpoint</td></tr>
+        <tr><td>Esc</td><td>Pause</td></tr>
+      </table>
+      <p class="note">Wall-run: sprint, jump toward a <b class="red">red wall</b> at an angle and hold W.<br/>Ledges: hold W while jumping at a ledge to mantle up.</p>
+      <button id="btn-back">BACK</button>
+    </div>
+  </div>
+
+  <div id="pause" class="screen hidden">
+    <div class="panel">
+      <h2>PAUSED</h2>
+      <div class="buttons">
+        <button id="btn-resume" class="primary">RESUME</button>
+        <button id="btn-cp">RESTART CHECKPOINT</button>
+        <button id="btn-restart">RESTART RUN</button>
+        <button id="btn-menu">MAIN MENU</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="finish" class="screen hidden">
+    <div class="panel">
+      <h2 class="big">LEVEL COMPLETE</h2>
+      <div class="result"><span>TIME</span><b id="fin-time">00:00.00</b></div>
+      <div class="result"><span>BEST</span><b id="fin-best">00:00.00</b></div>
+      <p id="fin-new" class="red hidden">NEW BEST!</p>
+      <div class="buttons">
+        <button id="btn-again" class="primary">RESTART</button>
+        <button id="btn-fin-menu">MAIN MENU</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

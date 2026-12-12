@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "opus-low-ultracode",
+  "title": "Rooftop Flow",
+  "blurb": "Six sections with red checkpoint gates, a wall-run gap and a red finish arch.",
+  "model": {
+    "family": "Opus 5.5",
+    "id": "claude-opus-5-5",
+    "provider": "claudeAgent",
+    "effort": "low-ultracode"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-12T21:09:36.592Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "rooftop-flow.best",
+    "rooftop-flow.settings"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Low effort with ultracode on. Stands on the start roof; sprinting reaches 11 m/s and stops at the red vault block in section 1. The model's own bot cleared all six sections; it notes the route is short (about 32 s for the bot)."
+  },
+  "fixRounds": [],
+  "notes": ""
+}
