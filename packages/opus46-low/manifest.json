@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "slug": "opus46-low",
+  "title": "Rooftop Flow",
+  "blurb": "Six sections from tutorial to final sprint, with slides, a wall-run gap and vaults.",
+  "model": {
+    "family": "Opus 4.6",
+    "id": "claude-opus-4-6",
+    "provider": "claudeAgent",
+    "effort": "low"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-12T14:55:53.868Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "rf-best",
+    "rf-sens"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "After fix round 1 (spawned facing away from the course and fell off the back of the start roof in a respawn loop), it faces the course; sprinting crosses the start roof and stops at the red vent duct. The model only checked the build until the fix round."
+  },
+  "fixRounds": [
+    {
+      "issue": "Player spawns facing away from the course (yaw = Math.PI faces +Z), 4.5 m from the back edge of the start roof; sprinting runs off it into an endless fall/respawn loop.",
+      "at": "2026-12-12T14:53:59.644Z"
+    }
+  ],
+  "notes": ""
+}
