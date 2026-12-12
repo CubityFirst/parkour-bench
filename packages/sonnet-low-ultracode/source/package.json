@@ -1,0 +1,24 @@
+{
+  "name": "rooftop-flow",
+  "private": true,
+  "version": "1.0.0",
+  "description": "ROOFTOP FLOW - a Mirror's Edge inspired first-person parkour game (Three.js + TypeScript + Vite)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "sim": "tsx tools/simulate.ts"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.187.0",
+    "tsx": "^4.20.0",
+    "typescript": "~5.9.3",
+    "vite": "^8.0.0"
+  }
+}

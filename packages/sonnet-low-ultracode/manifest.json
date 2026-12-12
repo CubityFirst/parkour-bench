@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "sonnet-low-ultracode",
+  "title": "Rooftop Flow",
+  "blurb": "Six sections with a 16 m wall-run gap, ducts to slide under and a red finish arch.",
+  "model": {
+    "family": "Sonnet 5.5",
+    "id": "claude-sonnet-5-5",
+    "provider": "claudeAgent",
+    "effort": "low-ultracode"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-12T21:15:05.721Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "rooftop-flow.best.v1",
+    "rooftop-flow.settings.v1"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Low effort with ultracode on. Stands on the start roof; sprinting reaches 36 km/h and stops at the red vault block in section 1. The harness sprint shots stay at the start because the menu swallows keys pressed in the same instant as Enter; held a moment later, they work. Keeps the model's tools/simulate.ts bot."
+  },
+  "fixRounds": [],
+  "notes": ""
+}

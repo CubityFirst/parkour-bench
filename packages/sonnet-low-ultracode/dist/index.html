@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ROOFTOP FLOW</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e3231c'/%3E%3Cpath d='M6 24 L16 8 L26 24Z' fill='%23fff'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-BqQrzB-r.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-7BsY-bM0.css">
+  </head>
+  <body>
+    <canvas id="game-canvas"></canvas>
+
+    <!-- In-game HUD -->
+    <div id="hud" class="hidden">
+      <div id="crosshair"></div>
+      <div id="timer">00:00.00</div>
+      <div id="section-label"></div>
+      <div id="speed-label"></div>
+      <div id="hint"></div>
+      <div id="toast"></div>
+      <div id="speed-vignette"></div>
+    </div>
+    <div id="fade"></div>
+
+    <!-- Menus -->
+    <div id="menu" class="overlay">
+      <div class="panel">
+        <div class="eyebrow">A PARKOUR RUN ACROSS THE ROOFTOPS</div>
+        <h1 id="menu-title">ROOFTOP <span>FLOW</span></h1>
+        <p id="menu-sub">Sprint. Slide. Wall-run. Don't stop.</p>
+        <div class="buttons">
+          <button id="btn-start" class="primary">START GAME</button>
+          <button id="btn-resume" class="primary hidden">RESUME</button>
+          <button id="btn-restart-cp" class="hidden">RESTART FROM CHECKPOINT</button>
+          <button id="btn-restart-run" class="hidden">RESTART RUN</button>
+          <button id="btn-controls">CONTROLS</button>
+        </div>
+        <div class="settings">
+          <label>
+            <span>Mouse sensitivity <b id="sens-value">1.00</b></span>
+            <input id="sens" type="range" min="0.2" max="3" step="0.05" value="1" />
+          </label>
+          <label class="check">
+            <input id="reduce-motion" type="checkbox" />
+            <span>Reduce camera motion</span>
+          </label>
+          <label class="check">
+            <input id="mute" type="checkbox" />
+            <span>Mute sound</span>
+          </label>
+        </div>
+        <div id="best-line"></div>
+        <div id="controls-panel" class="hidden">
+          <table>
+            <tr><td>W A S D</td><td>Move</td></tr>
+            <tr><td>Mouse</td><td>Look around</td></tr>
+            <tr><td>Shift</td><td>Sprint</td></tr>
+            <tr><td>Space</td><td>Jump (hold for height) / jump off a wall</td></tr>
+            <tr><td>Ctrl / C</td><td>Slide</td></tr>
+            <tr><td>E</td><td>Vault / climb</td></tr>
+            <tr><td>R</td><td>Restart from checkpoint</td></tr>
+            <tr><td>Esc</td><td>Pause</td></tr>
+          </table>
+          <p class="tip">Jump toward a red wall while moving fast to wall-run. Hit a ledge just below the edge and you will mantle up automatically.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="finish" class="overlay hidden">
+      <div class="panel">
+        <div class="eyebrow">ROOFTOP FLOW</div>
+        <h1>LEVEL <span>COMPLETE</span></h1>
+        <div id="finish-time">00:00.00</div>
+        <div id="finish-best"></div>
+        <div class="buttons">
+          <button id="btn-finish-restart" class="primary">RESTART</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="loading">LOADING…</div>
+  </body>
+</html>
