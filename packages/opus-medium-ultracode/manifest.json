@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "opus-medium-ultracode",
+  "title": "Rooftop Flow",
+  "blurb": "Six rooftop sections with red wall-runs, slide ducts, a zipline drop and a finish arch.",
+  "model": {
+    "family": "Opus 5.5",
+    "id": "claude-opus-5-5",
+    "provider": "claudeAgent",
+    "effort": "medium-ultracode"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-13T23:27:08.398Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "skyline-flow.best.v1",
+    "skyline-flow.settings.v1"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Stands at spawn; sprints at 11 m/s and stops at a low red barrier with the E vault prompt. Titled Skyline Flow. Requests fullscreen and keyboard lock on start (can be turned off in Settings). The model's bot finished the level in about 41 s, under the 60-120 s target."
+  },
+  "fixRounds": [],
+  "notes": ""
+}
