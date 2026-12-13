@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "sonnet-high-ultracode",
+  "title": "Rooftop Flow",
+  "blurb": "Follow red markers across six rooftop sections, with six checkpoints and a finish arch.",
+  "model": {
+    "family": "Sonnet 5.5",
+    "id": "claude-sonnet-5-5",
+    "provider": "claudeAgent",
+    "effort": "high-ultracode"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-13T10:36:30.372Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "rooftop-flow-best-time",
+    "rooftop-flow-settings"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Stable on the starting roof for 5 seconds. Shift+W reaches the first red-topped barrier with prompts to vault or jump. Full course unverified in browser."
+  },
+  "fixRounds": [],
+  "notes": ""
+}
