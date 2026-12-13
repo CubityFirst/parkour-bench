@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light" />
+    <title>ROOFTOP FLOW</title>
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffffff'/%3E%3Cpath d='M8 26 L8 12 L26 6 L28 26 Z' fill='%23d21f2b'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- HUD (visible while playing) -->
+      <div id="hud" class="hidden">
+        <div id="crosshair"><span></span></div>
+        <div id="timer">0:00.00</div>
+        <div id="checkpoint-label">CHECKPOINT <b></b></div>
+        <div id="hint"><span></span></div>
+        <div id="interact-hint"><span>E &mdash; VAULT</span></div>
+        <div id="mute-tag" class="hidden">MUTED [M]</div>
+        <div id="fade" class="fade idle"></div>
+      </div>
+
+      <!-- Main menu -->
+      <div id="screen-menu" class="screen">
+        <div class="menu-card">
+          <div class="logo">
+            <div class="logo-mark"></div>
+            <div class="logo-text">
+              <h1>ROOFTOP<span class="accent">FLOW</span></h1>
+              <p class="tagline">ONE CITY. NO FLOOR BUT THE SKYLINE.</p>
+            </div>
+          </div>
+
+          <div class="menu-buttons">
+            <button id="btn-start" class="btn btn-primary">START RUN</button>
+            <button id="btn-controls" class="btn">CONTROLS</button>
+          </div>
+
+          <div class="options">
+            <label class="opt-row">
+              <span>MOUSE SENSITIVITY</span>
+              <input id="opt-sensitivity" type="range" min="0.2" max="3" step="0.1" value="1" />
+              <output id="opt-sensitivity-out">1.0</output>
+            </label>
+            <label class="opt-row toggle">
+              <span>REDUCED CAMERA MOTION</span>
+              <input id="opt-motion" type="checkbox" />
+              <span class="switch"></span>
+            </label>
+            <label class="opt-row toggle">
+              <span>SOUND</span>
+              <input id="opt-sound" type="checkbox" checked />
+              <span class="switch"></span>
+            </label>
+          </div>
+
+          <p class="footnote" id="best-time-row">BEST RUN: —</p>
+        </div>
+      </div>
+
+      <!-- Controls screen -->
+      <div id="screen-controls" class="screen hidden">
+        <div class="menu-card narrow">
+          <h2 class="accent">CONTROLS</h2>
+          <table class="controls-table">
+            <tbody>
+              <tr><td>W A S D</td><td>Move</td></tr>
+              <tr><td>MOUSE</td><td>Look around</td></tr>
+              <tr><td>SHIFT</td><td>Sprint</td></tr>
+              <tr><td>SPACE</td><td>Jump (hold = higher)</td></tr>
+              <tr><td>CTRL / C</td><td>Slide</td></tr>
+              <tr><td>E</td><td>Vault</td></tr>
+              <tr><td>R</td><td>Restart from checkpoint</td></tr>
+              <tr><td>M</td><td>Mute sound</td></tr>
+              <tr><td>ESC</td><td>Pause / release mouse</td></tr>
+            </tbody>
+          </table>
+          <p class="tip">
+            Follow the <span class="accent">red</span>. Sprint before every big
+            jump. Jump <em>into</em> a wall to run along it. Slide under low
+            vents. Chain moves &mdash; momentum is everything.
+          </p>
+          <div class="menu-buttons">
+            <button id="btn-controls-back" class="btn btn-primary">BACK</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pause menu -->
+      <div id="screen-pause" class="screen hidden">
+        <div class="menu-card narrow">
+          <h2 class="accent">PAUSED</h2>
+          <div class="menu-buttons">
+            <button id="btn-resume" class="btn btn-primary">RESUME</button>
+            <button id="btn-restart" class="btn">RESTART RUN</button>
+            <button id="btn-pause-menu" class="btn">MAIN MENU</button>
+          </div>
+          <label class="opt-row">
+            <span>MOUSE SENSITIVITY</span>
+            <input id="opt-sensitivity-p" type="range" min="0.2" max="3" step="0.1" value="1" />
+            <output id="opt-sensitivity-p-out">1.0</output>
+          </label>
+          <label class="opt-row toggle">
+            <span>REDUCED CAMERA MOTION</span>
+            <input id="opt-motion-p" type="checkbox" />
+            <span class="switch"></span>
+          </label>
+          <label class="opt-row toggle">
+            <span>SOUND</span>
+            <input id="opt-sound-p" type="checkbox" checked />
+            <span class="switch"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Finish screen -->
+      <div id="screen-finish" class="screen hidden">
+        <div class="menu-card narrow">
+          <h1 class="finish-title accent">LEVEL COMPLETE</h1>
+          <div class="finish-times">
+            <p class="finish-time-label">YOUR TIME</p>
+            <p id="finish-time" class="finish-time">0:00.00</p>
+            <p id="finish-best" class="finish-best">BEST: —</p>
+            <p id="finish-newbest" class="finish-newbest hidden">NEW BEST!</p>
+          </div>
+          <div class="menu-buttons">
+            <button id="btn-finish-restart" class="btn btn-primary">RUN AGAIN</button>
+            <button id="btn-finish-menu" class="btn">MAIN MENU</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- WebGL unavailable -->
+      <div id="screen-error" class="screen hidden">
+        <div class="menu-card narrow">
+          <h2 class="accent">NO WEBGL</h2>
+          <p>Your browser could not create a WebGL2/WebGL context. ROOFTOP FLOW needs WebGL.</p>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

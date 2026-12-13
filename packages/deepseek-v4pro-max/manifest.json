@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "slug": "deepseek-v4pro-max",
+  "title": "Rooftop Flow",
+  "blurb": "Six-section rooftop run: jump gaps, a slide corridor, wall-run gaps and a red finish gate.",
+  "model": {
+    "family": "DeepSeek V4 Pro",
+    "id": "openrouter/deepseek/deepseek-v4-pro-0813",
+    "provider": "opencode",
+    "effort": "max"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-13T14:21:19.668Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "rooftop-flow-best"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Stands at spawn; sprinting runs to the first red vault block and stops with the E vault prompt. Pinned to the 0813 snapshot via OpenRouter. The model can't take image input, so it built the look from the brief alone. Its own tests: 29 physics tests and 14 headless browser checks."
+  },
+  "fixRounds": [],
+  "notes": ""
+}
