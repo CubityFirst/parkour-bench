@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ROOFTOP FLOW</title>
+    <script type="module" crossorigin src="./assets/index-EY-F8YiI.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DRWttii1.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="scene"></canvas>
+
+      <div id="hud" class="hidden">
+        <div id="crosshair"></div>
+        <div id="timer">00:00.00</div>
+        <div id="speed">0.0 m/s</div>
+        <div id="hint" class="hidden"></div>
+        <div id="toast" class="hidden"></div>
+      </div>
+      <div id="flash"></div>
+
+      <section id="screen-menu" class="screen">
+        <div class="panel">
+          <p class="kicker">Rooftop time trial</p>
+          <h1>ROOFTOP FLOW</h1>
+          <div class="buttons">
+            <button id="btn-start" class="primary">Start Game</button>
+            <button id="btn-menu-controls">Controls</button>
+          </div>
+          <div class="settings">
+            <label class="row">
+              <span>Mouse sensitivity</span>
+              <input id="set-sens" type="range" min="0.2" max="3" step="0.05" />
+              <output id="val-sens"></output>
+            </label>
+            <label class="row check">
+              <input id="set-motion" type="checkbox" />
+              <span>Reduce camera motion</span>
+            </label>
+          </div>
+          <p class="meta">Best time: <span id="menu-best">--</span></p>
+        </div>
+      </section>
+
+      <section id="screen-controls" class="screen hidden">
+        <div class="panel">
+          <p class="kicker">Reference</p>
+          <h2>Controls</h2>
+          <table class="controls">
+            <tr><td>WASD</td><td>Move</td></tr>
+            <tr><td>Mouse</td><td>Look around</td></tr>
+            <tr><td>Shift</td><td>Sprint</td></tr>
+            <tr><td>Space</td><td>Jump (hold for higher jump, jump again out of a wall run)</td></tr>
+            <tr><td>Ctrl / C</td><td>Slide (hold while moving; jump out of it)</td></tr>
+            <tr><td>E</td><td>Vault low blocks, mantle ledges</td></tr>
+            <tr><td>R</td><td>Restart from last checkpoint</td></tr>
+            <tr><td>Esc</td><td>Pause</td></tr>
+          </table>
+          <div class="buttons">
+            <button data-back class="primary">Back</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen-pause" class="screen hidden">
+        <div class="panel">
+          <p class="kicker">Paused</p>
+          <h2>Paused</h2>
+          <div class="buttons">
+            <button id="btn-resume" class="primary">Resume</button>
+            <button id="btn-checkpoint">Restart from checkpoint (R)</button>
+            <button id="btn-pause-restart">Restart run</button>
+            <button id="btn-pause-controls">Controls</button>
+            <button id="btn-pause-menu">Main menu</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="screen-finish" class="screen hidden">
+        <div class="panel">
+          <p class="kicker">Route cleared</p>
+          <h2>LEVEL COMPLETE</h2>
+          <p class="big" id="finish-time">00:00.00</p>
+          <p class="meta">Best time saved: <span id="finish-best">--</span> <strong id="finish-new"></strong></p>
+          <div class="buttons">
+            <button id="btn-finish-restart" class="primary">Restart</button>
+            <button id="btn-finish-menu">Main menu</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

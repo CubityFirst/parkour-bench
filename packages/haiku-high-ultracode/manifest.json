@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "haiku-high-ultracode",
+  "title": "Rooftop Flow",
+  "blurb": "A rooftop time trial with wall runs, slides, vaults and ledge climbs.",
+  "model": {
+    "family": "Haiku 5.5",
+    "id": "claude-haiku-5-5",
+    "provider": "claudeAgent",
+    "effort": "high-ultracode"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-13T10:24:58.025Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "rooftop-flow-best-ms",
+    "rooftop-flow-settings"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Stable for five seconds at spawn. Shift+W reaches the first red block and shows the E vault prompt. Eight physics checks reported by Haiku. Full route unverified."
+  },
+  "fixRounds": [],
+  "notes": ""
+}
