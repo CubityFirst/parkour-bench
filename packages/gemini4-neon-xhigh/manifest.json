@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "gemini4-neon-xhigh",
+  "title": "Rooftop Flow",
+  "blurb": "Six-section rooftop course with ducts to slide under, wall-run chasms and a zipline tower.",
+  "model": {
+    "family": "Gemini 4 Neon",
+    "id": "gemini-4-neon",
+    "provider": "antigravity",
+    "effort": "xhigh"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-13T14:04:04.962Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "rooftop_flow_best_time_v1",
+    "rooftop_flow_settings_v1"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Stands on the start roof; sprinting carries it to the first red barrier, where it stops with the E vault prompt. The model's own headless check covered vaulting, sliding, wall-runs, the zipline, respawns and finishing."
+  },
+  "fixRounds": [],
+  "notes": ""
+}
