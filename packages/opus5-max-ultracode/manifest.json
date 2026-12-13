@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "slug": "opus5-max-ultracode",
+  "title": "Rooftop Flow",
+  "blurb": "A 650 m rooftop route over six checkpoints to a red finish gate, tuned camera and gait.",
+  "model": {
+    "family": "Opus 5",
+    "id": "claude-opus-5",
+    "provider": "claudeAgent",
+    "effort": "max-ultracode"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-13T18:12:51.192Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "rooftop-flow-best-time"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Stands at spawn; sprints at 11 m/s for about 4.7 s and stops at the red cabinet with the E vault prompt. The hint text is very faint on the white roofs. The model's autopilot finished the 653 m route in 70.2 s with 0 respawns and 6/6 checkpoints."
+  },
+  "fixRounds": [],
+  "notes": ""
+}

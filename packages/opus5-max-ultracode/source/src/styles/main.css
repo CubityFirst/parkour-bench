@@ -1,0 +1,1224 @@
+/* ==========================================================================
+   ROOFTOP FLOW - interface styles.
+
+   Swiss-poster discipline: flat planes, hairline rules, uppercase type with
+   generous tracking, a lot of negative space, white / black / grey with one
+   signal red. No web fonts (system stack only), no gradients except the one
+   radial respawn vignette, shadows only where legibility over a bright sky
+   demands it.
+
+   Naming: .rf-* for everything, is-* for state classes toggled from TS.
+   ========================================================================== */
+
+:root {
+  --rf-font: "Inter", "Helvetica Neue", Helvetica, Arial, "Segoe UI", system-ui, sans-serif;
+
+  --rf-red: #d81f24;
+  --rf-red-bright: #ef2a30;
+  --rf-red-dark: #9c1419;
+
+  --rf-white: #ffffff;
+  --rf-ink: #0b0e10;
+  --rf-bright: #e7eaec;
+  --rf-grey: #9aa3a8;
+  --rf-grey-dim: #727b80;
+
+  --rf-line: rgba(255, 255, 255, 0.16);
+  --rf-line-strong: rgba(255, 255, 255, 0.46);
+
+  /* Opaque fallbacks first; the @supports blocks below thin them out when
+     backdrop-filter is available so the live 3D scene stays visible. */
+  --rf-panel-bg: rgba(11, 14, 16, 0.86);
+  --rf-scrim-bg: rgba(8, 11, 13, 0.58);
+
+  --rf-gutter: clamp(0.9rem, 2.2vw, 2rem);
+  --rf-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* --------------------------------------------------------------------------
+   Reset / stage
+   -------------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: var(--rf-ink);
+  color: var(--rf-white);
+  font-family: var(--rf-font);
+  font-size: 16px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#game-canvas {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+#hud-root,
+#menu-root,
+#loading {
+  position: fixed;
+  inset: 0;
+}
+
+/* The roots are full-screen boxes: without this they would swallow every
+   click meant for the canvas. Menus re-enable hit testing on the active
+   screen only (see .rf-screen.is-active). */
+#hud-root {
+  z-index: 10;
+  pointer-events: none;
+}
+
+#menu-root {
+  z-index: 20;
+  pointer-events: none;
+}
+
+#loading {
+  z-index: 30;
+}
+
+/* --------------------------------------------------------------------------
+   Shared atoms
+   -------------------------------------------------------------------------- */
+
+.rf-kbd,
+kbd.rf-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.1em;
+  padding: 0.28em 0.42em 0.3em;
+  border: 1px solid var(--rf-line-strong);
+  background: rgba(0, 0, 0, 0.34);
+  color: var(--rf-white);
+  font-family: inherit;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.rf-label {
+  margin: 0;
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--rf-grey-dim);
+}
+
+.rf-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin: 0 0 0.85rem;
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--rf-grey);
+}
+
+.rf-eyebrow::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 2.2rem;
+  height: 2px;
+  background: var(--rf-red);
+}
+
+.rf-heading {
+  margin: 0;
+  font-size: clamp(1.4rem, 3.4vw, 2.4rem);
+  font-weight: 200;
+  letter-spacing: 0.22em;
+  line-height: 1.06;
+  text-transform: uppercase;
+}
+
+.rf-heading--huge {
+  font-size: clamp(1.7rem, 5vw, 3.4rem);
+  letter-spacing: 0.26em;
+}
+
+.rf-subheading {
+  margin: 0 0 0.9rem;
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--rf-grey-dim);
+}
+
+.rf-note {
+  margin: 1.4rem 0 0;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  line-height: 1.7;
+  color: var(--rf-grey-dim);
+}
+
+.rf-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.42rem 0.7rem 0.44rem 0.78rem;
+  background: var(--rf-red);
+  color: var(--rf-white);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.rf-badge[hidden] {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   Loading screen
+   -------------------------------------------------------------------------- */
+
+#loading {
+  display: grid;
+  place-items: center;
+  padding: var(--rf-gutter);
+  background: var(--rf-ink);
+  transition: opacity 0.4s var(--rf-ease), visibility 0s linear 0.4s;
+}
+
+#loading.is-hidden,
+#loading.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#loading[hidden] {
+  display: none;
+}
+
+.rf-loading__inner {
+  display: grid;
+  justify-items: start;
+  gap: 1.1rem;
+}
+
+.rf-loading__title {
+  margin: 0;
+  font-size: clamp(1.3rem, 4vw, 2.1rem);
+  font-weight: 200;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+}
+
+.rf-loading__status {
+  margin: 0;
+  font-size: 0.6rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--rf-grey-dim);
+}
+
+.rf-loading__bar {
+  position: relative;
+  width: min(22rem, 62vw);
+  height: 2px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.rf-loading__bar > span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 34%;
+  background: var(--rf-red);
+  animation: rf-load 1.25s var(--rf-ease) infinite;
+}
+
+@keyframes rf-load {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(330%);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   No-script notice
+   -------------------------------------------------------------------------- */
+
+.rf-noscript {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-content: center;
+  gap: 0.8rem;
+  padding: var(--rf-gutter);
+  background: var(--rf-ink);
+  text-align: center;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: var(--rf-grey);
+}
+
+.rf-noscript__title {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 200;
+  letter-spacing: 0.38em;
+  text-transform: uppercase;
+  color: var(--rf-white);
+}
+
+/* ==========================================================================
+   HUD
+   ========================================================================== */
+
+.rf-hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+  transition: opacity 0.22s var(--rf-ease), visibility 0s;
+}
+
+/* The visibility delay belongs on the hidden state only, so showing the HUD
+   again fades in immediately instead of popping in after the delay. */
+.rf-hud.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.22s var(--rf-ease), visibility 0s linear 0.22s;
+}
+
+/* Legibility over blown-out white roofs and bright blue sky. */
+.rf-timer,
+.rf-readout,
+.rf-hint,
+.rf-stats,
+.rf-banner {
+  text-shadow: 0 1px 3px rgba(6, 10, 13, 0.55);
+}
+
+/* --- crosshair: 4 ticks around a 2px dot, 18px across --------------------- */
+
+.rf-crosshair {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+}
+
+.rf-crosshair span,
+.rf-crosshair i {
+  position: absolute;
+  display: block;
+  background: var(--rf-white);
+  /* Both the decks and the sky in this level are very bright, so a 50%-black
+     hairline vanishes against them. The reticle carries its own hard dark
+     halo plus a soft one, which reads on white roofs and in shadow alike. */
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.85),
+    0 0 4px 1px rgba(0, 0, 0, 0.45);
+}
+
+.rf-crosshair__dot {
+  top: 8px;
+  left: 8px;
+  width: 2px;
+  height: 2px;
+}
+
+.rf-crosshair__tick--up,
+.rf-crosshair__tick--down {
+  left: 8px;
+  width: 2px;
+  height: 5px;
+}
+
+.rf-crosshair__tick--up {
+  top: 0;
+}
+
+.rf-crosshair__tick--down {
+  bottom: 0;
+}
+
+.rf-crosshair__tick--left,
+.rf-crosshair__tick--right {
+  top: 8px;
+  width: 5px;
+  height: 2px;
+}
+
+.rf-crosshair__tick--left {
+  left: 0;
+}
+
+.rf-crosshair__tick--right {
+  right: 0;
+}
+
+/* --- timer --------------------------------------------------------------- */
+
+.rf-timer {
+  position: absolute;
+  top: var(--rf-gutter);
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  line-height: 1;
+}
+
+.rf-timer__main {
+  font-size: clamp(2rem, 4.6vw, 3.4rem);
+  font-weight: 200;
+  letter-spacing: 0.06em;
+}
+
+.rf-timer__ms {
+  font-size: clamp(0.95rem, 1.9vw, 1.4rem);
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  color: var(--rf-grey);
+}
+
+/* --- stats --------------------------------------------------------------- */
+
+.rf-stats {
+  position: absolute;
+  top: var(--rf-gutter);
+  right: var(--rf-gutter);
+  display: none;
+  align-items: baseline;
+  gap: 0.55rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.rf-stats.is-active {
+  display: flex;
+}
+
+.rf-stats__label {
+  font-size: 0.58rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--rf-grey);
+}
+
+.rf-stats__value {
+  min-width: 3ch;
+  text-align: right;
+  font-size: 0.95rem;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+}
+
+/* --- speed + state ------------------------------------------------------- */
+
+.rf-readout {
+  position: absolute;
+  left: var(--rf-gutter);
+  bottom: calc(var(--rf-gutter) + 6px);
+  display: flex;
+  align-items: baseline;
+  gap: 1.1rem;
+}
+
+.rf-speed {
+  display: flex;
+  align-items: baseline;
+  line-height: 1;
+}
+
+.rf-speed__value {
+  min-width: 2.3ch;
+  text-align: right;
+  font-size: clamp(1.9rem, 3.6vw, 2.7rem);
+  font-weight: 200;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.rf-speed__unit {
+  margin-left: 0.5rem;
+  font-size: 0.58rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--rf-grey);
+}
+
+.rf-state {
+  padding-left: 0.75rem;
+  border-left: 2px solid rgba(255, 255, 255, 0.35);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  transition: border-color 0.15s var(--rf-ease);
+}
+
+.rf-state[data-state="sprint"] {
+  border-left-color: var(--rf-white);
+}
+
+.rf-state[data-state="slide"],
+.rf-state[data-state="wallrun"],
+.rf-state[data-state="vault"],
+.rf-state[data-state="mantle"] {
+  border-left-color: var(--rf-red);
+}
+
+/* --- checkpoint banner --------------------------------------------------- */
+
+.rf-banner {
+  position: absolute;
+  top: 31%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  opacity: 0;
+}
+
+.rf-banner.is-active {
+  animation: rf-banner 2s var(--rf-ease) both;
+}
+
+.rf-banner__index {
+  display: inline-block;
+  padding-bottom: 0.7rem;
+  border-bottom: 2px solid var(--rf-red);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.rf-banner__name {
+  margin-top: 0.85rem;
+  font-size: clamp(1.1rem, 2.8vw, 1.9rem);
+  font-weight: 200;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+}
+
+@keyframes rf-banner {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  12% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  72% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes rf-banner-soft {
+  0% {
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  78% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* --- hints --------------------------------------------------------------- */
+
+.rf-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--rf-gutter) + 6px);
+  padding: 0 var(--rf-gutter);
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.26s var(--rf-ease);
+}
+
+.rf-hint.is-active {
+  opacity: 1;
+}
+
+.rf-hint__inner {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  max-width: min(46rem, 88vw);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rf-bright);
+}
+
+/* --- progress line ------------------------------------------------------- */
+
+.rf-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.rf-progress__fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--rf-red);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.2s linear;
+}
+
+/* --- respawn vignette ---------------------------------------------------- */
+
+.rf-hud__vignette {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(216, 31, 36, 0) 38%,
+    rgba(216, 31, 36, 0.4) 78%,
+    rgba(154, 20, 25, 0.72) 100%
+  );
+}
+
+.rf-hud__vignette.is-active {
+  animation: rf-flash 0.48s ease-out both;
+}
+
+@keyframes rf-flash {
+  0% {
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes rf-flash-soft {
+  0% {
+    opacity: 0;
+  }
+  22% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   Menus
+   ========================================================================== */
+
+.rf-menu {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.rf-screen {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 4vw, 3rem);
+  background-color: var(--rf-scrim-bg);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.26s var(--rf-ease), visibility 0s linear 0.26s;
+}
+
+.rf-screen.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.26s var(--rf-ease), visibility 0s linear 0s;
+}
+
+.rf-panel {
+  width: min(64rem, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  padding: clamp(1.4rem, 3.4vw, 3.2rem);
+  border: 1px solid var(--rf-line);
+  background-color: var(--rf-panel-bg);
+}
+
+.rf-panel--main {
+  width: min(74rem, 100%);
+}
+
+.rf-panel--wide {
+  width: min(70rem, 100%);
+}
+
+.rf-panel--narrow {
+  width: min(46rem, 100%);
+}
+
+/* Thin the plates out and blur the scene behind them where supported. */
+@supports ((backdrop-filter: blur(4px)) or (-webkit-backdrop-filter: blur(4px))) {
+  .rf-screen.is-active {
+    background-color: rgba(8, 11, 13, 0.34);
+    -webkit-backdrop-filter: blur(4px) saturate(104%);
+    backdrop-filter: blur(4px) saturate(104%);
+  }
+
+  .rf-panel {
+    background-color: rgba(11, 14, 16, 0.56);
+    -webkit-backdrop-filter: blur(22px) saturate(116%);
+    backdrop-filter: blur(22px) saturate(116%);
+  }
+}
+
+/* --- title --------------------------------------------------------------- */
+
+.rf-title {
+  margin: 0;
+  font-size: clamp(2.3rem, 7.4vw, 5.8rem);
+  font-weight: 200;
+  letter-spacing: 0.14em;
+  line-height: 0.96;
+  text-transform: uppercase;
+}
+
+.rf-title::after {
+  content: "";
+  display: block;
+  width: clamp(3.5rem, 11vw, 8rem);
+  height: 3px;
+  margin-top: clamp(0.9rem, 2vw, 1.4rem);
+  background: var(--rf-red);
+}
+
+.rf-subtitle {
+  margin: clamp(0.9rem, 2vw, 1.3rem) 0 0;
+  font-size: 0.95rem;
+  font-weight: 400;
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.28em;
+  color: var(--rf-grey);
+}
+
+/* --- main layout --------------------------------------------------------- */
+
+.rf-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(15rem, 0.7fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: end;
+}
+
+.rf-meta {
+  margin: clamp(2rem, 4vw, 3.2rem) 0 0;
+}
+
+.rf-meta__value {
+  margin: 0.55rem 0 0;
+  font-size: clamp(1.3rem, 2.8vw, 1.9rem);
+  font-weight: 200;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* --- buttons ------------------------------------------------------------- */
+
+.rf-actions {
+  display: flex;
+  flex-direction: column;
+}
+
+.rf-actions--row {
+  flex-direction: row;
+  flex-wrap: wrap;
+  margin-top: clamp(1.8rem, 4vw, 2.8rem);
+}
+
+.rf-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin: 0;
+  padding: 1rem 1.3rem 1.05rem;
+  border: 1px solid var(--rf-line-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--rf-white);
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  line-height: 1;
+  text-align: left;
+  text-transform: uppercase;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: background-color 0.18s var(--rf-ease), border-color 0.18s var(--rf-ease),
+    color 0.18s var(--rf-ease);
+}
+
+.rf-btn + .rf-btn {
+  margin-top: -1px;
+}
+
+.rf-actions--row .rf-btn {
+  width: auto;
+  flex: 1 1 11rem;
+  justify-content: center;
+  text-align: center;
+}
+
+.rf-actions--row .rf-btn + .rf-btn {
+  margin-top: 0;
+  margin-left: -1px;
+}
+
+/* red left rule, drawn on hover and keyboard focus */
+.rf-btn::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  bottom: -1px;
+  left: -1px;
+  width: 3px;
+  background: var(--rf-red);
+  transform: scaleY(0);
+  transform-origin: center;
+  transition: transform 0.18s var(--rf-ease);
+}
+
+.rf-btn:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: var(--rf-white);
+}
+
+.rf-btn:hover::before,
+.rf-btn:focus-visible::before {
+  transform: scaleY(1);
+}
+
+.rf-btn:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.rf-btn:focus-visible {
+  outline: 2px solid var(--rf-red);
+  outline-offset: 2px;
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: var(--rf-white);
+}
+
+.rf-btn:active {
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+.rf-btn--primary {
+  border-color: var(--rf-red);
+  background-color: var(--rf-red);
+  font-weight: 600;
+}
+
+.rf-btn--primary:hover,
+.rf-btn--primary:focus-visible {
+  border-color: var(--rf-red-bright);
+  background-color: var(--rf-red-bright);
+}
+
+.rf-btn--primary:focus-visible {
+  outline-color: var(--rf-white);
+}
+
+.rf-btn--primary::before {
+  background: var(--rf-white);
+}
+
+.rf-btn--quiet {
+  border-color: var(--rf-line);
+  color: var(--rf-bright);
+}
+
+.rf-footer {
+  margin-top: clamp(1.8rem, 4vw, 2.6rem);
+}
+
+/* --- key table ----------------------------------------------------------- */
+
+.rf-keys {
+  display: grid;
+}
+
+.rf-keys__row {
+  display: grid;
+  grid-template-columns: minmax(8.5rem, 11rem) 1fr;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--rf-line);
+}
+
+.rf-keys__row:last-child {
+  border-bottom: 1px solid var(--rf-line);
+}
+
+.rf-keys__keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.rf-keys__name {
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--rf-bright);
+}
+
+.rf-notes {
+  margin: clamp(1.3rem, 3vw, 2rem) 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.6rem;
+  font-size: 0.76rem;
+  letter-spacing: 0.05em;
+  line-height: 1.55;
+  color: var(--rf-grey);
+}
+
+.rf-notes li {
+  position: relative;
+  padding-left: 1.3rem;
+}
+
+.rf-notes li::before {
+  content: "";
+  position: absolute;
+  top: 0.62em;
+  left: 0;
+  width: 0.7rem;
+  height: 1px;
+  background: var(--rf-red);
+}
+
+.rf-notes .rf-kbd {
+  margin: 0 0.1rem;
+}
+
+/* --- split layout (pause / controls) ------------------------------------- */
+
+.rf-split {
+  display: grid;
+  grid-template-columns: minmax(15rem, 1fr) minmax(17rem, 1.05fr);
+  gap: clamp(1.6rem, 4vw, 3.2rem);
+  align-items: start;
+  margin-top: clamp(1.6rem, 3.2vw, 2.6rem);
+}
+
+/* --- settings ------------------------------------------------------------ */
+
+.rf-fields {
+  display: grid;
+  margin-top: clamp(1.6rem, 3.2vw, 2.4rem);
+}
+
+.rf-field {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.35rem 1.2rem;
+  padding: 1rem 0 1.1rem;
+  border-top: 1px solid var(--rf-line);
+}
+
+.rf-field:last-child {
+  border-bottom: 1px solid var(--rf-line);
+}
+
+.rf-field__label {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--rf-bright);
+}
+
+.rf-field__value {
+  display: block;
+  min-width: 4.5ch;
+  text-align: right;
+  font-size: 0.92rem;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  color: var(--rf-white);
+}
+
+.rf-field__hint {
+  grid-column: 1 / -1;
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  color: var(--rf-grey-dim);
+}
+
+.rf-range {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 1.4rem;
+  margin: 0.45rem 0 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.rf-range::-webkit-slider-runnable-track {
+  height: 2px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.rf-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  margin-top: -5px;
+  border: 0;
+  border-radius: 0;
+  background: var(--rf-white);
+  transition: background-color 0.15s var(--rf-ease);
+}
+
+.rf-range:hover::-webkit-slider-thumb,
+.rf-range:focus-visible::-webkit-slider-thumb {
+  background: var(--rf-red);
+}
+
+.rf-range::-moz-range-track {
+  height: 2px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.rf-range::-moz-range-progress {
+  height: 2px;
+  background: var(--rf-red);
+}
+
+.rf-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 0;
+  border-radius: 0;
+  background: var(--rf-white);
+}
+
+.rf-range:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.rf-range:focus-visible {
+  outline: 2px solid var(--rf-red);
+  outline-offset: 4px;
+}
+
+.rf-check {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+  accent-color: var(--rf-red);
+  cursor: pointer;
+}
+
+.rf-check:focus-visible {
+  outline: 2px solid var(--rf-red);
+  outline-offset: 3px;
+}
+
+/* --- finish -------------------------------------------------------------- */
+
+.rf-screen--finish .rf-panel {
+  text-align: center;
+}
+
+.rf-screen--finish .rf-eyebrow {
+  justify-content: center;
+}
+
+.rf-finish__time {
+  margin: clamp(1rem, 2.6vw, 1.8rem) 0 0;
+  font-size: clamp(3.2rem, 12vw, 9rem);
+  font-weight: 150;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.rf-finish__rule {
+  width: clamp(3.5rem, 10vw, 7rem);
+  height: 3px;
+  margin: clamp(1.2rem, 2.6vw, 1.8rem) auto 0;
+  background: var(--rf-red);
+}
+
+.rf-finish__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  margin-top: clamp(1.2rem, 2.6vw, 1.8rem);
+}
+
+.rf-finish__best {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--rf-grey);
+}
+
+.rf-finish__best > span {
+  font-size: 1.05rem;
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  color: var(--rf-white);
+}
+
+.rf-footer .rf-btn {
+  width: min(16rem, 100%);
+}
+
+.rf-badge,
+.rf-finish__best {
+  margin: 0;
+}
+
+/* --- narrow screens ------------------------------------------------------ */
+
+@media (max-width: 880px) {
+  .rf-main,
+  .rf-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rf-main {
+    gap: clamp(1.8rem, 6vw, 2.6rem);
+  }
+
+  .rf-meta {
+    margin-top: 1.6rem;
+  }
+}
+
+/* Narrow viewports: lift the hint clear of the bottom-left speed readout. */
+@media (max-width: 760px) {
+  .rf-hint {
+    bottom: calc(var(--rf-gutter) + 64px);
+  }
+}
+
+@media (max-height: 560px) {
+  .rf-title {
+    font-size: clamp(1.9rem, 6vw, 3rem);
+  }
+
+  .rf-finish__time {
+    font-size: clamp(2.6rem, 9vw, 5rem);
+  }
+}
+
+/* --- reduced motion ------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+
+  .rf-banner.is-active {
+    animation-name: rf-banner-soft;
+  }
+
+  .rf-hud__vignette.is-active {
+    animation-name: rf-flash-soft;
+  }
+
+  .rf-loading__bar > span {
+    width: 100%;
+    opacity: 0.55;
+    animation: none;
+  }
+}

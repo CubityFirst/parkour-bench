@@ -1,0 +1,28 @@
+{
+  "name": "rooftop-flow",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "ROOFTOP FLOW - a first-person parkour game for the browser",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --base ./",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "audit": "node tests/audit.mjs",
+    "test:physics": "node tests/physics.test.mjs",
+    "test:camera": "node tests/camera.test.mjs",
+    "test:level": "node tests/level.test.mjs",
+    "test:browser": "node tests/browser.test.mjs",
+    "test:shots": "node tests/browser.test.mjs --shots",
+    "test": "npm run audit && npm run typecheck && npm run test:physics && npm run test:camera && npm run test:level"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.1.0"
+  }
+}
