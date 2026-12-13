@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ROOFTOP FLOW — Parkour</title>
+    <script type="module" crossorigin src="./assets/index-R2fgcegM.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CWL9aJyT.css">
+  </head>
+  <body>
+    <div id="app">
+      <!-- ============ In-game HUD ============ -->
+      <div id="hud" class="hidden">
+        <div id="crosshair"></div>
+        <div id="timer">0:00.00</div>
+        <div id="speedlines"></div>
+        <div id="hint" class="hidden"></div>
+        <div id="notification" class="hidden"></div>
+        <div id="fade"></div>
+      </div>
+
+      <!-- ============ Main menu ============ -->
+      <div id="menu" class="overlay">
+        <div class="menu-inner">
+          <div class="menu-accent"></div>
+          <h1 class="menu-title">ROOFTOP<span>FLOW</span></h1>
+          <p class="menu-subtitle">A rooftop parkour run above the city</p>
+          <div class="menu-buttons">
+            <button id="btn-start" class="btn btn-primary">START RUN</button>
+            <button id="btn-controls" class="btn">CONTROLS</button>
+          </div>
+          <div id="controls-panel" class="hidden">
+            <div class="controls-grid">
+              <div><kbd>W A S D</kbd><span>Move</span></div>
+              <div><kbd>Mouse</kbd><span>Look around</span></div>
+              <div><kbd>Shift</kbd><span>Sprint</span></div>
+              <div><kbd>Space</kbd><span>Jump / leap off walls</span></div>
+              <div><kbd>Ctrl / C</kbd><span>Slide</span></div>
+              <div><kbd>E</kbd><span>Vault</span></div>
+              <div><kbd>R</kbd><span>Restart from checkpoint</span></div>
+              <div><kbd>Esc</kbd><span>Pause</span></div>
+            </div>
+          </div>
+          <div class="menu-settings">
+            <label class="setting">
+              <span>Mouse sensitivity</span>
+              <input id="set-sens" type="range" min="0.2" max="2.0" step="0.05" value="1.0" />
+            </label>
+            <label class="setting">
+              <span>Reduce camera motion</span>
+              <input id="set-motion" type="checkbox" />
+            </label>
+          </div>
+          <p class="menu-footer">Click START, then your mouse will be captured. Press Esc to pause.</p>
+        </div>
+      </div>
+
+      <!-- ============ Pause ============ -->
+      <div id="pause" class="overlay hidden">
+        <div class="menu-inner">
+          <h1 class="menu-title small">PAUSED</h1>
+          <div class="menu-buttons">
+            <button id="btn-resume" class="btn btn-primary">RESUME</button>
+            <button id="btn-restart-cp" class="btn">RESTART FROM CHECKPOINT</button>
+            <button id="btn-quit" class="btn">MAIN MENU</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ Finish ============ -->
+      <div id="finish" class="overlay hidden">
+        <div class="menu-inner">
+          <div class="menu-accent"></div>
+          <h1 class="menu-title small">LEVEL COMPLETE</h1>
+          <div class="finish-times">
+            <div class="finish-time">
+              <span class="label">YOUR TIME</span>
+              <span id="finish-time" class="value">0:00.00</span>
+            </div>
+            <div class="finish-time">
+              <span class="label">BEST TIME</span>
+              <span id="finish-best" class="value">—</span>
+            </div>
+          </div>
+          <div id="finish-newbest" class="new-best hidden">NEW BEST!</div>
+          <div class="menu-buttons">
+            <button id="btn-finish-restart" class="btn btn-primary">RUN AGAIN</button>
+            <button id="btn-finish-menu" class="btn">MAIN MENU</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

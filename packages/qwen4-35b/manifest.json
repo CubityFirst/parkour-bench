@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "slug": "qwen4-35b",
+  "title": "ROOFTOP FLOW",
+  "blurb": "Sprint, vault and wall-run across white rooftops against a blue glass skyline.",
+  "model": {
+    "family": "Qwen4 35B-A3B",
+    "id": "xny/Good_Vision",
+    "provider": "pi",
+    "effort": "default"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-13T01:46:52.184Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "rooftop-flow.best",
+    "rooftop-flow.reduceMotion",
+    "rooftop-flow.sens"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Pi default via xny/Good_Vision (Qwen4 35B-A3B, vLLM, two GPUs). Stable on the start roof for 5 seconds. Sprinting vaults the unit and reaches the first jump. Provider interruptions during self-testing, zero fix rounds. Full course unverified."
+  },
+  "fixRounds": [],
+  "notes": ""
+}
