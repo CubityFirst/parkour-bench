@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f7fb" />
+    <meta name="description" content="ROOFTOP FLOW - a first-person rooftop parkour game for the browser." />
+    <title>ROOFTOP FLOW</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23f6f8fb'/%3E%3Cpath d='M12 44 32 16l20 28h-9L32 28 21 44z' fill='%23e3262b'/%3E%3C/svg%3E"
+    />
+    <style>
+      /* Critical styles: the page is white (never flashes dark) until the game styles load. */
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #f4f7fb;
+        overflow: hidden;
+      }
+      #game-canvas {
+        position: fixed;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        outline: none;
+      }
+      #boot {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        background: #f4f7fb;
+        color: #15181d;
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        letter-spacing: 0.42em;
+        text-transform: uppercase;
+        transition: opacity 0.6s ease;
+      }
+      #boot.done {
+        opacity: 0;
+        pointer-events: none;
+      }
+      #boot b {
+        font-size: 28px;
+        font-weight: 800;
+        letter-spacing: 0.5em;
+        margin-right: -0.5em;
+      }
+      #boot b i {
+        font-style: normal;
+        color: #e3262b;
+      }
+      #boot span {
+        font-size: 11px;
+        color: #7b8590;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="game-canvas" tabindex="-1"></canvas>
+    <div id="hud-root"></div>
+    <div id="menu-root"></div>
+    <div id="boot"><b>ROOFTOP <i>FLOW</i></b><span id="boot-status">Loading</span></div>
+    <noscript>ROOFTOP FLOW needs JavaScript and WebGL.</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
