@@ -1,0 +1,10 @@
+{
+  "name": "rooftop-flow-smoketest",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Isolated headless smoke test (not part of the game package)",
+  "dependencies": {
+    "puppeteer-core": "^23.0.0"
+  }
+}

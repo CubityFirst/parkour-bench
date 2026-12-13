@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "slug": "opus48-medium-ultracode",
+  "title": "Rooftop Flow",
+  "blurb": "Rooftop run with slides, wall-runs, vaults and checkpoint restarts to a red finish line.",
+  "model": {
+    "family": "Opus 4.8",
+    "id": "claude-opus-4-8",
+    "provider": "claudeAgent",
+    "effort": "medium-ultracode"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-13T14:01:11.675Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "rooftop-flow-best-time"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Stands at spawn; sprinting reaches 29 km/h and stops at a red vault block. E vaults it, then the run drops into the first jump gap and respawns at the checkpoint. The model's headless smoke test covered sprint, jump, slide, wall-run, respawn and finish."
+  },
+  "fixRounds": [],
+  "notes": ""
+}

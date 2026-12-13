@@ -1,0 +1,6 @@
+node_modules/
+dist/
+smoketest/node_modules/
+smoketest/*.png
+*.log
+.DS_Store
