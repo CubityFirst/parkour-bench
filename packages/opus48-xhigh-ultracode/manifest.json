@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "opus48-xhigh-ultracode",
+  "title": "Rooftop Flow",
+  "blurb": "Six checkpointed sections with red wall-runs, slide bars, vault boxes and a finish gate.",
+  "model": {
+    "family": "Opus 4.8",
+    "id": "claude-opus-4-8",
+    "provider": "claudeAgent",
+    "effort": "xhigh-ultracode"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-13T14:40:22.890Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "rooftopflow.best",
+    "rooftopflow.settings"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Stands at spawn; sprinting reaches 38 km/h and stops at a red vault box. Vaulting is on Space (E does nothing); Space clears it and reaches the first checkpoint gate. The model's autopilot test finishes the course in about 39 s with 0 respawns. It worked solo and did not start an ultracode workflow."
+  },
+  "fixRounds": [],
+  "notes": ""
+}
