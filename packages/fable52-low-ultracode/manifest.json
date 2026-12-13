@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "fable52-low-ultracode",
+  "title": "Rooftop Flow",
+  "blurb": "Slide, vault and wall-run across white rooftops to reach the red finish marker.",
+  "model": {
+    "family": "Fable 5.2",
+    "id": "claude-fable-5-2",
+    "provider": "claudeAgent",
+    "effort": "low-ultracode"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-13T01:49:22.485Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "rooftop-flow.best",
+    "rooftop-flow.settings"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Stable at spawn for 5 seconds. Sprinting reaches the red duct and shows the slide prompt. Workflow completed before a rate limit interrupted the final response. Full route unverified."
+  },
+  "fixRounds": [],
+  "notes": ""
+}
