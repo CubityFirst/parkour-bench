@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "opus5-high-ultracode",
+  "title": "Rooftop Flow",
+  "blurb": "A 430 m rooftop route over six sections of gaps, slides and wall-runs to a finish deck.",
+  "model": {
+    "family": "Opus 5",
+    "id": "claude-opus-5",
+    "provider": "claudeAgent",
+    "effort": "high-ultracode"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-13T15:44:33.053Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "rooftopflow.best.v1",
+    "rooftopflow.settings.v1"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Stands at spawn; sprints at 10 m/s, auto-vaults a red block and clears a gap on the way to the slide bar. The model's route sim finished in 46.9 s with 1 respawn. Resumed once after a Claude rate limit (not a fix round)."
+  },
+  "fixRounds": [],
+  "notes": ""
+}

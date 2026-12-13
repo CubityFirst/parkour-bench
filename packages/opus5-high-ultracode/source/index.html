@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="ROOFTOP FLOW - a first-person rooftop parkour time trial. Sprint, slide, vault and wall-run across a white city."
+    />
+    <title>ROOFTOP FLOW</title>
+
+    <!--
+      Inline critical paint: the page must never flash white before the sky is
+      rendered, and the stylesheet below may still be in flight.
+      Data-URI favicon so the browser never issues a /favicon.ico request.
+    -->
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #0b0c0d;
+        color: #ffffff;
+        overflow: hidden;
+      }
+    </style>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0c0d'/%3E%3Crect x='5' y='20' width='22' height='3' fill='%23ffffff'/%3E%3Crect x='5' y='9' width='8' height='8' fill='%23e8232a'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <!-- The WebGL canvas is appended here by Game.ts. -->
+    <div id="app"></div>
+
+    <!-- HUD.ts builds its tree in here. Never swallows pointer events. -->
+    <div id="hud"></div>
+
+    <!-- Menu.ts builds the main / pause / finish panels in here. -->
+    <div id="menu"></div>
+
+    <!-- Boot splash. Game.ts removes this node by id once the level is built. -->
+    <div id="loading">
+      <div class="loading-inner">
+        <p class="loading-kicker">LOADING</p>
+        <h1 class="loading-title">ROOFTOP&nbsp;FLOW</h1>
+        <div class="loading-rule"></div>
+        <div class="loading-bar"><span></span></div>
+        <p class="loading-note">BUILDING THE CITY</p>
+      </div>
+    </div>
+
+    <noscript>
+      <div class="noscript-note">
+        ROOFTOP FLOW needs JavaScript and WebGL. Please enable JavaScript and reload.
+      </div>
+    </noscript>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

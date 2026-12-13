@@ -1,0 +1,1351 @@
+/* ==========================================================================
+   ROOFTOP FLOW - interface stylesheet
+   --------------------------------------------------------------------------
+   Visual language: white, black, grey and exactly one red (#e8232a).
+   System font stack only (no webfonts, no network requests).
+   Big tracked-out uppercase headings, hairline rules, a lot of negative space.
+   Everything that reacts to gameplay is driven by a CSS custom property or a
+   class toggled from TypeScript, so a frame update is never more than a couple
+   of cheap style writes.
+   ========================================================================== */
+
+:root {
+  /* ---- palette ------------------------------------------------------- */
+  --red: #e8232a;
+  --red-hot: #ff3a41;
+  --red-deep: #b3161d;
+  --ink: #0b0c0d;
+  --ink-2: #15171a;
+  --white: #ffffff;
+  --grey-1: #d7dbde;
+  --grey-2: #9aa2ab;
+  --grey-3: #5f666d;
+
+  --line: rgba(255, 255, 255, 0.16);
+  --line-mid: rgba(255, 255, 255, 0.28);
+  --line-hot: rgba(255, 255, 255, 0.5);
+
+  /* The game is extremely bright, so every HUD glyph carries a dark halo. */
+  --halo: 0 1px 2px rgba(0, 0, 0, 0.55), 0 0 16px rgba(0, 0, 0, 0.3);
+
+  /* ---- type ---------------------------------------------------------- */
+  --font: 'Inter', 'Helvetica Neue', Helvetica, Arial, 'Segoe UI', system-ui, sans-serif;
+
+  /* ---- motion -------------------------------------------------------- */
+  --t-fast: 120ms;
+  --t-mid: 180ms;
+  --t-slow: 220ms;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  /* ---- live gameplay values (written by HUD.ts) ----------------------- */
+  --spd: 0; /* 0..1 normalised speed */
+  --splay: 0px; /* crosshair tick splay */
+
+  /* ---- HUD placement ---------------------------------------------------
+     One inset for every corner element, so the clock, the speed block and
+     the checkpoint toast all sit on the same invisible margin. */
+  --hud-inset-x: clamp(20px, 2.6vw, 42px);
+  --hud-inset-y: clamp(16px, 3vh, 34px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--ink);
+  color: var(--white);
+  overflow: hidden;
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  /* No rubber-banding / text selection getting in the way of the pointer lock. */
+  overscroll-behavior: none;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ------------------------------------------------------------------ stage */
+
+#app {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: var(--ink);
+}
+
+#app canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+
+#hud {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  /* The HUD must never swallow a click: the canvas below needs them all. */
+  pointer-events: none;
+}
+
+#menu {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  /* Only the menu surface itself opts back in. */
+  pointer-events: none;
+}
+
+/* ============================================================== LOADING ==== */
+
+#loading {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ink);
+}
+
+.loading-inner {
+  width: min(520px, 82vw);
+  text-align: left;
+}
+
+.loading-kicker {
+  margin: 0 0 18px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.44em;
+  color: var(--grey-3);
+}
+
+.loading-title {
+  margin: 0;
+  font-size: clamp(30px, 5.2vw, 56px);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.loading-rule {
+  width: 72px;
+  height: 3px;
+  margin: 22px 0 30px;
+  background: var(--red);
+}
+
+.loading-bar {
+  position: relative;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.loading-bar span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 38%;
+  height: 100%;
+  background: var(--white);
+  animation: loading-sweep 1150ms var(--ease) infinite;
+}
+
+.loading-note {
+  margin: 18px 0 0;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  color: var(--grey-3);
+}
+
+@keyframes loading-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(263%);
+  }
+}
+
+.noscript-note {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  background: var(--ink);
+  color: var(--grey-1);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+/* ---- fatal boot error (rendered by main.ts if WebGL is unavailable) ---- */
+
+.fatal-error {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 6vh 8vw;
+  background: var(--ink);
+  pointer-events: auto;
+}
+
+.fatal-error h1 {
+  margin: 0 0 22px;
+  font-size: clamp(26px, 4.6vw, 48px);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--white);
+  border-bottom: 4px solid var(--red);
+  padding-bottom: 20px;
+}
+
+.fatal-error p {
+  margin: 0 0 12px;
+  max-width: 56ch;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1.9;
+  color: var(--grey-2);
+}
+
+.fatal-error .fatal-detail {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--grey-3);
+}
+
+/* ================================================================== HUD ==== */
+
+.hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  font-family: var(--font);
+  opacity: 1;
+  transition: opacity var(--t-mid) var(--ease);
+  /* Isolate the HUD from the rest of the page: per-frame style writes in here
+     can never force a layout pass on anything outside it. */
+  contain: layout style paint;
+}
+
+.hud.is-hidden {
+  opacity: 0;
+}
+
+/* ---- full-screen effect layers ------------------------------------- */
+
+.hud-fx {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* Speed vignette: tightens the frame as the player accelerates. */
+.hud-vignette {
+  position: absolute;
+  inset: -2%;
+  background: radial-gradient(
+    ellipse 64% 58% at 50% 50%,
+    rgba(0, 0, 0, 0) 42%,
+    rgba(0, 0, 0, 0.26) 74%,
+    rgba(0, 0, 0, 0.62) 100%
+  );
+  opacity: calc(var(--spd) * 0.9);
+}
+
+/*
+  Faint directional edge tint. Two narrow strips, tinted with the sky/fog
+  colour, which read as motion smear at the periphery at high speed.
+*/
+.hud-edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 16vw;
+  opacity: calc(var(--spd) * var(--spd) * 0.85);
+}
+
+.hud-edge-l {
+  left: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(222, 236, 248, 0.3) 0%,
+    rgba(222, 236, 248, 0.09) 45%,
+    rgba(222, 236, 248, 0) 100%
+  );
+}
+
+.hud-edge-r {
+  right: 0;
+  background: linear-gradient(
+    270deg,
+    rgba(222, 236, 248, 0.3) 0%,
+    rgba(222, 236, 248, 0.09) 45%,
+    rgba(222, 236, 248, 0) 100%
+  );
+}
+
+/* Wall-run tint: a distinct red wash on the side the wall is actually on. */
+.hud-wall {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 30vw;
+  opacity: 0;
+  transition: opacity var(--t-slow) var(--ease);
+}
+
+.hud-wall-l {
+  left: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(232, 35, 42, 0.42) 0%,
+    rgba(232, 35, 42, 0.12) 40%,
+    rgba(232, 35, 42, 0) 100%
+  );
+}
+
+.hud-wall-r {
+  right: 0;
+  background: linear-gradient(
+    270deg,
+    rgba(232, 35, 42, 0.42) 0%,
+    rgba(232, 35, 42, 0.12) 40%,
+    rgba(232, 35, 42, 0) 100%
+  );
+}
+
+.hud.is-wallrun.wall-left .hud-wall-l,
+.hud.is-wallrun.wall-right .hud-wall-r {
+  opacity: 0.85;
+}
+
+/* A slide pulls a low dark band up from the floor of the screen. */
+.hud-slide {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 34vh;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 100%);
+  opacity: 0;
+  transition: opacity var(--t-mid) var(--ease);
+}
+
+.hud.is-sliding .hud-slide {
+  opacity: 1;
+}
+
+/* Respawn flash - opacity is written straight from HUD.update(). */
+.hud-flash {
+  position: absolute;
+  inset: 0;
+  background: var(--white);
+  opacity: 0;
+}
+
+/* ---- crosshair ------------------------------------------------------ */
+
+.hud-crosshair {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  /*
+    The rooftops are near-white and the sky is near-saturated blue, so the
+    reticle needs its own shadow rather than borrowing contrast from the
+    scene. A tight drop-shadow plus the per-element dark ring below keeps it
+    legible on both without making it any larger.
+  */
+  filter: drop-shadow(0 0 1px rgba(0, 0, 0, 0.85)) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.5));
+}
+
+.xh-dot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2px;
+  height: 2px;
+  margin: -1px 0 0 -1px;
+  border-radius: 50%;
+  background: var(--white);
+  /* 1px dark outline so the dot survives a white rooftop. */
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.75);
+}
+
+.xh-tick {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  background: var(--white);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.72);
+  transition:
+    transform var(--t-fast) linear,
+    background-color var(--t-mid) var(--ease);
+}
+
+/* Vertical ticks splay up / down, horizontal ticks splay left / right. */
+.xh-up,
+.xh-down {
+  width: 1px;
+  height: 5px;
+  margin: -2px 0 0 -0.5px;
+}
+
+.xh-left,
+.xh-right {
+  width: 5px;
+  height: 1px;
+  margin: -0.5px 0 0 -2px;
+}
+
+.xh-up {
+  transform: translateY(calc(-5px - var(--splay)));
+}
+.xh-down {
+  transform: translateY(calc(5px + var(--splay)));
+}
+.xh-left {
+  transform: translateX(calc(-5px - var(--splay)));
+}
+.xh-right {
+  transform: translateX(calc(5px + var(--splay)));
+}
+
+.hud.is-wallrun .xh-tick {
+  background: var(--red);
+}
+
+/* ---- readouts: one typographic system ------------------------------
+   The clock (top centre) and the speed block (bottom left) are built from
+   identical parts: a light tabular numeral, a hairline, and a 9px tracked
+   caption. Only the scale and the alignment differ. */
+
+.hud-timer,
+.hud-speed-val {
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: 0.015em;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+  color: var(--white);
+  text-shadow: var(--halo);
+}
+
+.hud-caption,
+.hud-speed-unit {
+  font-size: clamp(8px, 1.15vh, 9.5px);
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  color: rgba(255, 255, 255, 0.58);
+  text-shadow: var(--halo);
+}
+
+/* ---- run timer ------------------------------------------------------ */
+
+.hud-clock {
+  position: absolute;
+  left: 50%;
+  top: var(--hud-inset-y);
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+.hud-timer {
+  font-size: clamp(27px, 5vh, 50px);
+}
+
+.hud-timer::after {
+  /* Hairline rule under the clock - mirrors the speed bar below. */
+  content: '';
+  display: block;
+  width: 44px;
+  height: 1px;
+  margin: clamp(7px, 1.2vh, 12px) auto 0;
+  background: rgba(255, 255, 255, 0.42);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.hud-clock .hud-caption {
+  margin-top: clamp(6px, 1vh, 9px);
+}
+
+/* ---- speed readout -------------------------------------------------- */
+
+.hud-speed {
+  position: absolute;
+  left: var(--hud-inset-x);
+  bottom: var(--hud-inset-y);
+  width: clamp(148px, 14vw, 196px);
+}
+
+.hud-speed-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.hud-speed-val {
+  font-size: clamp(20px, 3.1vh, 30px);
+}
+
+.hud-speed-unit {
+  letter-spacing: 0.3em;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.hud-speed-bar {
+  position: relative;
+  height: 2px;
+  margin-top: clamp(8px, 1.4vh, 13px);
+  background: rgba(255, 255, 255, 0.22);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.hud-speed-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 0%;
+  background: var(--white);
+  transition:
+    width 90ms linear,
+    background-color var(--t-mid) var(--ease);
+}
+
+/* Over sprint speed the bar flips to the one red - "you are in flow". */
+.hud.is-fast .hud-speed-fill {
+  background: var(--red);
+}
+
+.hud-speed .hud-caption {
+  margin-top: clamp(6px, 1vh, 9px);
+}
+
+/* ---- checkpoint toast -----------------------------------------------
+   Shares the left margin with the speed block. The slide-in travels inside
+   that margin, so the red rule and the first glyph are never clipped by the
+   viewport edge - not at the start of the transition and not at the end. */
+
+.hud-toast {
+  position: absolute;
+  left: var(--hud-inset-x);
+  top: clamp(84px, 15vh, 132px);
+  max-width: min(360px, 42vw);
+  padding: 12px 28px 12px 16px;
+  border-left: 3px solid var(--red);
+  background: linear-gradient(
+    90deg,
+    rgba(11, 12, 13, 0.82) 0%,
+    rgba(11, 12, 13, 0.46) 52%,
+    rgba(11, 12, 13, 0) 100%
+  );
+  opacity: 0;
+  transform: translateX(-14px);
+  transition:
+    opacity var(--t-mid) var(--ease),
+    transform var(--t-slow) var(--ease);
+}
+
+.hud-toast.is-on {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.toast-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  color: var(--white);
+  text-shadow: var(--halo);
+}
+
+.toast-name {
+  margin-top: 6px;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--grey-1);
+  text-shadow: var(--halo);
+}
+
+/* ---- contextual hint ------------------------------------------------ */
+
+.hud-hint {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(86px, 15vh, 150px);
+  transform: translate(-50%, 10px);
+  padding: 9px 20px;
+  max-width: min(640px, 76vw);
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.92);
+  background: rgba(11, 12, 13, 0.52);
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  text-shadow: var(--halo);
+  opacity: 0;
+  transition:
+    opacity var(--t-mid) var(--ease),
+    transform var(--t-slow) var(--ease);
+}
+
+.hud-hint.is-on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ================================================================= MENU ==== */
+
+/*
+  The menu is a column anchored to the LEFT of the frame, not a slab over the
+  whole screen: the game keeps rendering underneath and the right two thirds
+  of it stay visible and only lightly veiled. Every size below is driven by
+  viewport height as well as width, because the binding constraint on a 720p
+  laptop is vertical, and nothing here is ever allowed to scroll.
+*/
+.menu {
+  --m-pad-x: clamp(22px, 3.6vw, 64px);
+  --m-pad-y: clamp(16px, 3.4vh, 42px);
+  /* One rhythm unit. Everything vertical is a multiple of it. */
+  --m-gap: clamp(9px, 2.05vh, 20px);
+  --m-title: clamp(26px, min(4.6vw, 6.6vh), 58px);
+  --m-sub: clamp(21px, min(3.3vw, 4.7vh), 40px);
+  --m-micro: clamp(8px, 1.25vh, 10px);
+  --m-body: clamp(9.5px, 1.45vh, 11px);
+
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: var(--m-pad-y) var(--m-pad-x);
+  pointer-events: auto;
+  /* Scrim leans heavily on the left and all but clears by the right edge. */
+  background: linear-gradient(
+    90deg,
+    rgba(8, 9, 10, 0.91) 0%,
+    rgba(8, 9, 10, 0.89) 34%,
+    rgba(8, 9, 10, 0.62) 46%,
+    rgba(8, 9, 10, 0.24) 60%,
+    rgba(8, 9, 10, 0.08) 76%,
+    rgba(8, 9, 10, 0.05) 100%
+  );
+  opacity: 0;
+  transition: opacity var(--t-mid) var(--ease);
+}
+
+/* The blur is masked to the same falloff, so the live view stays sharp on
+   the right while the type side stays readable. */
+.menu::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  backdrop-filter: blur(18px) saturate(0.82);
+  -webkit-backdrop-filter: blur(18px) saturate(0.82);
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    #000 0%,
+    #000 36%,
+    rgba(0, 0, 0, 0.5) 48%,
+    rgba(0, 0, 0, 0.1) 62%,
+    transparent 74%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    #000 0%,
+    #000 36%,
+    rgba(0, 0, 0, 0.5) 48%,
+    rgba(0, 0, 0, 0.1) 62%,
+    transparent 74%
+  );
+  pointer-events: none;
+}
+
+.menu.is-open {
+  opacity: 1;
+}
+
+/* While fading out the overlay must stop intercepting clicks immediately. */
+.menu:not(.is-open) {
+  pointer-events: none;
+}
+
+.menu[hidden] {
+  display: none;
+}
+
+.menu-sheet {
+  position: relative;
+  z-index: 1;
+  /* Scales with both axes, so a 1080p frame gets a proportionally larger
+     column than a 720p laptop instead of the same 460px ribbon. */
+  width: clamp(300px, 28vw + 14vh, 580px);
+  max-width: 100%;
+  /* Hard ceiling: the panel is laid out to fit, never to scroll. */
+  max-height: 100%;
+  display: flex;
+}
+
+/* ---- panel ---------------------------------------------------------- */
+
+.panel {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  outline: none;
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity var(--t-slow) var(--ease),
+    transform var(--t-slow) var(--ease);
+}
+
+.panel.is-entering {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.panel-kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 var(--m-gap);
+  font-size: var(--m-micro);
+  font-weight: 700;
+  letter-spacing: 0.4em;
+  color: var(--grey-3);
+}
+
+.panel-kicker::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.panel-title {
+  margin: 0;
+  font-size: var(--m-title);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.panel-title--sub {
+  font-size: var(--m-sub);
+  letter-spacing: 0.1em;
+}
+
+.title-rule {
+  width: clamp(56px, 6vw, 88px);
+  height: 3px;
+  margin: var(--m-gap) 0 0;
+  background: var(--red);
+}
+
+.panel-tagline {
+  margin: var(--m-gap) 0 0;
+  max-width: 46ch;
+  font-size: var(--m-body);
+  font-weight: 500;
+  line-height: 1.7;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--grey-2);
+}
+
+/*
+  The body is the only flexible region. In the default state of every panel
+  its content is shorter than the space available, so no scrollbar appears;
+  expanding CONTROLS on a very short viewport makes this region - and only
+  this region - scroll, instead of pushing the buttons off screen.
+*/
+.panel-body {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin-top: calc(var(--m-gap) * 1.25);
+  padding-top: calc(var(--m-gap) * 1.1);
+  border-top: 1px solid var(--line);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
+}
+
+.panel-body::-webkit-scrollbar {
+  width: 5px;
+}
+.panel-body::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+/* ---- buttons -------------------------------------------------------- */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(8px, 1.3vh, 13px);
+  align-items: center;
+}
+
+.actions--spaced {
+  margin-top: calc(var(--m-gap) * 1.4);
+}
+
+.btn {
+  position: relative;
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 0;
+  padding: clamp(11px, 1.75vh, 16px) clamp(20px, 2.2vw, 32px);
+  min-width: clamp(130px, 13vw, 164px);
+  font-family: var(--font);
+  font-size: clamp(9.5px, 1.4vh, 11px);
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--white);
+  background: transparent;
+  border: 1px solid var(--line-mid);
+  border-radius: 0;
+  cursor: pointer;
+  transition:
+    color var(--t-fast) var(--ease),
+    border-color var(--t-fast) var(--ease),
+    background-color var(--t-fast) var(--ease),
+    transform var(--t-fast) var(--ease);
+}
+
+/* A red sliver that grows out of the left edge on hover. */
+.btn::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  background: var(--red);
+  transition: width var(--t-mid) var(--ease);
+}
+
+.btn:hover {
+  border-color: var(--line-hot);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.btn:hover::before {
+  width: 4px;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn--primary {
+  color: var(--white);
+  background: var(--red);
+  border-color: var(--red);
+  padding-right: clamp(26px, 3vw, 42px);
+  padding-left: clamp(26px, 3vw, 42px);
+}
+
+.btn--primary:hover {
+  background: var(--red-hot);
+  border-color: var(--red-hot);
+}
+
+.btn--primary::before {
+  background: var(--white);
+}
+
+.btn--ghost {
+  min-width: 0;
+  padding: clamp(10px, 1.6vh, 15px) clamp(16px, 1.8vw, 24px);
+  color: var(--grey-2);
+  border-color: var(--line);
+}
+
+.btn--ghost:hover {
+  color: var(--white);
+}
+
+/* One focus treatment everywhere, clearly visible on dark, red and white.
+   The panel itself is focused programmatically on open (so a stray Space does
+   not fire RESUME) and deliberately draws no ring - it is not a stop on the
+   keyboard tab order, and a 460px rectangle of outline is not a focus hint. */
+.btn:focus-visible,
+.disclosure > summary:focus-visible,
+.field input:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 3px;
+}
+
+.panel:focus,
+.panel:focus-visible {
+  outline: none;
+}
+
+.btn--primary:focus-visible {
+  outline-color: var(--white);
+}
+
+/* ---- controls disclosure -------------------------------------------- */
+
+.disclosure {
+  margin-top: calc(var(--m-gap) * 1.1);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.disclosure > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(var(--m-gap) * 0.78) 2px;
+  list-style: none;
+  cursor: pointer;
+  font-size: var(--m-body);
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--grey-1);
+  transition: color var(--t-fast) var(--ease);
+}
+
+.disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.disclosure > summary:hover {
+  color: var(--white);
+}
+
+.disclosure > summary::after {
+  content: '+';
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--red);
+  transition: transform var(--t-mid) var(--ease);
+}
+
+.disclosure[open] > summary::after {
+  content: '+';
+  transform: rotate(45deg);
+}
+
+.keys {
+  margin: 0;
+  padding: 2px 0 calc(var(--m-gap) * 1.1);
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  gap: 1px 18px;
+}
+
+.keys dt {
+  display: flex;
+  align-items: center;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--white);
+}
+
+.keys dd {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  padding: clamp(5px, 0.85vh, 9px) 0;
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--grey-2);
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.keys dt {
+  padding: clamp(5px, 0.85vh, 9px) 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.keys dt:first-of-type,
+.keys dd:first-of-type {
+  border-top: 0;
+}
+
+.key-cap {
+  display: inline-block;
+  padding: 4px 9px;
+  border: 1px solid var(--line-mid);
+  font-size: 9px;
+  letter-spacing: 0.14em;
+  color: var(--white);
+}
+
+/* ---- settings ------------------------------------------------------- */
+
+.settings {
+  margin-top: calc(var(--m-gap) * 1.1);
+  display: grid;
+  gap: 0;
+}
+
+.settings-head {
+  margin-bottom: calc(var(--m-gap) * 0.55);
+  font-size: var(--m-micro);
+  font-weight: 700;
+  letter-spacing: 0.4em;
+  color: var(--grey-3);
+}
+
+.field {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: calc(var(--m-gap) * 0.6) 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.field:first-of-type {
+  border-top: 0;
+}
+
+.field-label {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--grey-1);
+}
+
+.field-control {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.field-value {
+  min-width: 48px;
+  text-align: right;
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+  color: var(--white);
+}
+
+/* Range slider - a hairline track with a small square red thumb. */
+.field input[type='range'] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: clamp(110px, 14vw, 170px);
+  height: 18px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.field input[type='range']::-webkit-slider-runnable-track {
+  height: 1px;
+  background: var(--line-mid);
+}
+
+.field input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 10px;
+  height: 14px;
+  margin-top: -7px;
+  border: 0;
+  border-radius: 0;
+  background: var(--white);
+  transition: background-color var(--t-fast) var(--ease);
+}
+
+.field input[type='range']:hover::-webkit-slider-thumb,
+.field input[type='range']:focus::-webkit-slider-thumb {
+  background: var(--red);
+}
+
+.field input[type='range']::-moz-range-track {
+  height: 1px;
+  background: var(--line-mid);
+}
+
+.field input[type='range']::-moz-range-thumb {
+  width: 10px;
+  height: 14px;
+  border: 0;
+  border-radius: 0;
+  background: var(--white);
+}
+
+.field input[type='range']:hover::-moz-range-thumb,
+.field input[type='range']:focus::-moz-range-thumb {
+  background: var(--red);
+}
+
+/*
+  Checkbox: the native control with appearance:none, so it keeps full keyboard
+  behaviour. Checked state is an inset red square (no pseudo-elements, which
+  are unreliable on form controls across engines).
+*/
+.field input[type='checkbox'] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  background: transparent;
+  border: 1px solid var(--line-mid);
+  border-radius: 0;
+  cursor: pointer;
+  transition:
+    background-color var(--t-fast) var(--ease),
+    border-color var(--t-fast) var(--ease),
+    box-shadow var(--t-fast) var(--ease);
+}
+
+.field input[type='checkbox']:hover {
+  border-color: var(--line-hot);
+}
+
+.field input[type='checkbox']:checked {
+  background: var(--red);
+  border-color: var(--red);
+  box-shadow: inset 0 0 0 4px var(--ink);
+}
+
+/* ---- stats / best time ---------------------------------------------- */
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(26px, 4vw, 54px);
+  margin-top: calc(var(--m-gap) * 1.2);
+  padding-top: calc(var(--m-gap) * 0.9);
+  border-top: 1px solid var(--line);
+}
+
+.stat-label,
+.meta-label {
+  font-size: var(--m-micro);
+  font-weight: 700;
+  letter-spacing: 0.36em;
+  color: var(--grey-3);
+}
+
+.stat-value {
+  margin-top: calc(var(--m-gap) * 0.4);
+  font-size: clamp(22px, 3.1vh, 32px);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+  color: var(--white);
+}
+
+.stat[hidden],
+.stats[hidden] {
+  display: none;
+}
+
+/* ---- finish screen: time as the hero -------------------------------- */
+
+.hero-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: clamp(12px, 1.6vw, 20px);
+  margin-top: calc(var(--m-gap) * 0.45);
+}
+
+.hero-value {
+  font-size: clamp(42px, min(7vw, 10vh), 92px);
+  font-weight: 300;
+  line-height: 0.92;
+  letter-spacing: 0.005em;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+  color: var(--white);
+}
+
+/*
+  NEW BEST is a pill that sits beside the time, not a stripe across the
+  panel: inline-flex gives it an intrinsic width, and it is a flex item of
+  .hero-row so it can never stretch to the panel's full measure.
+*/
+.badge {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  align-self: flex-end;
+  margin-bottom: clamp(6px, 1.1vh, 11px);
+  padding: 5px 11px 4px;
+  font-size: clamp(8px, 1.1vh, 9.5px);
+  font-weight: 800;
+  letter-spacing: 0.26em;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--white);
+  background: var(--red);
+}
+
+.badge[hidden] {
+  display: none;
+}
+
+/* Secondary row: best time + delta, one quiet line under the hero. */
+.meta {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  margin-top: calc(var(--m-gap) * 1.1);
+  padding-top: calc(var(--m-gap) * 0.9);
+  border-top: 1px solid var(--line);
+}
+
+.meta-value,
+.meta-delta {
+  font-size: clamp(11px, 1.7vh, 13px);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+  color: var(--grey-1);
+}
+
+.meta-delta {
+  padding-left: 14px;
+  border-left: 1px solid var(--line);
+  color: var(--grey-2);
+}
+
+/* Beat the record: the delta goes white, matching the badge's emphasis. */
+.meta-delta.is-up {
+  color: var(--white);
+}
+
+.meta-value[hidden],
+.meta-delta[hidden] {
+  display: none;
+}
+
+.panel-note {
+  margin: calc(var(--m-gap) * 1.2) 0 0;
+  font-size: var(--m-micro);
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.46);
+}
+
+/* ---- narrow viewports ------------------------------------------------ */
+
+/* Below this the asymmetric column has no room to be asymmetric: the panel
+   takes the full measure and the scrim goes flat. */
+@media (max-width: 860px) {
+  .menu {
+    background: linear-gradient(
+      90deg,
+      rgba(8, 9, 10, 0.92) 0%,
+      rgba(8, 9, 10, 0.88) 60%,
+      rgba(8, 9, 10, 0.82) 100%
+    );
+  }
+  .menu::before {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .menu-sheet {
+    width: 100%;
+  }
+}
+
+@media (max-width: 620px) {
+  .keys {
+    grid-template-columns: 92px 1fr;
+  }
+  .field {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .field-control {
+    justify-content: space-between;
+  }
+}
+
+/* ======================================================== REDUCED MOTION ==== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .panel.is-entering {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hud-toast {
+    transform: translateX(0);
+  }
+
+  .hud-hint {
+    transform: translate(-50%, 0);
+  }
+
+  .loading-bar span {
+    width: 100%;
+    animation: none;
+  }
+}
