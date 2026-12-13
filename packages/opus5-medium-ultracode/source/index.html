@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ROOFTOP FLOW</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23ffffff'/><rect x='3' y='6' width='10' height='4' fill='%23e8232a'/></svg>" />
+  </head>
+  <body>
+    <canvas id="game-canvas"></canvas>
+
+    <!-- ===== HUD ===== -->
+    <div id="hud" class="hidden">
+      <div id="crosshair"><span class="ch ch-c"></span><span class="ch ch-l"></span><span class="ch ch-r"></span><span class="ch ch-t"></span><span class="ch ch-b"></span></div>
+      <div id="timer">0:00.00</div>
+      <div id="section-label">SECTION 1 — WARM UP</div>
+      <div id="speed-wrap"><div id="speed-bar"><i></i></div><div id="speed-num">0</div></div>
+      <div id="state-badge"></div>
+      <div id="hint"></div>
+      <div id="toast"></div>
+      <div id="vignette"></div>
+    </div>
+
+    <!-- ===== MAIN MENU ===== -->
+    <div id="menu" class="overlay">
+      <div class="menu-panel">
+        <h1 class="title">ROOFTOP<span class="accent">FLOW</span></h1>
+        <p class="tagline">Keep your momentum. Never touch the street.</p>
+
+        <div class="menu-page" id="page-main">
+          <button class="btn primary" id="btn-start">START GAME</button>
+          <button class="btn" id="btn-controls">CONTROLS</button>
+          <button class="btn" id="btn-settings">SETTINGS</button>
+          <p class="best-line">BEST TIME <b id="menu-best">—</b></p>
+        </div>
+
+        <div class="menu-page hidden" id="page-controls">
+          <h2>CONTROLS</h2>
+          <table class="ctrl-table">
+            <tr><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></td><td>Move</td></tr>
+            <tr><td><kbd>Mouse</kbd></td><td>Look</td></tr>
+            <tr><td><kbd>Shift</kbd></td><td>Sprint</td></tr>
+            <tr><td><kbd>Space</kbd></td><td>Jump / wall jump (hold for height)</td></tr>
+            <tr><td><kbd>C</kbd><kbd>Ctrl</kbd></td><td>Slide (while running)</td></tr>
+            <tr><td><kbd>E</kbd></td><td>Vault / interact</td></tr>
+            <tr><td><kbd>R</kbd></td><td>Restart from checkpoint</td></tr>
+            <tr><td><kbd>Esc</kbd></td><td>Pause</td></tr>
+          </table>
+          <p class="tip">Run alongside a <b class="accent">red</b> wall in mid-air to wall-run. Jump off it with <kbd>Space</kbd>.<br>
+            Sprinting straight into a low obstacle vaults it automatically.<br>
+            <b>Tip:</b> use <kbd>C</kbd> rather than <kbd>Ctrl</kbd> to slide — your browser steals <kbd>Ctrl</kbd>+<kbd>W</kbd>.</p>
+          <button class="btn back" data-back>BACK</button>
+        </div>
+
+        <div class="menu-page hidden" id="page-settings">
+          <h2>SETTINGS</h2>
+          <label class="setting">
+            <span>MOUSE SENSITIVITY <b id="sens-val">1.00</b></span>
+            <input type="range" id="sens" min="0.2" max="3" step="0.05" value="1" />
+          </label>
+          <label class="setting row">
+            <span>REDUCE CAMERA MOTION</span>
+            <input type="checkbox" id="reduce-motion" />
+          </label>
+          <label class="setting row">
+            <span>INVERT Y AXIS</span>
+            <input type="checkbox" id="invert-y" />
+          </label>
+          <label class="setting row">
+            <span>SHOW HANDS</span>
+            <input type="checkbox" id="show-hands" checked />
+          </label>
+          <label class="setting">
+            <span>MASTER VOLUME <b id="vol-val">60</b></span>
+            <input type="range" id="volume" min="0" max="1" step="0.05" value="0.6" />
+          </label>
+          <label class="setting row">
+            <span>SHADOWS</span>
+            <input type="checkbox" id="shadows" checked />
+          </label>
+          <button class="btn back" data-back>BACK</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== PAUSE ===== -->
+    <div id="pause" class="overlay hidden">
+      <div class="menu-panel small">
+        <h2>PAUSED</h2>
+        <p class="pause-time" id="pause-time">0:00.00</p>
+        <button class="btn primary" id="btn-resume">RESUME</button>
+        <button class="btn" id="btn-restart-cp">RESTART CHECKPOINT</button>
+        <button class="btn" id="btn-restart-run">RESTART RUN</button>
+        <button class="btn" id="btn-quit">MAIN MENU</button>
+      </div>
+    </div>
+
+    <!-- ===== FINISH ===== -->
+    <div id="finish" class="overlay hidden">
+      <div class="menu-panel small">
+        <h2 class="complete">LEVEL COMPLETE</h2>
+        <div class="result-time" id="finish-time">0:00.00</div>
+        <div class="result-best">BEST <b id="finish-best">—</b> <span id="finish-new" class="new-record hidden">NEW RECORD</span></div>
+        <div class="result-stats" id="finish-stats"></div>
+        <button class="btn primary" id="btn-again">RESTART</button>
+        <button class="btn" id="btn-finish-menu">MAIN MENU</button>
+      </div>
+    </div>
+
+    <!-- ===== CLICK TO PLAY (pointer lock prompt) ===== -->
+    <div id="resume-prompt" class="overlay hidden transparent">
+      <div class="click-note">CLICK TO PLAY</div>
+    </div>
+
+    <div id="loading" class="overlay"><div class="loader">BUILDING CITY…</div></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

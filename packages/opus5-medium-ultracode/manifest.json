@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "opus5-medium-ultracode",
+  "title": "Rooftop Flow",
+  "blurb": "A 600 m rooftop run: service bridges, three wall-run gaps and 12 checkpoints to the gate.",
+  "model": {
+    "family": "Opus 5",
+    "id": "claude-opus-5",
+    "provider": "claudeAgent",
+    "effort": "medium-ultracode"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-13T14:44:17.136Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "rooftop-flow.best",
+    "rooftop-flow.settings"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Stands at spawn; sprinting reaches 39 km/h, auto-vaults the first crate, then stops at a duct with the C slide prompt. The model's headless bot finished in 60.2 s with 12/12 checkpoints and 0 falls; it ran a 14-agent review workflow."
+  },
+  "fixRounds": [],
+  "notes": ""
+}
