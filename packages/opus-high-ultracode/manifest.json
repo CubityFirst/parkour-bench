@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "opus-high-ultracode",
+  "title": "Rooftop Flow",
+  "blurb": "A 400 m rooftop route with red wall-runs, slide ducts, vaults and ledge climbs to a gate.",
+  "model": {
+    "family": "Opus 5.5",
+    "id": "claude-opus-5-5",
+    "provider": "claudeAgent",
+    "effort": "high-ultracode"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-13T23:32:46.873Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "rooftop-flow.best.v1",
+    "rooftop-flow.settings.v1"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Stands at spawn; sprinting crosses the first roof and stops at a low red obstacle with the Space/E vault prompt. The model's bot completes the 400 m route in 44 s; its review confirmed 13 issues, all fixed."
+  },
+  "fixRounds": [],
+  "notes": ""
+}
