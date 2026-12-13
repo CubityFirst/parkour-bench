@@ -1,0 +1,21 @@
+{
+  "name": "rooftop-flow",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A Mirror's Edge-inspired browser parkour game built with Three.js, TypeScript and Vite.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "verify:level": "tsc -p tsconfig.verify.json && node .verify/scripts/verify-level.js"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.2"
+  }
+}
