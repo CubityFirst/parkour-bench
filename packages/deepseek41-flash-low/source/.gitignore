@@ -1,0 +1,5 @@
+node_modules
+dist
+tests/screens
+*.local
+.DS_Store

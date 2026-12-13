@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "slug": "deepseek41-flash-low",
+  "title": "Rooftop Flow",
+  "blurb": "A 305 m rooftop run with slide-only ducts, a wall-run-only gap and a red finish gate.",
+  "model": {
+    "family": "DeepSeek V4.1 Flash",
+    "id": "opencode-go/deepseek-v4.1-flash",
+    "provider": "opencode",
+    "effort": "low"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-13T14:37:32.448Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "rooftop-flow.best-time"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Stands at spawn; sprinting stops at the first red crate with the vault prompt. E vaults it and the run carries on to the slide duct. The model's own tests: 35 offline route checks and a headless browser pass (start, sprint, jump, respawn, finish)."
+  },
+  "fixRounds": [],
+  "notes": ""
+}

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ROOFTOP FLOW</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2310151c'/%3E%3Cpath d='M6 24 L14 8 L18 8 L10 24 Z' fill='%23e8253b'/%3E%3Cpath d='M16 24 L24 8 L28 8 L20 24 Z' fill='%23ffffff'/%3E%3C/svg%3E"
+    />
+    <script type="module" crossorigin src="./assets/index-C8othh-T.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BHwCxyHn.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- ============ HUD ============ -->
+      <div id="hud" class="hidden">
+        <div id="crosshair">
+          <span class="dot"></span>
+        </div>
+
+        <div id="timer-panel">
+          <div class="timer-label">TIME</div>
+          <div class="timer-value" id="timer-value">0:00.00</div>
+          <div class="best-value" id="best-value"></div>
+        </div>
+
+        <div id="progress-panel">
+          <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+          <div class="progress-label" id="progress-label">START</div>
+        </div>
+
+        <div id="checkpoint-toast" class="hidden">
+          <span class="chk-mark">&#10003;</span>
+          <span id="checkpoint-text">CHECKPOINT</span>
+        </div>
+
+        <div id="speed-panel">
+          <div class="speed-bar"><div class="speed-fill" id="speed-fill"></div></div>
+        </div>
+
+        <div id="hint" class="hidden"></div>
+
+        <div id="move-banner" class="hidden">
+          <span id="move-banner-text"></span>
+        </div>
+      </div>
+
+      <!-- ============ MAIN MENU ============ -->
+      <div id="menu" class="screen">
+        <div class="menu-inner">
+          <div class="title-block">
+            <div class="eyebrow">A ROOFTOP PARKOUR RUN</div>
+            <h1 class="title">ROOFTOP<span class="title-accent">FLOW</span></h1>
+            <p class="subtitle">
+              Sprint the skyline. Chain wall runs, vaults and slides.<br />
+              Reach the red gate before the city wakes up.
+            </p>
+          </div>
+
+          <div class="menu-actions">
+            <button id="btn-start" class="btn btn-primary">START GAME</button>
+            <button id="btn-controls" class="btn">CONTROLS</button>
+            <button id="btn-settings" class="btn">SETTINGS</button>
+          </div>
+
+          <div id="settings-panel" class="panel hidden">
+            <div class="setting-row">
+              <label for="sens">Mouse sensitivity <span id="sens-val">1.0</span></label>
+              <input id="sens" type="range" min="0.2" max="2.5" step="0.05" value="1" />
+            </div>
+            <div class="setting-row">
+              <label for="motion">Camera motion</label>
+              <select id="motion">
+                <option value="full">Full</option>
+                <option value="reduced">Reduced</option>
+                <option value="off">Off</option>
+              </select>
+            </div>
+            <div class="setting-row">
+              <label for="volume">Volume <span id="volume-val">60%</span></label>
+              <input id="volume" type="range" min="0" max="1" step="0.05" value="0.6" />
+            </div>
+          </div>
+
+          <div id="controls-panel" class="panel hidden">
+            <div class="controls-grid">
+              <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>Move</span></div>
+              <div><kbd>Mouse</kbd><span>Look</span></div>
+              <div><kbd>Shift</kbd><span>Sprint</span></div>
+              <div><kbd>Space</kbd><span>Jump</span></div>
+              <div><kbd>Ctrl</kbd><kbd>C</kbd><span>Slide</span></div>
+              <div><kbd>E</kbd><span>Vault / interact</span></div>
+              <div><kbd>R</kbd><span>Restart checkpoint</span></div>
+              <div><kbd>Esc</kbd><span>Pause</span></div>
+            </div>
+            <p class="tip">
+              Tip: jump while airborne next to a red wall panel to wall run. Land and immediately
+              sprint again to keep your flow.
+            </p>
+          </div>
+
+          <div class="best-line" id="menu-best"></div>
+        </div>
+      </div>
+
+      <!-- ============ PAUSE ============ -->
+      <div id="pause" class="screen hidden">
+        <div class="menu-inner compact">
+          <div class="eyebrow">PAUSED</div>
+          <h2 class="title small">TAKE A BREATH</h2>
+          <div class="menu-actions">
+            <button id="btn-resume" class="btn btn-primary">RESUME</button>
+            <button id="btn-restart" class="btn">RESTART RUN</button>
+            <button id="btn-menu" class="btn">MAIN MENU</button>
+          </div>
+          <div id="pause-settings" class="panel">
+            <div class="setting-row">
+              <label for="sens2">Mouse sensitivity <span id="sens2-val">1.0</span></label>
+              <input id="sens2" type="range" min="0.2" max="2.5" step="0.05" value="1" />
+            </div>
+            <div class="setting-row">
+              <label for="motion2">Camera motion</label>
+              <select id="motion2">
+                <option value="full">Full</option>
+                <option value="reduced">Reduced</option>
+                <option value="off">Off</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ FINISH ============ -->
+      <div id="finish" class="screen hidden">
+        <div class="menu-inner compact">
+          <div class="eyebrow">RUN COMPLETE</div>
+          <h2 class="title small accent">LEVEL COMPLETE</h2>
+          <div class="finish-times">
+            <div class="finish-row"><span>YOUR TIME</span><strong id="finish-time">0:00.00</strong></div>
+            <div class="finish-row"><span>BEST TIME</span><strong id="finish-best">0:00.00</strong></div>
+            <div class="finish-row muted"><span>FALLS</span><strong id="finish-falls">0</strong></div>
+          </div>
+          <div class="menu-actions row">
+            <button id="btn-again" class="btn btn-primary">RUN AGAIN</button>
+            <button id="btn-finish-menu" class="btn">MAIN MENU</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- click-to-play prompt when pointer lock is lost -->
+      <div id="click-to-play" class="hidden">
+        <div class="ctp-inner">
+          <div class="ctp-icon">&#9654;</div>
+          <div class="ctp-text">CLICK TO PLAY</div>
+          <div class="ctp-sub">Mouse look is active while the pointer is locked</div>
+        </div>
+      </div>
+
+      <div id="loading">
+        <div class="loader-inner">
+          <div class="loader-mark"></div>
+          <div class="loader-text">BUILDING THE SKYLINE</div>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>
