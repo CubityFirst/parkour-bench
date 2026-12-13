@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "slug": "gemini4-neon-high",
+  "title": "Rooftop Flow",
+  "blurb": "Six named sections from Launch Deck to Apex Run, with a 13 m wall-run gap.",
+  "model": {
+    "family": "Gemini 4 Neon",
+    "id": "gemini-4-neon",
+    "provider": "antigravity",
+    "effort": "high"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-13T13:50:29.252Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Stands on the start roof; sprinting reaches 11.6 m/s and stops at the red barrier with the E vault prompt. The model's own headless traversal hit 5/5 checkpoints and finished in 66.9 s."
+  },
+  "fixRounds": [],
+  "notes": ""
+}
