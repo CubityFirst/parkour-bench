@@ -1,0 +1,1237 @@
+/* ==========================================================================
+   ROOFTOP FLOW - global layout, HUD and menu styles
+   --------------------------------------------------------------------------
+   Look: stark white / ink black / cool grey with ONE red accent. Heavy uppercase
+   geometric sans from the system font stack (no web fonts, no external requests).
+
+   Scaling: every UI dimension is written as calc(N * var(--u)), where N is the size in
+   pixels on a 1280x720 viewport and --u is the factor that maps it onto the real viewport
+   (limited by whichever of width / height is tighter). A layout that fits at 1280x720
+   therefore fits at 1024x600 and at 2560x1440 without media-query tiers or scrolling.
+   Small text is floored with max() so it stays legible on small screens.
+   ========================================================================== */
+
+:root {
+  --rf-red: #e3222b;
+  --rf-red-deep: #b3141c;
+  --rf-ink: #0d1117;
+  --rf-ink-2: #39424f; /* secondary text */
+  --rf-grey: #6a7585; /* tertiary text */
+  --rf-line: rgba(13, 17, 23, 0.16);
+  --rf-white: #ffffff;
+  --rf-sky: #cfe6ff;
+
+  --rf-font: 'Inter', 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif;
+  --rf-font-display: 'Inter', 'Segoe UI Black', 'Segoe UI', 'Helvetica Neue', 'Arial Black', Arial, sans-serif;
+  --rf-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* 1 design pixel (1280x720 reference) in real pixels. */
+  --u: min(calc(100vw / 1280), calc(100vh / 720));
+
+  /* Text sizes in design pixels, floored for small screens. */
+  --fs-xs: max(10px, calc(11 * var(--u)));
+  --fs-sm: max(12px, calc(13 * var(--u)));
+  --fs-md: max(13px, calc(15 * var(--u)));
+}
+
+/* ---------- Reset / page ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  background: var(--rf-sky); /* visible until the first frame is drawn */
+  color: var(--rf-ink);
+  font-family: var(--rf-font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+  cursor: default; /* menus use the normal arrow; the browser hides it while the pointer is locked */
+}
+
+#app {
+  position: relative;
+  background: var(--rf-sky);
+}
+
+#game {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  outline: none;
+}
+
+#ui {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+}
+
+/* Shown by main.ts when WebGL cannot start. Usage: <div class="rf-fatal"><h1>..</h1><p>..</p></div> */
+.rf-fatal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: calc(14 * var(--u));
+  padding: 0 max(24px, 8vw);
+  background: var(--rf-white);
+  color: var(--rf-ink);
+}
+
+.rf-fatal h1,
+.rf-fatal h2 {
+  margin: 0;
+  padding-left: 0.45em;
+  border-left: 0.2em solid var(--rf-red);
+  font-family: var(--rf-font-display);
+  font-size: clamp(26px, 4vw, 60px);
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.rf-fatal p {
+  max-width: 38em;
+  margin: 0;
+  font-size: max(14px, calc(17 * var(--u)));
+  line-height: 1.55;
+  color: var(--rf-ink-2);
+}
+
+/* ==========================================================================
+   Key caps (HUD hints + controls panel)
+   ========================================================================== */
+
+.rf-keys {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28em;
+}
+
+.rf-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.15em;
+  height: 2.05em;
+  padding: 0 0.62em;
+  border-radius: 3px;
+  background: var(--rf-white);
+  color: var(--rf-ink);
+  font-family: var(--rf-font);
+  font-size: 0.84em;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-transform: uppercase;
+  /* 1px outline + a darker lip underneath gives the cap its depth. */
+  box-shadow:
+    0 0 0 1px var(--rf-key-line, var(--rf-ink)),
+    inset 0 -3px 0 var(--rf-key-edge, #c3cad4);
+  padding-bottom: 0.15em;
+}
+
+.rf-keytext {
+  display: inline-block;
+}
+
+/* ==========================================================================
+   HUD
+   ========================================================================== */
+
+.rf-hud {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  font-family: var(--rf-font);
+  color: var(--rf-white);
+  transition:
+    opacity 0.25s ease,
+    visibility 0s linear 0s;
+}
+
+.rf-hud.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.2s ease,
+    visibility 0s linear 0.2s;
+}
+
+/* Everything on the HUD that carries text sits on the same dark glass chip, so it reads on
+   white rooftops, blue sky and dark glass alike. */
+.rf-timer,
+.rf-speed,
+.rf-hint,
+.rf-toast {
+  --rf-key-line: rgba(255, 255, 255, 0.0);
+  --rf-key-edge: #aab3c0;
+  background: rgba(13, 17, 23, 0.7);
+}
+
+/* The only thing in the middle of the screen. */
+.rf-crosshair {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
+  border-radius: 50%;
+  background: var(--rf-white);
+  box-shadow:
+    0 0 0 1px rgba(8, 12, 20, 0.65),
+    0 0 4px 1px rgba(8, 12, 20, 0.25);
+}
+
+/* Route progress hairline. */
+.rf-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgba(13, 17, 23, 0.2);
+}
+
+.rf-progress__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--rf-red);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.18s linear;
+}
+
+/* Run timer. */
+.rf-timer {
+  position: absolute;
+  top: calc(16 * var(--u));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  min-width: calc(158 * var(--u));
+  padding: calc(5 * var(--u)) calc(18 * var(--u)) calc(6 * var(--u));
+  border-bottom: 2px solid var(--rf-red);
+  font-size: max(18px, calc(28 * var(--u)));
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+  contain: layout style;
+}
+
+.rf-timer__centi {
+  font-size: 0.62em;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* Checkpoint toast. Opacity / position come from the Web Animation started in HUD.ts. */
+.rf-toast {
+  position: absolute;
+  top: calc(76 * var(--u));
+  left: 50%;
+  display: flex;
+  align-items: baseline;
+  gap: calc(18 * var(--u));
+  padding: calc(10 * var(--u)) calc(20 * var(--u)) calc(12 * var(--u)) calc(26 * var(--u));
+  background: rgba(13, 17, 23, 0.84);
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  white-space: nowrap;
+}
+
+.rf-toast::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: calc(5 * var(--u));
+  background: var(--rf-red);
+}
+
+.rf-toast__label {
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  color: rgba(255, 255, 255, 0.66);
+}
+
+.rf-toast__count {
+  font-size: max(15px, calc(22 * var(--u)));
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+.rf-toast__time {
+  padding-left: calc(14 * var(--u));
+  border-left: 1px solid rgba(255, 255, 255, 0.28);
+  font-size: max(13px, calc(18 * var(--u)));
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.rf-toast__bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--rf-red);
+  transform-origin: 0 50%;
+}
+
+/* Speed read-out, bottom-left. */
+.rf-speed {
+  position: absolute;
+  left: calc(22 * var(--u));
+  bottom: calc(22 * var(--u));
+  width: calc(132 * var(--u));
+  padding: calc(8 * var(--u)) calc(11 * var(--u)) calc(9 * var(--u));
+  font-variant-numeric: tabular-nums;
+}
+
+.rf-speed__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.rf-speed__label,
+.rf-speed__unit {
+  font-size: max(9px, calc(10 * var(--u)));
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.rf-speed__reading {
+  font-size: max(14px, calc(19 * var(--u)));
+  font-weight: 800;
+  line-height: 1;
+}
+
+.rf-speed__unit {
+  margin-left: 0.4em;
+  font-size: max(9px, calc(10 * var(--u)));
+}
+
+.rf-speed__track {
+  height: 3px;
+  margin-top: calc(7 * var(--u));
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.rf-speed__fill {
+  height: 100%;
+  background: var(--rf-white);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.1s linear;
+}
+
+.rf-speed.is-hot .rf-speed__fill {
+  background: var(--rf-red);
+}
+
+/* Contextual hint line, bottom-centre. */
+.rf-hint {
+  position: absolute;
+  left: 50%;
+  bottom: calc(44 * var(--u));
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  padding: 0.62em 1.1em;
+  font-size: max(12px, calc(15 * var(--u)));
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 6px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s var(--rf-ease);
+}
+
+.rf-hint.is-on {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.rf-hint .rf-keys {
+  font-size: 1em;
+}
+
+/* Full-screen flash (respawn / finish). Animated from HUD.ts. */
+.rf-flash {
+  position: absolute;
+  inset: 0;
+  background: var(--rf-white);
+  opacity: 0;
+}
+
+/* ==========================================================================
+   Menus - shared pieces
+   ========================================================================== */
+
+.rf-menu {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  font-family: var(--rf-font);
+  color: var(--rf-ink);
+}
+
+.rf-menu [hidden] {
+  display: none !important;
+}
+
+/* Soft translucent white behind the content. The blur is the only expensive part,
+   so it is kept moderate and only one layer is visible at a time. */
+.rf-backdrop {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+/* Title / controls screens: a left panel that fades to nothing on the right. */
+.rf-backdrop--side {
+  right: auto;
+  width: min(78vw, calc(1080 * var(--u)));
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(255, 255, 255, 0.9) 48%,
+    rgba(255, 255, 255, 0.55) 74%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 58%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 58%, transparent 100%);
+}
+
+/* Pause / finish: whole-screen veil. */
+.rf-backdrop--veil {
+  background:
+    radial-gradient(ellipse at 50% 46%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.7) 70%, rgba(236, 243, 252, 0.7) 100%);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.rf-menu[data-backdrop='side'] .rf-backdrop--side,
+.rf-menu[data-backdrop='veil'] .rf-backdrop--veil {
+  opacity: 1;
+}
+
+/* Screens are always laid out; only opacity / visibility change, which keeps transitions cheap
+   and removes inactive screens from the tab order. An active screen covers the viewport and
+   swallows clicks so nothing reaches the canvas behind the menu. */
+.rf-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.28s ease,
+    visibility 0s linear 0.28s;
+}
+
+.rf-screen.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0s;
+}
+
+/* Staggered entrance (delay = --i * 70ms). Starts whenever the screen gains .is-active. */
+@keyframes rf-rise {
+  from {
+    opacity: 0;
+    transform: translateY(calc(14 * var(--u)));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rf-stripe {
+  from {
+    transform: skewX(-32deg) scaleX(0);
+  }
+  to {
+    transform: skewX(-32deg) scaleX(1);
+  }
+}
+
+.rf-screen.is-active .rf-rise {
+  animation: rf-rise 0.6s var(--rf-ease) both;
+  animation-delay: calc(var(--i, 0) * 70ms + 40ms);
+}
+
+/* ---------- Typography ---------- */
+
+.rf-title,
+.rf-heading,
+.rf-finish__title {
+  margin: 0;
+  font-family: var(--rf-font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.88;
+}
+
+.rf-title {
+  display: flex;
+  flex-direction: column;
+  font-size: calc(112 * var(--u));
+  letter-spacing: 0.03em;
+}
+
+.rf-title__line {
+  display: flex;
+  align-items: center;
+  gap: 0.16em;
+}
+
+/* The red slash: a long skewed bar running on from "FLOW" like a speed stripe. */
+.rf-title__slash {
+  flex: 1;
+  height: 0.2em;
+  margin-top: 0.06em;
+  background: var(--rf-red);
+  transform: skewX(-32deg);
+  transform-origin: 0 50%;
+}
+
+.rf-screen.is-active .rf-title__slash {
+  animation: rf-stripe 0.7s var(--rf-ease) 0.3s both;
+}
+
+.rf-tagline {
+  margin: calc(20 * var(--u)) 0 0;
+  font-size: max(12px, calc(14 * var(--u)));
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--rf-ink-2);
+}
+
+.rf-best {
+  display: flex;
+  align-items: baseline;
+  gap: calc(14 * var(--u));
+  margin-top: calc(22 * var(--u));
+  font-variant-numeric: tabular-nums;
+}
+
+.rf-best__label {
+  font-size: var(--fs-sm);
+  font-weight: 900;
+  letter-spacing: 0.24em;
+  color: var(--rf-red);
+}
+
+.rf-best__time {
+  font-size: max(16px, calc(24 * var(--u)));
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+/* Heading with a small red slash in front (controls, pause, finish eyebrow). */
+.rf-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.28em;
+  font-size: calc(52 * var(--u));
+  letter-spacing: 0.04em;
+}
+
+.rf-heading--large {
+  font-size: calc(76 * var(--u));
+}
+
+.rf-heading__slash {
+  flex: none;
+  display: inline-block;
+  width: 0.16em;
+  height: 0.78em;
+  background: var(--rf-red);
+  transform: skewX(-20deg);
+}
+
+/* ---------- Buttons ---------- */
+
+.rf-actions {
+  display: flex;
+  gap: calc(12 * var(--u));
+  margin-top: calc(26 * var(--u));
+}
+
+.rf-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9em;
+  min-height: max(40px, calc(52 * var(--u)));
+  padding: 0 calc(28 * var(--u));
+  border: 2px solid transparent;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--rf-ink);
+  font-family: var(--rf-font);
+  font-size: max(12px, calc(14 * var(--u)));
+  font-weight: 800;
+  letter-spacing: 0.17em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.16s ease,
+    color 0.16s ease,
+    border-color 0.16s ease,
+    transform 0.12s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.rf-btn:focus-visible {
+  outline: 2px solid var(--rf-ink);
+  outline-offset: 3px;
+}
+
+.rf-btn:active {
+  transform: translateY(1px);
+}
+
+/* Primary: solid red with a play arrow. */
+.rf-btn--primary {
+  flex: 1.5;
+  background: var(--rf-red);
+  border-color: var(--rf-red);
+  color: var(--rf-white);
+}
+
+.rf-btn--primary::after {
+  content: '';
+  width: 0.62em;
+  height: 0.8em;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  transition: transform 0.2s var(--rf-ease);
+}
+
+.rf-btn--primary:hover {
+  background: var(--rf-red-deep);
+  border-color: var(--rf-red-deep);
+}
+
+.rf-btn--primary:hover::after,
+.rf-btn--primary:focus-visible::after {
+  transform: translateX(0.35em);
+}
+
+/* Secondary: outlined ink. */
+.rf-btn--secondary {
+  flex: 1;
+  border-color: var(--rf-ink);
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.rf-btn--secondary:hover {
+  background: var(--rf-ink);
+  color: var(--rf-white);
+}
+
+/* Row: flat list entry used in the pause menu. */
+.rf-btn--row {
+  justify-content: flex-start;
+  width: 100%;
+  min-height: max(38px, calc(50 * var(--u)));
+  padding: 0 calc(18 * var(--u));
+  border: 0;
+  border-bottom: 1px solid var(--rf-line);
+  border-radius: 0;
+  letter-spacing: 0.15em;
+  overflow: hidden;
+}
+
+.rf-btn--row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: calc(5 * var(--u));
+  background: var(--rf-red);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.18s var(--rf-ease);
+}
+
+.rf-btn--row:hover,
+.rf-btn--row:focus-visible {
+  background: var(--rf-ink);
+  color: var(--rf-white);
+}
+
+.rf-btn--row:hover::before,
+.rf-btn--row:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.rf-btn--row:focus-visible {
+  outline-offset: -3px;
+  outline-color: var(--rf-red);
+}
+
+/* ---------- Settings block ---------- */
+
+.rf-settings {
+  width: 100%;
+  margin-top: calc(30 * var(--u));
+}
+
+.rf-settings__title {
+  display: flex;
+  align-items: center;
+  gap: calc(14 * var(--u));
+  margin-bottom: calc(4 * var(--u));
+  font-size: var(--fs-xs);
+  font-weight: 800;
+  letter-spacing: 0.26em;
+  color: var(--rf-ink-2);
+}
+
+.rf-settings__title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--rf-line);
+}
+
+.rf-setting {
+  display: grid;
+  grid-template-columns: calc(222 * var(--u)) minmax(0, 1fr) calc(52 * var(--u));
+  grid-template-areas: 'label control value';
+  align-items: center;
+  column-gap: calc(14 * var(--u));
+  min-height: max(30px, calc(38 * var(--u)));
+}
+
+.rf-setting__label {
+  grid-area: label;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--rf-ink);
+  cursor: pointer;
+}
+
+.rf-setting__control {
+  grid-area: control;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.rf-setting__value {
+  grid-area: value;
+  text-align: right;
+  font-size: var(--fs-sm);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Stacked variant (pause menu column): label + value on one line, slider underneath. */
+.rf-settings--stack .rf-setting {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'label value'
+    'control control';
+  row-gap: calc(2 * var(--u));
+  min-height: 0;
+  padding: calc(9 * var(--u)) 0;
+}
+
+/* The switch itself shows its state; the ON / OFF text would only crowd the narrow column. */
+.rf-settings--stack .rf-setting--switch {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: 'label control';
+}
+
+.rf-settings--stack .rf-setting--switch .rf-setting__value {
+  display: none;
+}
+
+/* Range slider: 3px track filled with ink up to --fill (set from Menu.ts), square red thumb. */
+.rf-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: calc(22 * var(--u));
+  min-height: 20px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.rf-range::-webkit-slider-runnable-track {
+  height: 3px;
+  background: linear-gradient(90deg, var(--rf-ink) var(--fill, 50%), rgba(13, 17, 23, 0.2) var(--fill, 50%));
+}
+
+.rf-range::-moz-range-track {
+  height: 3px;
+  background: rgba(13, 17, 23, 0.2);
+}
+
+.rf-range::-moz-range-progress {
+  height: 3px;
+  background: var(--rf-ink);
+}
+
+.rf-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -6.5px;
+  border: 2px solid var(--rf-white);
+  border-radius: 1px;
+  background: var(--rf-red);
+  box-shadow: 0 0 0 1px rgba(13, 17, 23, 0.55);
+  transition: transform 0.12s ease;
+}
+
+.rf-range::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--rf-white);
+  border-radius: 1px;
+  background: var(--rf-red);
+  box-shadow: 0 0 0 1px rgba(13, 17, 23, 0.55);
+}
+
+.rf-range:hover::-webkit-slider-thumb,
+.rf-range:active::-webkit-slider-thumb {
+  transform: scale(1.15);
+}
+
+.rf-range:focus-visible {
+  outline: 2px solid var(--rf-ink);
+  outline-offset: 3px;
+}
+
+/* Toggle switch (a native checkbox with role=switch, visually replaced). */
+.rf-switch {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.rf-switch__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.rf-switch__track {
+  display: block;
+  width: calc(44 * var(--u));
+  min-width: 38px;
+  height: calc(22 * var(--u));
+  min-height: 20px;
+  padding: 3px;
+  border: 2px solid var(--rf-ink);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.45);
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.rf-switch__knob {
+  display: block;
+  width: 50%;
+  height: 100%;
+  background: var(--rf-ink);
+  transition:
+    transform 0.2s var(--rf-ease),
+    background-color 0.18s ease;
+}
+
+.rf-switch__input:checked + .rf-switch__track {
+  border-color: var(--rf-red);
+  background: var(--rf-red);
+}
+
+.rf-switch__input:checked + .rf-switch__track .rf-switch__knob {
+  background: var(--rf-white);
+  transform: translateX(100%);
+}
+
+.rf-switch__input:focus-visible + .rf-switch__track {
+  outline: 2px solid var(--rf-ink);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Main menu
+   ========================================================================== */
+
+.rf-screen--main {
+  justify-content: flex-start;
+  padding: calc(36 * var(--u)) 0 calc(36 * var(--u)) calc(80 * var(--u));
+}
+
+.rf-panel--main {
+  width: calc(600 * var(--u));
+  max-width: 62vw;
+}
+
+.rf-foot {
+  margin: calc(18 * var(--u)) 0 0;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--rf-grey);
+}
+
+/* ==========================================================================
+   Controls panel
+   ========================================================================== */
+
+.rf-screen--controls[data-from='main'] {
+  justify-content: flex-start;
+  padding-left: calc(80 * var(--u));
+}
+
+.rf-screen--controls[data-from='pause'] {
+  justify-content: center;
+}
+
+.rf-panel--controls {
+  width: calc(540 * var(--u));
+  max-width: 90vw;
+}
+
+.rf-controls,
+.rf-tips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rf-controls {
+  margin-top: calc(22 * var(--u));
+  border-top: 2px solid var(--rf-ink);
+}
+
+.rf-controls li {
+  display: grid;
+  grid-template-columns: calc(168 * var(--u)) minmax(0, 1fr);
+  align-items: center;
+  min-height: max(30px, calc(37 * var(--u)));
+  border-bottom: 1px solid var(--rf-line);
+}
+
+.rf-controls__keys {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  font-size: max(13px, calc(16 * var(--u)));
+  font-weight: 700;
+  color: var(--rf-ink-2);
+}
+
+.rf-controls__action {
+  font-size: var(--fs-md);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.rf-tips {
+  display: grid;
+  gap: calc(8 * var(--u));
+  margin-top: calc(20 * var(--u));
+}
+
+.rf-tips li {
+  position: relative;
+  padding-left: calc(22 * var(--u));
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+  color: var(--rf-ink-2);
+}
+
+.rf-tips li::before {
+  content: '';
+  position: absolute;
+  left: calc(5 * var(--u));
+  top: 0.2em;
+  width: 3px;
+  height: 0.95em;
+  background: var(--rf-red);
+  transform: skewX(-20deg);
+}
+
+.rf-panel--controls > .rf-btn {
+  margin-top: calc(24 * var(--u));
+  min-width: calc(180 * var(--u));
+}
+
+/* ==========================================================================
+   Pause menu
+   ========================================================================== */
+
+.rf-screen--pause {
+  justify-content: center;
+}
+
+.rf-sheet {
+  display: grid;
+  grid-template-columns: calc(370 * var(--u)) calc(390 * var(--u));
+  grid-template-areas:
+    'head head'
+    'list side';
+  column-gap: calc(72 * var(--u));
+  row-gap: calc(30 * var(--u));
+}
+
+.rf-sheet > .rf-heading {
+  grid-area: head;
+}
+
+.rf-list {
+  grid-area: list;
+  display: flex;
+  flex-direction: column;
+}
+
+.rf-list .rf-btn--primary {
+  flex: none;
+  justify-content: space-between;
+  margin-bottom: calc(10 * var(--u));
+}
+
+.rf-sheet__side {
+  grid-area: side;
+  padding-left: calc(48 * var(--u));
+  border-left: 1px solid var(--rf-line);
+}
+
+.rf-sheet__side .rf-settings {
+  margin-top: 0;
+}
+
+/* ==========================================================================
+   Level complete
+   ========================================================================== */
+
+.rf-screen--finish {
+  justify-content: center;
+}
+
+.rf-finish {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.rf-finish__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+  margin: 0;
+  font-size: max(12px, calc(14 * var(--u)));
+  font-weight: 800;
+  letter-spacing: 0.34em;
+  color: var(--rf-ink-2);
+}
+
+.rf-finish__eyebrow .rf-heading__slash {
+  width: 0.28em;
+  height: 1.3em;
+}
+
+.rf-finish__title {
+  margin-top: calc(16 * var(--u));
+  font-size: calc(88 * var(--u));
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.rf-finish__timeblock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(6 * var(--u));
+  margin-top: calc(34 * var(--u));
+}
+
+.rf-finish__label {
+  font-size: var(--fs-sm);
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  color: var(--rf-grey);
+}
+
+.rf-finish__time {
+  font-size: calc(132 * var(--u));
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  font-family: var(--rf-font-display);
+}
+
+.rf-finish__best {
+  display: flex;
+  align-items: center;
+  gap: calc(14 * var(--u));
+  margin-top: calc(18 * var(--u));
+  font-variant-numeric: tabular-nums;
+}
+
+.rf-finish__best-time {
+  font-size: max(16px, calc(26 * var(--u)));
+  font-weight: 800;
+}
+
+/* "NEW BEST": red parallelogram with the text un-skewed inside. */
+.rf-tag {
+  display: inline-block;
+  padding: calc(6 * var(--u)) calc(16 * var(--u));
+  background: var(--rf-red);
+  color: var(--rf-white);
+  transform: skewX(-14deg);
+}
+
+.rf-tag > span {
+  display: block;
+  font-size: var(--fs-sm);
+  font-weight: 900;
+  letter-spacing: 0.22em;
+  transform: skewX(14deg);
+}
+
+.rf-screen.is-active .rf-tag {
+  animation: rf-tag-pop 0.5s var(--rf-ease) 0.8s both;
+}
+
+@keyframes rf-tag-pop {
+  from {
+    opacity: 0;
+    transform: skewX(-14deg) scale(1.35);
+  }
+  to {
+    opacity: 1;
+    transform: skewX(-14deg) scale(1);
+  }
+}
+
+.rf-finish .rf-actions {
+  margin-top: calc(34 * var(--u));
+}
+
+.rf-finish .rf-btn {
+  min-width: calc(200 * var(--u));
+}
+
+/* ==========================================================================
+   Reduced motion: no sliding / scaling, only short fades.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .rf-screen.is-active .rf-rise,
+  .rf-screen.is-active .rf-title__slash,
+  .rf-screen.is-active .rf-tag {
+    animation: none;
+  }
+
+  .rf-screen {
+    transition-duration: 0.12s, 0s;
+  }
+
+  .rf-backdrop {
+    transition-duration: 0.12s;
+  }
+
+  .rf-btn,
+  .rf-btn::before,
+  .rf-btn::after,
+  .rf-switch__knob,
+  .rf-range::-webkit-slider-thumb {
+    transition: none;
+  }
+
+  .rf-btn:active {
+    transform: none;
+  }
+
+  .rf-hint {
+    transform: translateX(-50%);
+  }
+
+  .rf-hint.is-on {
+    transform: translateX(-50%);
+  }
+}
