@@ -1,0 +1,7 @@
+node_modules
+dist
+*.local
+.DS_Store
+
+# test build artifacts
+tests/*.bundle.mjs

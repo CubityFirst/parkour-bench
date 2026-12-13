@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "opus48-high-ultracode",
+  "title": "Rooftop Flow",
+  "blurb": "Six-section rooftop course with slides under beams, wall-run gaps and a red finish gate.",
+  "model": {
+    "family": "Opus 4.8",
+    "id": "claude-opus-4-8",
+    "provider": "claudeAgent",
+    "effort": "high-ultracode"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-13T14:24:11.581Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "rooftop-flow:best",
+    "rooftop-flow:settings"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Stands at spawn; sprinting reaches 38 km/h and stops at the red duct with the E vault prompt. The speed readout keeps showing 38 km/h while blocked. The model's own tests: 24 physics tests and 6 headless smoke checks; no continuous start-to-finish bot run."
+  },
+  "fixRounds": [],
+  "notes": ""
+}
