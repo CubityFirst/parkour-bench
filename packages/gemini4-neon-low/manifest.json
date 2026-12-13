@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "gemini4-neon-low",
+  "title": "Rooftop Flow",
+  "blurb": "Six sections from a movement tutorial to a final sprint under a red finish arch.",
+  "model": {
+    "family": "Gemini 4 Neon",
+    "id": "gemini-4-neon",
+    "provider": "antigravity",
+    "effort": "low"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-13T13:36:15.140Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "rooftop_flow_best_time_v1",
+    "rooftop_flow_settings_v1"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Stands on the start roof; sprinting reaches 10.6 m/s and stops against a low ledge that needs E to vault. Pressing E vaults it and the run continues at full speed to the slide section."
+  },
+  "fixRounds": [],
+  "notes": ""
+}
