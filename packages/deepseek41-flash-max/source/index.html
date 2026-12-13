@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#e9f4fc" />
+    <title>ROOFTOP FLOW</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23f4f5f5'/%3E%3Crect x='12' y='34' width='40' height='6' fill='%23e01f19' transform='skewX(-18)'/%3E%3Crect x='18' y='20' width='16' height='6' fill='%23151719'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game" aria-label="Rooftop Flow game view"></canvas>
+
+      <div id="grade" aria-hidden="true"></div>
+      <div id="speed-vignette" aria-hidden="true"></div>
+      <div id="vignette" aria-hidden="true"></div>
+      <div id="damage-flash" aria-hidden="true"></div>
+      <div id="fade" aria-hidden="true"></div>
+
+      <div id="hud" class="hidden" aria-live="polite">
+        <div class="hud-top">
+          <div class="hud-section">
+            <span class="hud-eyebrow">SECTOR</span>
+            <span id="hud-section">01 · FIRST STEPS</span>
+          </div>
+          <div class="hud-timer-wrap">
+            <span class="hud-eyebrow">RUN TIME</span>
+            <div id="hud-timer" class="hud-timer">00:00.00</div>
+            <div class="hud-timer-rule"><span></span></div>
+          </div>
+          <div class="hud-progress">
+            <span class="hud-eyebrow">CHECKPOINT</span>
+            <span id="hud-checkpoint">CP 0 / 5</span>
+          </div>
+        </div>
+
+        <div class="hud-bottom">
+          <div id="hud-hint" class="hud-hint"></div>
+          <div class="hud-speeds">
+            <span id="hud-speed">0</span><span class="hud-speed-unit">KM/H</span>
+          </div>
+        </div>
+
+        <div id="crosshair" class="crosshair" aria-hidden="true">
+          <span class="ch-dot"></span>
+          <span class="ch-tick ch-top"></span>
+          <span class="ch-tick ch-right"></span>
+          <span class="ch-tick ch-bottom"></span>
+          <span class="ch-tick ch-left"></span>
+        </div>
+
+        <div id="action-prompt" class="action-prompt hidden">
+          <span class="key">E</span><span id="action-prompt-text">VAULT</span>
+        </div>
+
+        <div id="checkpoint-toast" class="checkpoint-toast">
+          <span class="cp-bar"></span>
+          <span class="cp-title">CHECKPOINT</span>
+          <span id="cp-index" class="cp-index">01</span>
+        </div>
+
+        <div id="section-toast" class="section-toast">
+          <span class="section-num">02</span>
+          <span class="section-copy">
+            <span class="section-kicker">SECTOR</span>
+            <span id="section-toast-title" class="section-title">ROOFTOP JUMPS</span>
+          </span>
+        </div>
+
+        <div id="fall-toast" class="fall-toast">RECOVERING · LAST CHECKPOINT</div>
+      </div>
+
+      <div id="lock-prompt" class="lock-prompt hidden">
+        <span class="lock-dot"></span>CLICK TO CAPTURE MOUSE
+      </div>
+
+      <section id="menu" class="screen menu-screen">
+        <div class="menu-grid">
+          <div class="menu-left">
+            <div class="brand">
+              <span class="brand-mark"></span>
+              <span class="brand-word">ROOFTOP<span class="red">FLOW</span></span>
+            </div>
+
+            <p class="eyebrow">AN ORIGINAL ROOFTOP RUN</p>
+            <h1 class="title">
+              <span>FIND YOUR</span>
+              <span class="title-line">LINE<span class="title-slash">/</span></span>
+            </h1>
+            <p class="lede">
+              Sprint the skyline. Vault the ducts. Wring every meter out of a wall run.
+              The city is white, the route is red, and the clock is already moving.
+            </p>
+
+            <div class="menu-actions">
+              <button id="btn-start" class="btn btn-primary" type="button">
+                <span>START RUN</span><span class="btn-arrow">↗</span>
+              </button>
+              <button id="btn-controls" class="btn btn-ghost" type="button">CONTROLS</button>
+            </div>
+
+            <div class="menu-meta">
+              <span>5 CHECKPOINTS</span><span class="dot"></span>
+              <span>ONE PERFECT LINE</span><span class="dot"></span>
+              <span id="menu-best">BEST —</span>
+            </div>
+          </div>
+
+          <aside class="menu-panel">
+            <div class="panel-heading">
+              <span class="panel-kicker">RUN PREP</span>
+              <span class="panel-id">RF—01</span>
+            </div>
+
+            <label class="setting">
+              <span class="setting-label">MOUSE SENSITIVITY <b id="sensitivity-value">1.0</b></span>
+              <input id="sensitivity" type="range" min="0.3" max="2.5" value="1" step="0.05" />
+              <span class="range-scale"><i>LOW</i><i>HIGH</i></span>
+            </label>
+
+            <div class="setting">
+              <span class="setting-label">CAMERA MOTION</span>
+              <div class="segmented" role="group" aria-label="Camera motion">
+                <button id="motion-full" class="seg active" type="button">FULL</button>
+                <button id="motion-reduced" class="seg" type="button">REDUCED</button>
+              </div>
+              <p class="setting-note">Reduced removes bob, roll and landing shake.</p>
+            </div>
+
+            <div class="setting">
+              <span class="setting-label">SOUND</span>
+              <div class="segmented" role="group" aria-label="Sound">
+                <button id="sound-on" class="seg active" type="button">ON</button>
+                <button id="sound-off" class="seg" type="button">OFF</button>
+              </div>
+            </div>
+
+            <div class="panel-foot">
+              <div class="route-preview">
+                <span class="route-line"></span>
+                <span class="route-node"></span><span class="route-node"></span><span class="route-node"></span><span class="route-node finish"></span>
+              </div>
+              <span>START LINE → FINISH · ~60–120 SEC</span>
+            </div>
+          </aside>
+        </div>
+
+        <footer class="menu-footer">
+          <span>WASD MOVE</span><span>SHIFT SPRINT</span><span>SPACE JUMP</span>
+          <span>CTRL SLIDE</span><span>E VAULT</span><span>R RESET</span>
+          <span class="footer-end">HEADPHONES RECOMMENDED</span>
+        </footer>
+      </section>
+
+      <section id="controls" class="screen hidden controls-screen">
+        <div class="modal">
+          <div class="panel-heading">
+            <span class="panel-kicker">FIELD MANUAL</span>
+            <button id="btn-controls-close" class="icon-btn" type="button" aria-label="Close controls">×</button>
+          </div>
+          <h2>MOVE FAST. LAND CLEAN.</h2>
+          <div class="controls-grid">
+            <div class="control-row"><span class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>Run</span></div>
+            <div class="control-row"><span class="keys"><kbd>SHIFT</kbd></span><span>Sprint · build momentum</span></div>
+            <div class="control-row"><span class="keys"><kbd>SPACE</kbd></span><span>Jump · hold for height</span></div>
+            <div class="control-row"><span class="keys"><kbd>CTRL</kbd><kbd>C</kbd></span><span>Slide under ducts</span></div>
+            <div class="control-row"><span class="keys"><kbd>E</kbd></span><span>Vault · interact</span></div>
+            <div class="control-row"><span class="keys"><kbd>R</kbd></span><span>Restart at checkpoint</span></div>
+            <div class="control-row"><span class="keys"><kbd>ESC</kbd></span><span>Pause · release mouse</span></div>
+          </div>
+          <div class="manual-notes">
+            <p><b>AIRBORNE + FAST + NEAR A WALL</b><br />You will attach and wall run. Jump to kick off.</p>
+            <p><b>JUST SHORT OF A ROOF EDGE</b><br />Hold forward to grab the ledge and mantel up.</p>
+            <p><b>KEEP THE FLOW</b><br />Slides boost slightly, jumps never slow you down, and wall jumps preserve your line.</p>
+          </div>
+          <div class="modal-actions">
+            <button id="btn-controls-back" class="btn btn-primary" type="button">BACK TO MENU</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="pause" class="screen hidden pause-screen">
+        <div class="modal modal-small">
+          <div class="panel-heading">
+            <span class="panel-kicker">RUN PAUSED</span>
+            <span class="panel-id" id="pause-time">00:00.00</span>
+          </div>
+          <h2>HOLD THE LINE.</h2>
+          <div class="pause-actions">
+            <button id="btn-resume" class="btn btn-primary" type="button">RESUME RUN</button>
+            <button id="btn-pause-controls" class="btn btn-ghost-light" type="button">CONTROLS</button>
+            <button id="btn-checkpoint" class="btn btn-ghost-light" type="button">RESTART CHECKPOINT</button>
+            <button id="btn-restart" class="btn btn-ghost-light" type="button">RESTART LEVEL</button>
+            <button id="btn-quit" class="btn btn-quiet" type="button">QUIT TO MENU</button>
+          </div>
+          <div class="pause-settings">
+            <label class="setting setting-dark">
+              <span class="setting-label">SENSITIVITY <b id="pause-sensitivity-value">1.0</b></span>
+              <input id="pause-sensitivity" type="range" min="0.3" max="2.5" value="1" step="0.05" />
+            </label>
+            <div class="setting setting-dark">
+              <span class="setting-label">MOTION</span>
+              <div class="segmented segmented-dark">
+                <button id="pause-motion-full" class="seg active" type="button">FULL</button>
+                <button id="pause-motion-reduced" class="seg" type="button">REDUCED</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="finish" class="screen hidden finish-screen">
+        <div class="finish-card">
+          <div class="finish-top">
+            <span class="finish-kicker">ROUTE COMPLETE</span>
+            <span class="finish-id">RF—01</span>
+          </div>
+          <h2>LEVEL<br /><span>COMPLETE</span></h2>
+          <div class="finish-time-row">
+            <div>
+              <span class="finish-label">YOUR TIME</span>
+              <div id="finish-time" class="finish-time">00:00.00</div>
+            </div>
+            <div class="finish-best-box">
+              <span class="finish-label">BEST</span>
+              <div id="finish-best" class="finish-best">00:00.00</div>
+              <span id="finish-new-best" class="new-best hidden">NEW BEST</span>
+            </div>
+          </div>
+          <div class="finish-stats">
+            <span id="finish-falls">0 FALLS</span>
+            <span id="finish-cp">5 CHECKPOINTS</span>
+            <span>KEEP THE FLOW</span>
+          </div>
+          <div class="finish-actions">
+            <button id="btn-again" class="btn btn-primary" type="button">RUN IT AGAIN</button>
+            <button id="btn-finish-menu" class="btn btn-ghost-light" type="button">MAIN MENU</button>
+          </div>
+          <p class="finish-note">“The line is yours. Try to lose a second.”</p>
+        </div>
+      </section>
+
+      <div id="toast" class="toast hidden"></div>
+      <div id="loading" class="loading">
+        <div class="loading-mark"></div>
+        <span>BUILDING THE SKYLINE</span>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "deepseek41-flash-max",
+  "title": "Rooftop Flow",
+  "blurb": "A 300 m rooftop route with duct slides, two wall-run gaps, a launch ledge and finish arch.",
+  "model": {
+    "family": "DeepSeek V4.1 Flash",
+    "id": "opencode-go/deepseek-v4.1-flash",
+    "provider": "opencode",
+    "effort": "max"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-13T16:04:27.683Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "rooftop-flow.best.v1",
+    "rooftop-flow.settings.v1"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Stands at spawn under the start gantry; sprints at 40 km/h to the first red vent and stops with the E vault prompt. The model's own tests: 102 headless assertions across five suites, covering every gap and wall-run."
+  },
+  "fixRounds": [],
+  "notes": ""
+}
