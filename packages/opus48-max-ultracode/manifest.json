@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "opus48-max-ultracode",
+  "title": "Rooftop Flow",
+  "blurb": "Six checkpointed rooftop sections with a forced wall-run gap, vault ledges and a finish.",
+  "model": {
+    "family": "Opus 4.8",
+    "id": "claude-opus-4-8",
+    "provider": "claudeAgent",
+    "effort": "max-ultracode"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-13T16:52:46.508Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "rooftopflow.bestTime",
+    "rooftopflow.settings"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Stands at spawn; sprinting jumps a gap, reaches checkpoint 2, auto-vaults and is still running at 7.4 s. The look is very hazy and low-contrast. The model's 4-dimension review workflow found 2 minor lifecycle issues, both fixed. Resumed once after a Claude rate limit (not a fix round)."
+  },
+  "fixRounds": [],
+  "notes": ""
+}
