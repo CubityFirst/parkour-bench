@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "slug": "opus-medium-ultracode",
-  "title": "Rooftop Flow",
+  "title": "Skyline Flow",
   "blurb": "Six rooftop sections with red wall-runs, slide ducts, a zipline drop and a finish arch.",
   "model": {
     "family": "Opus 5.5",
@@ -14,7 +14,7 @@
     "file": "brief/prompt.txt",
     "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
   },
-  "createdAt": "2026-12-13T23:27:08.398Z",
+  "createdAt": "2026-12-13T23:29:36.649Z",
   "entry": "dist/index.html",
   "thumbnail": "thumbnail.webp",
   "storageKeys": [
