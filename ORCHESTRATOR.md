@@ -120,12 +120,11 @@ Never stop a process that doesn't belong to a run you started.
 
    An upside-down or "under the city" view means a spawn or collision bug.
 
-   If the idle and sprint frames are identical, check whether the game ignores keys until
-   the mouse is captured (`if (!this.locked) return` in its key handler). Headless Chrome
-   denies pointer lock, so re-run `tools/shoot.mjs` with `--headed`, which opens a visible
-   Chrome window, before reporting a bug.
-   The captured window takes the real mouse for the run: if the camera swings away mid-run,
-   that is likely someone moving the mouse, not a game bug.
+   Use only the headless wrapper in `tools/test-browser.mjs` for automated browser
+   checks, including live checks and dense sprint frames. It simulates pointer lock
+   before navigation. Never use real pointer lock, desktop input, visible windows or
+   focus changes. If the game needs native capture, leave that check unverified.
+   If idle and sprint look identical, check start timing and the simulated lock events.
 
    The 2 s and 5 s sprint frames can miss a fall/respawn loop. Older models (Opus 4.6/4.7,
    Sonnet 4.6, 2026-12-12) often spawned facing away from the course, because their yaw-0

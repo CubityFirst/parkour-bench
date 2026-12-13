@@ -1,13 +1,13 @@
 // Drives a built game in headless Chrome and saves screenshots for the orchestrator to judge.
-//   node tools/shoot.mjs --url http://127.0.0.1:5173/ --out <dir> [--start "start|run"] [--headed]
-//   --headed opens a visible Chrome window. Headless Chrome denies pointer lock, so use it for games
-//   that ignore keys until the mouse is captured.
+//   node tools/shoot.mjs --url http://127.0.0.1:5173/ --out <dir> [--start "start|run"]
+// Pointer lock is simulated inside each test page. Never capture desktop input.
 // Frames: menu.png, idle-500/2000/5000.png (no input after Enter on the start button) and
 // sprint-2000/5000.png (W + Shift held). The game is started with the keyboard, not the mouse,
 // so no stray mouse movement turns the camera.
 import { mkdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { launchTestBrowser } from './test-browser.mjs';
 import { parseArgs } from './lib.mjs';
 
 const IDLE = [500, 2000, 5000];
@@ -16,11 +16,11 @@ const SPRINT = [2000, 5000];
 const badChars = (page) => page.evaluate(() => (document.body.innerText.match(/�/g) ?? []).length);
 
 export async function shoot({ url, outDir, start = 'start|play|run', headed = false }) {
-  const { chromium } = await import('playwright-core');
+  if (headed) throw new Error('Headed benchmark runs are disabled to protect desktop input.');
   mkdirSync(outDir, { recursive: true });
   // System Chrome on the real GPU; headless SwiftShader is too slow for these scenes.
   const args = ['--enable-gpu', '--ignore-gpu-blocklist', ...(process.platform === 'win32' ? ['--use-angle=d3d11'] : [])];
-  const browser = await chromium.launch({ channel: 'chrome', headless: !headed, args });
+  const browser = await launchTestBrowser(args);
   const result = { url, pageErrors: [], consoleErrors: [], replacementChars: 0, renderer: null, startButton: false, frames: [] };
   try {
     for (const [name, times, keys] of [['idle', IDLE, []], ['sprint', SPRINT, ['KeyW', 'ShiftLeft']]]) {
