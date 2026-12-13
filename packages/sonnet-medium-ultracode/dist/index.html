@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="ROOFTOP FLOW - a first-person rooftop parkour game for the browser." />
+    <title>ROOFTOP FLOW</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Cpath d='M6 24 L16 6 L26 24 Z' fill='%23e0222b'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-r45ecDT4.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-MuqTKt6f.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game" tabindex="-1"></canvas>
+
+      <!-- in-game HUD -->
+      <div id="hud" class="hidden" aria-hidden="true">
+        <div id="route-progress"><div id="route-progress-bar"></div></div>
+        <div id="timer">00:00.00</div>
+        <div id="toast"></div>
+        <div id="hint"></div>
+        <div id="crosshair"></div>
+        <div id="speedometer"><span id="speed-value">0</span><small>M/S</small></div>
+        <div id="keys-hint">C slide &nbsp;·&nbsp; E vault &nbsp;·&nbsp; R checkpoint &nbsp;·&nbsp; ESC pause</div>
+        <div id="speed-vignette"></div>
+      </div>
+      <div id="fade"></div>
+
+      <!-- main / pause menu -->
+      <div id="menu" class="screen">
+        <div class="panel">
+          <div class="brand">
+            <div class="brand-kicker">A ROOFTOP PARKOUR RUN</div>
+            <h1>ROOFTOP<span>FLOW</span></h1>
+            <div class="brand-bar"></div>
+          </div>
+
+          <div id="menu-main">
+            <div id="menu-paused-label" class="paused-label hidden">PAUSED</div>
+            <button id="btn-start" class="btn btn-primary">START GAME</button>
+            <button id="btn-restart-cp" class="btn hidden">RESTART FROM CHECKPOINT</button>
+            <button id="btn-restart-level" class="btn hidden">RESTART LEVEL</button>
+            <button id="btn-controls" class="btn">CONTROLS</button>
+
+            <div class="settings">
+              <label class="row">
+                <span class="label">MOUSE SENSITIVITY</span>
+                <input id="set-sens" type="range" min="0.2" max="3" step="0.05" />
+                <output id="out-sens">1.00</output>
+              </label>
+              <label class="row">
+                <span class="label">VOLUME</span>
+                <input id="set-vol" type="range" min="0" max="1" step="0.05" />
+                <output id="out-vol">70%</output>
+              </label>
+              <label class="row check">
+                <span class="label">REDUCE CAMERA MOTION</span>
+                <input id="set-reduce" type="checkbox" />
+                <span class="switch" aria-hidden="true"></span>
+              </label>
+            </div>
+            <div id="best-line" class="best-line"></div>
+          </div>
+
+          <div id="menu-controls" class="hidden">
+            <div class="controls-grid">
+              <div><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div><div>Move</div>
+              <div><kbd>MOUSE</kbd></div><div>Look around</div>
+              <div><kbd>SHIFT</kbd></div><div>Sprint (hold)</div>
+              <div><kbd>SPACE</kbd></div><div>Jump &mdash; hold for height, tap for a hop</div>
+              <div><kbd>C</kbd> / <kbd>CTRL</kbd></div><div>Slide (sprint first). Jump out of it to keep speed</div>
+              <div><kbd>E</kbd></div><div>Vault low obstacles / climb ledges</div>
+              <div><kbd>SPACE</kbd> in air</div><div>Near a red wall: keep <kbd>W</kbd> held to wall-run, <kbd>SPACE</kbd> to jump off</div>
+              <div><kbd>R</kbd></div><div>Restart from last checkpoint</div>
+              <div><kbd>ESC</kbd></div><div>Pause / release mouse</div>
+            </div>
+            <p class="tip">Red marks the way: vault boxes, ducts, wall-run surfaces, jump edges and the finish. Keep your momentum. Falling off respawns you at the last checkpoint.</p>
+            <button id="btn-back" class="btn">BACK</button>
+          </div>
+
+          <div id="menu-note" class="note hidden"></div>
+        </div>
+      </div>
+
+      <!-- finish screen -->
+      <div id="finish" class="screen hidden">
+        <div class="panel finish-panel">
+          <div class="brand-kicker">ROOFTOP FLOW</div>
+          <h2>LEVEL COMPLETE</h2>
+          <div class="brand-bar"></div>
+          <div class="finish-stats">
+            <div><span class="stat-label">YOUR TIME</span><span id="finish-time" class="stat-value">00:00.00</span></div>
+            <div><span class="stat-label">BEST TIME</span><span id="finish-best" class="stat-value">00:00.00</span></div>
+          </div>
+          <div id="finish-new" class="new-best hidden">NEW BEST!</div>
+          <button id="btn-finish-restart" class="btn btn-primary">RESTART</button>
+          <button id="btn-finish-menu" class="btn">MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
