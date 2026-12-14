@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "slug": "kimi-k31-pro-max",
+  "title": "Rooftop Flow",
+  "blurb": "Sprint, slide, vault and wall-run a six-section white rooftop course to the finish gantry.",
+  "model": {
+    "family": "Kimi K3.1 Pro",
+    "id": "opencode-go/kimi-k3.1-pro",
+    "provider": "opencode",
+    "effort": "max"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-14T13:43:09.553Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "rf-best-time",
+    "rf-reduced-motion",
+    "rf-sensitivity"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Stable at spawn. Sprinting reaches 42 km/h and runs to a red vault block, stopping with the E vault prompt. Full route unverified."
+  },
+  "fixRounds": [],
+  "notes": ""
+}
