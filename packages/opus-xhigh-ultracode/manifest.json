@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "opus-xhigh-ultracode",
+  "title": "Redline",
+  "blurb": "Six sections, five checkpoints, a 14 m wall-run-only gap and red route markings to a gate.",
+  "model": {
+    "family": "Opus 5.5",
+    "id": "claude-opus-5-5",
+    "provider": "claudeAgent",
+    "effort": "xhigh-ultracode"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-14T00:33:38.461Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "redline.bestTime.v1",
+    "redline.settings.v1"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Titled Redline. Stands at spawn; sprints at 38 km/h and stops at a red vault obstacle with the E prompt. The model's bot finishes in about 51 s; 240 random-input collision fuzz runs found no clipping."
+  },
+  "fixRounds": [],
+  "notes": ""
+}
