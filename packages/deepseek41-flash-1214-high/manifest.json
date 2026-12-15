@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "slug": "deepseek41-flash-1214-high",
+  "title": "Rooftop Flow",
+  "blurb": "Run a 442 m, six-sector rooftop line of wall-runs, slides and a truss skybridge.",
+  "model": {
+    "family": "DeepSeek V4.1 Flash 1214",
+    "id": "opencode-go/deepseek-v4.1-flash",
+    "provider": "opencode",
+    "effort": "high"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-15T15:52:40.231Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "rooftop-flow.best-time.v1",
+    "rooftop-flow.muted.v1",
+    "rooftop-flow.settings.v1"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Built with the 1214 snapshot (OpenCode Go serves it under the same id as 1017, labelled 1214). Stable at spawn. Sprinting reaches the low red vault barrier and stops against it with the E vault prompt; the speed readout stays at 9.9 m/s while stopped. The model's own autopilot finishes in 47.2 s with all checkpoints. Full route unverified."
+  },
+  "fixRounds": [],
+  "notes": ""
+}

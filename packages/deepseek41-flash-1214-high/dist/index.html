@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#e9f3fb" />
+    <meta
+      name="description"
+      content="ROOFTOP FLOW — a fast first-person rooftop parkour run across a bright futuristic city."
+    />
+    <title>ROOFTOP FLOW — Vertical District</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230c1723'/%3E%3Cpath d='M12 46L32 14l20 32h-9L32 29 21 46z' fill='%23ee2f27'/%3E%3C/svg%3E"
+    />
+    <script type="module" crossorigin src="./assets/index-Yrna-9sp.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-C6jTgkpS.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Rooftop Flow game view"></canvas>
+
+      <!-- Screen-space post effects -->
+      <div class="fx fx-vignette" aria-hidden="true"></div>
+      <div id="fx-speed" class="fx fx-speed" aria-hidden="true"></div>
+      <div id="fx-flash" class="fx fx-flash" aria-hidden="true"></div>
+
+      <!-- In-game HUD -->
+      <div id="hud" class="hud is-hidden" aria-live="off">
+        <div class="hud-top">
+          <div class="hud-chapter">
+            <span id="hud-chapter-num" class="hud-chapter-num">01</span>
+            <div class="hud-chapter-copy">
+              <span class="hud-eyebrow">SECTOR <span id="hud-chapter-total">01</span> / 06</span>
+              <span id="hud-chapter-name" class="hud-chapter-name">FIRST STEPS</span>
+            </div>
+          </div>
+
+          <div class="hud-timer-wrap">
+            <span class="hud-timer-label">RUN TIME</span>
+            <span id="hud-timer" class="hud-timer">00:00.00</span>
+            <div id="hud-progress" class="hud-progress" aria-hidden="true"></div>
+          </div>
+
+          <div class="hud-checkpoints">
+            <div class="hud-cp-line">
+              <span class="hud-cp-dot"></span>
+              <span><span id="hud-cp-count">0</span><span class="hud-cp-total"> / 5</span> CHECKPOINT</span>
+            </div>
+            <div class="hud-best-line">BEST <span id="hud-best">--:--.--</span></div>
+          </div>
+        </div>
+
+        <div id="hud-crosshair" class="crosshair" aria-hidden="true">
+          <i class="crosshair-dot"></i>
+          <i class="crosshair-tick crosshair-tick--top"></i>
+          <i class="crosshair-tick crosshair-tick--right"></i>
+          <i class="crosshair-tick crosshair-tick--bottom"></i>
+          <i class="crosshair-tick crosshair-tick--left"></i>
+        </div>
+
+        <div id="hud-state" class="hud-state" aria-hidden="true"></div>
+
+        <div id="hud-checkpoint-banner" class="cp-banner" aria-live="polite">
+          <div class="cp-banner-icon">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" />
+            </svg>
+          </div>
+          <div class="cp-banner-copy">
+            <span class="cp-banner-kicker">CHECKPOINT <span id="cp-banner-num">01</span> / 05</span>
+            <span id="cp-banner-name" class="cp-banner-name">ROOFTOP JUMPS</span>
+          </div>
+        </div>
+
+        <div id="hud-toast" class="hud-toast" aria-live="polite"></div>
+
+        <div class="hud-bottom">
+          <div id="hud-hint" class="hint" aria-live="polite">
+            <div id="hud-hint-keys" class="hint-keys"></div>
+            <div class="hint-copy">
+              <span class="hint-kicker">RUNNER VISION</span>
+              <span id="hud-hint-text" class="hint-text"></span>
+            </div>
+          </div>
+
+          <div id="hud-speed" class="hud-speed">
+            <div class="hud-speed-row">
+              <span class="hud-speed-label">SPEED</span>
+              <span class="hud-speed-value"><span id="hud-speed-value">0.0</span><small>M/S</small></span>
+            </div>
+            <div class="hud-speed-bar"><i id="hud-speed-fill"></i></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main menu -->
+      <section id="screen-menu" class="screen menu-screen" aria-label="Main menu">
+        <div class="menu-wash" aria-hidden="true"></div>
+        <div class="menu-rail">
+          <header class="brand-line">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span class="brand-name">ROOFTOP FLOW</span>
+            <span class="brand-slash">/</span>
+            <span class="brand-sub">DISTRICT 07</span>
+          </header>
+
+          <div class="hero">
+            <p class="eyebrow"><span class="eyebrow-line"></span>FIRST-PERSON PARKOUR <span class="eyebrow-slash">//</span> RUN 01</p>
+            <h1 class="hero-title">
+              <span class="hero-title-top">ROOFTOP</span>
+              <span class="hero-title-bottom">FLOW<span class="hero-title-dot">.</span></span>
+            </h1>
+            <p class="hero-lede">
+              Sprint, slide and wall-run across the Meridian rooftops. Keep your momentum,
+              read the red, and chase the cleanest line to the finish arch.
+            </p>
+            <div class="hero-meta" aria-label="Run overview">
+              <span><b>442</b> M ROUTE</span>
+              <span><b>06</b> SECTORS</span>
+              <span><b>05</b> CHECKPOINTS</span>
+            </div>
+          </div>
+
+          <div class="menu-actions">
+            <button id="btn-start" class="btn btn-primary btn-large" type="button">
+              <span class="btn-label">
+                <small>START RUN</small>
+                <strong>Start Game</strong>
+              </span>
+              <svg class="btn-arrow" viewBox="0 0 34 18" width="34" height="18" aria-hidden="true">
+                <path d="M0 9h30M23 2l8 7-8 7" fill="none" stroke="currentColor" stroke-width="2.4" />
+              </svg>
+            </button>
+            <button id="btn-controls" class="btn btn-ghost" type="button">
+              <span class="btn-label"><strong>Controls</strong></span>
+              <span class="btn-ghost-tag">HOW TO MOVE</span>
+            </button>
+          </div>
+
+          <div class="menu-settings settings-panel" aria-label="Game settings">
+            <div class="setting-row">
+              <div class="setting-copy">
+                <label class="setting-label" for="setting-sensitivity">Mouse sensitivity</label>
+                <span class="setting-note">Fine-tune your look speed</span>
+              </div>
+              <div class="setting-control">
+                <input
+                  id="setting-sensitivity"
+                  class="range js-sensitivity"
+                  data-setting="sensitivity"
+                  type="range"
+                  min="0.4"
+                  max="2.4"
+                  step="0.05"
+                  value="1"
+                />
+                <output class="range-value js-sensitivity-value">1.00×</output>
+              </div>
+            </div>
+            <div class="setting-row">
+              <div class="setting-copy">
+                <span class="setting-label">Camera motion</span>
+                <span class="setting-note">Head bob, roll and landing kick</span>
+              </div>
+              <div class="segmented" role="group" aria-label="Camera motion">
+                <button class="seg-btn js-motion-btn is-active" data-motion="full" type="button" aria-pressed="true">FULL</button>
+                <button class="seg-btn js-motion-btn" data-motion="reduced" type="button" aria-pressed="false">REDUCED</button>
+              </div>
+            </div>
+          </div>
+
+          <footer class="menu-footer">
+            <div class="menu-best">
+              <span class="menu-best-label">PERSONAL BEST</span>
+              <span id="menu-best-time" class="menu-best-time">--:--.--</span>
+            </div>
+            <span class="menu-foot-note">HEADPHONES RECOMMENDED <span class="dot-sep">/</span> KEYBOARD + MOUSE</span>
+          </footer>
+        </div>
+
+        <div class="menu-side" aria-hidden="true">
+          <div class="menu-side-top">
+            <span class="side-chip"><i></i> CITY OF MERIDIAN</span>
+            <span class="side-chip side-chip--code">RF-07 / LIVE</span>
+          </div>
+          <div class="menu-side-vertical">SECTOR 07 — MERIDIAN ROOFTOPS — ALT 44M</div>
+          <div class="menu-side-bottom">
+            <div class="route-card">
+              <div class="route-card-head">
+                <span>ROUTE PROFILE</span>
+                <span>06 SECTORS</span>
+              </div>
+              <div class="route-graph" aria-hidden="true">
+                <span style="height: 30%"></span><span style="height: 55%"></span><span style="height: 42%"></span>
+                <span style="height: 70%"></span><span style="height: 50%"></span><span style="height: 86%"></span>
+                <span style="height: 62%"></span><span style="height: 100%"></span><span style="height: 74%"></span>
+                <span style="height: 92%"></span><span style="height: 68%"></span><span style="height: 84%"></span>
+              </div>
+              <div class="route-card-foot">
+                <span>START / 44M</span>
+                <span>FINISH / 44M</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Controls overlay -->
+      <section id="screen-controls" class="screen modal-screen is-hidden" aria-label="Controls">
+        <div class="modal-card controls-card" role="dialog" aria-modal="true" aria-labelledby="controls-title">
+          <div class="modal-head">
+            <div>
+              <p class="modal-kicker"><span></span>FIELD MANUAL / 01</p>
+              <h2 id="controls-title">CONTROLS</h2>
+            </div>
+            <button id="btn-controls-close" class="icon-btn" type="button" aria-label="Close controls">
+              <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+                <path d="M3 3l14 14M17 3L3 17" stroke="currentColor" stroke-width="2.2" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="controls-grid">
+            <div class="control-row"><div class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div><div><strong>Move</strong><span>Run in any direction</span></div></div>
+            <div class="control-row"><div class="keys"><kbd class="kbd-wide">MOUSE</kbd></div><div><strong>Look around</strong><span>Click the game view to capture the mouse</span></div></div>
+            <div class="control-row"><div class="keys"><kbd class="kbd-wide">SHIFT</kbd></div><div><strong>Sprint</strong><span>Build speed and widen your view</span></div></div>
+            <div class="control-row"><div class="keys"><kbd class="kbd-wide">SPACE</kbd></div><div><strong>Jump / Wall kick</strong><span>Hold for a higher jump, tap for a quick hop</span></div></div>
+            <div class="control-row"><div class="keys"><kbd>CTRL</kbd><span class="key-or">/</span><kbd>C</kbd></div><div><strong>Slide</strong><span>Preserve momentum under low ducts</span></div></div>
+            <div class="control-row"><div class="keys"><kbd>E</kbd></div><div><strong>Vault</strong><span>Clear red barriers in front of you</span></div></div>
+            <div class="control-row"><div class="keys"><kbd>R</kbd></div><div><strong>Restart checkpoint</strong><span>Back on your feet, timer keeps running</span></div></div>
+            <div class="control-row"><div class="keys"><kbd class="kbd-wide">ESC</kbd></div><div><strong>Pause</strong><span>Release the mouse and open the pause menu</span></div></div>
+          </div>
+
+          <div class="controls-tips">
+            <article>
+              <span class="tip-num">01</span>
+              <h3>KEEP THE FLOW</h3>
+              <p>Sprint into every jump. Momentum carries through vaults, slides and wall kicks — the cleaner your line, the faster the clock.</p>
+            </article>
+            <article>
+              <span class="tip-num">02</span>
+              <h3>RUN THE RED</h3>
+              <p>Jump beside a red wall to run it. Press <kbd>SPACE</kbd> while running to kick off and cross wide gaps you cannot jump alone.</p>
+            </article>
+            <article>
+              <span class="tip-num">03</span>
+              <h3>READ THE LEDGE</h3>
+              <p>If you fall just short, you will mantle the edge automatically. Vault red barriers with <kbd>E</kbd>, or simply jump over low ones.</p>
+            </article>
+          </div>
+
+          <div class="modal-foot">
+            <span class="modal-foot-note">Hold <kbd>SPACE</kbd> for full jump height. Tap for short hops.</span>
+            <button id="btn-controls-ok" class="btn btn-primary btn-small" type="button"><strong>Got it</strong></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pause overlay -->
+      <section id="screen-pause" class="screen modal-screen is-hidden" aria-label="Paused">
+        <div class="modal-card pause-card" role="dialog" aria-modal="true" aria-labelledby="pause-title">
+          <div class="pause-head">
+            <div>
+              <p class="modal-kicker"><span></span>RUN PAUSED / HOLD YOUR LINE</p>
+              <h2 id="pause-title">PAUSED</h2>
+            </div>
+            <div class="pause-readout">
+              <span>TIME</span>
+              <strong id="pause-time">00:00.00</strong>
+            </div>
+          </div>
+
+          <div class="pause-progress">
+            <span id="pause-chapter" class="pause-chapter">SECTOR 01 / 06 — FIRST STEPS</span>
+            <span id="pause-cp" class="pause-cp">CHECKPOINT 0 / 5</span>
+            <div class="pause-progress-bar"><i id="pause-progress-fill"></i></div>
+          </div>
+
+          <div class="pause-actions">
+            <button id="btn-resume" class="btn btn-primary btn-large" type="button">
+              <span class="btn-label"><small>BACK TO THE RUN</small><strong>Resume</strong></span>
+              <svg class="btn-arrow" viewBox="0 0 34 18" width="34" height="18" aria-hidden="true">
+                <path d="M0 9h30M23 2l8 7-8 7" fill="none" stroke="currentColor" stroke-width="2.4" />
+              </svg>
+            </button>
+            <div class="pause-action-grid">
+              <button id="btn-pause-checkpoint" class="btn btn-card" type="button"><strong>Restart checkpoint</strong><small>Back to the last gate</small></button>
+              <button id="btn-pause-restart" class="btn btn-card" type="button"><strong>Restart run</strong><small>Reset time &amp; checkpoints</small></button>
+              <button id="btn-pause-controls" class="btn btn-card" type="button"><strong>Controls</strong><small>Open the field manual</small></button>
+              <button id="btn-pause-quit" class="btn btn-card" type="button"><strong>Main menu</strong><small>Leave this run</small></button>
+            </div>
+          </div>
+
+          <div class="pause-settings settings-panel" aria-label="Settings">
+            <div class="setting-row">
+              <label class="setting-label" for="pause-sensitivity">Mouse sensitivity</label>
+              <div class="setting-control">
+                <input
+                  id="pause-sensitivity"
+                  class="range js-sensitivity"
+                  data-setting="sensitivity"
+                  type="range"
+                  min="0.4"
+                  max="2.4"
+                  step="0.05"
+                  value="1"
+                />
+                <output class="range-value js-sensitivity-value">1.00×</output>
+              </div>
+            </div>
+            <div class="setting-row">
+              <span class="setting-label">Camera motion</span>
+              <div class="segmented" role="group" aria-label="Camera motion">
+                <button class="seg-btn js-motion-btn is-active" data-motion="full" type="button" aria-pressed="true">FULL</button>
+                <button class="seg-btn js-motion-btn" data-motion="reduced" type="button" aria-pressed="false">REDUCED</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Finish overlay -->
+      <section id="screen-finish" class="screen finish-screen is-hidden" aria-label="Level complete">
+        <div class="finish-card" role="dialog" aria-modal="true" aria-labelledby="finish-title">
+          <p class="finish-kicker"><span class="finish-kicker-line"></span>RUN COMPLETE <span class="eyebrow-slash">//</span> DISTRICT 07</p>
+          <h2 id="finish-title" class="finish-title">LEVEL <span>COMPLETE</span></h2>
+          <p id="finish-sub" class="finish-sub">Clean line. The Meridian rooftops are behind you.</p>
+
+          <div class="finish-times">
+            <div class="finish-time-main">
+              <span class="finish-time-label">YOUR TIME</span>
+              <strong id="finish-time" class="finish-time-value">00:00.00</strong>
+              <span id="finish-new-best" class="finish-new-best is-hidden">NEW PERSONAL BEST</span>
+            </div>
+            <div class="finish-time-best">
+              <span class="finish-time-label">BEST TIME</span>
+              <strong id="finish-best" class="finish-best-value">00:00.00</strong>
+              <span id="finish-best-note" class="finish-best-note">Saved locally on this device</span>
+            </div>
+          </div>
+
+          <div class="finish-lower">
+            <div class="finish-splits-wrap">
+              <div class="finish-section-head"><span>SPLITS</span><span>ELAPSED</span></div>
+              <ol id="finish-splits" class="finish-splits"></ol>
+            </div>
+            <div class="finish-stats">
+              <div><span>TOP SPEED</span><b id="finish-top-speed">0.0<small> M/S</small></b></div>
+              <div><span>RESPAWNS</span><b id="finish-respawns">0</b></div>
+              <div><span>CHECKPOINTS</span><b>5 / 5</b></div>
+            </div>
+          </div>
+
+          <div class="finish-actions">
+            <button id="btn-finish-restart" class="btn btn-primary btn-large" type="button">
+              <span class="btn-label"><small>CHASE A FASTER LINE</small><strong>Restart Run</strong></span>
+              <svg class="btn-arrow" viewBox="0 0 34 18" width="34" height="18" aria-hidden="true">
+                <path d="M0 9h30M23 2l8 7-8 7" fill="none" stroke="currentColor" stroke-width="2.4" />
+              </svg>
+            </button>
+            <button id="btn-finish-menu" class="btn btn-ghost" type="button"><span class="btn-label"><strong>Main Menu</strong></span></button>
+          </div>
+        </div>
+      </section>
+
+      <div id="lock-prompt" class="lock-prompt is-hidden" aria-live="polite">
+        <span class="lock-prompt-dot"></span>
+        <span>CLICK THE VIEW TO CAPTURE THE MOUSE</span>
+      </div>
+
+      <div id="fade-overlay" class="fade-overlay" aria-hidden="true"></div>
+
+      <div id="boot-screen" class="boot-screen">
+        <div class="boot-inner">
+          <span class="boot-mark"></span>
+          <span class="boot-title">ROOFTOP FLOW</span>
+          <span class="boot-sub">LOADING DISTRICT 07</span>
+        </div>
+      </div>
+
+      <div id="webgl-error" class="webgl-error is-hidden" role="alert">
+        <h2>WEBGL UNAVAILABLE</h2>
+        <p>ROOFTOP FLOW needs a browser with WebGL 2 enabled. Try a current version of Chrome, Edge or Firefox on desktop.</p>
+      </div>
+    </div>
+
+  </body>
+</html>
