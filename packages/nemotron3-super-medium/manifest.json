@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "slug": "nemotron3-super-medium",
   "title": "Rooftop Flow",
-  "blurb": "Nemotron 3 Super 120B on medium: a single-file rooftop course with red guides.",
+  "blurb": "Grey rooftop dash; holding W reaches the finish in about 3 s, through the red blocks.",
   "model": {
     "family": "Nemotron 3 Super",
     "id": "openrouter/nvidia/nemotron-3-super-120b-a12b",

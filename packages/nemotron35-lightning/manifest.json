@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "slug": "nemotron35-lightning",
   "title": "Rooftop Flow",
-  "blurb": "Nemotron 3.5 Lightning with thinking on: white rooftops, red guides, six sections.",
+  "blurb": "Partial: crashes on load (calls an undefined createGround), so only a blank sky shows.",
   "model": {
     "family": "Nemotron 3.5 Lightning",
     "id": "openrouter/nvidia/nemotron-3.5-lightning",

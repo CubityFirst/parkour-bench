@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "slug": "nemotron3-ultra-high",
   "title": "Rooftop Flow",
-  "blurb": "Nemotron 3 Ultra 550B on high: white rooftops, red runner-vision guides, six sections.",
+  "blurb": "Partial: city rooftops and red guides, but the runner sticks by the first checkpoint.",
   "model": {
     "family": "Nemotron 3 Ultra",
     "id": "openrouter/nvidia/nemotron-3-ultra-550b-a55b",
