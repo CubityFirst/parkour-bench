@@ -1,0 +1,1824 @@
+/* =============================================================================
+   ROOFTOP FLOW — UI stylesheet (menus + HUD)
+
+   Layering: #game (z 0, WebGL canvas) < #hud (z 10, pointer-events: none)
+             < #menu (z 20). Every UI class is prefixed rf-.
+
+   Scaling: --rf-u is 1vw on a 16:9 screen and follows the height on wider
+   screens, so the UI keeps its proportions from 1280x720 up to 4K. The menu and
+   HUD roots derive one clamp()ed font-size from it and everything else is in em.
+   Small uppercase labels never shrink below --rf-label-min, which only kicks in
+   around 1280x720 and below.
+   ========================================================================== */
+
+:root {
+  /* Palette: white, black, greys and red only */
+  --rf-red: #e0281c;
+  --rf-red-deep: #b81d13;
+  --rf-ink: #15181b;
+  --rf-ink-2: #2f353b;
+  --rf-grey: #5c636a;
+  --rf-grey-2: #8b9299;
+  --rf-line: rgba(21, 24, 27, 0.1);
+  --rf-line-strong: rgba(21, 24, 27, 0.2);
+
+  /* Frosted surfaces, readable over a very bright white/blue scene */
+  --rf-glass-bg: rgba(250, 250, 248, 0.66);
+  --rf-glass-blur: blur(14px) saturate(1.4);
+  --rf-sheet-bg: linear-gradient(180deg, rgba(250, 250, 248, 0.86) 0%, rgba(245, 246, 245, 0.8) 100%);
+  --rf-sheet-blur: blur(20px) saturate(1.35);
+
+  --rf-font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --rf-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --rf-fast: 160ms;
+  --rf-med: 220ms;
+
+  /* Scale unit and label floor (see header) */
+  --rf-u: min(1vw, 1.7778vh);
+  --rf-label-min: 10.5px;
+
+  /* Motion multiplier and speed-effect strength, both lowered for reduced motion
+     (prefers-reduced-motion, or the calm HUD of the in-game 'Reduced' setting) */
+  --rf-motion: 1;
+  --rf-speed-fx: 1;
+
+  color-scheme: light;
+}
+
+/* -----------------------------------------------------------------------------
+   Page + layer roots
+   -------------------------------------------------------------------------- */
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #dfe9f1;
+}
+
+body {
+  font-family: var(--rf-font);
+  color: var(--rf-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#game {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+#game canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  touch-action: none;
+}
+
+#hud {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#menu {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* Author display rules must never resurrect an element hidden via [hidden]. */
+.rf-menu [hidden],
+.rf-hud [hidden] {
+  display: none !important;
+}
+
+/* -----------------------------------------------------------------------------
+   Shared primitives
+   -------------------------------------------------------------------------- */
+
+.rf-glass {
+  background: var(--rf-glass-bg);
+  -webkit-backdrop-filter: var(--rf-glass-blur);
+  backdrop-filter: var(--rf-glass-blur);
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  box-shadow: 0 0.35em 1.4em rgba(18, 34, 52, 0.12), 0 0.05em 0.2em rgba(18, 34, 52, 0.08);
+}
+
+/* Keycap, used by the controls screen and by HUD hints ("Hold [SHIFT] to sprint"). */
+.rf-key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 2.15em;
+  height: 2.05em;
+  margin: 0 0.1em;
+  padding: 0 0.6em;
+  border: 1px solid rgba(21, 24, 27, 0.26);
+  border-bottom-width: 0.2em;
+  border-radius: 0.32em;
+  background: #fff;
+  color: var(--rf-ink);
+  font: inherit;
+  font-size: max(0.76em, var(--rf-label-min));
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  vertical-align: middle;
+  box-shadow: 0 0.08em 0.16em rgba(18, 34, 52, 0.1);
+}
+
+.rf-key--space {
+  min-width: 5.6em;
+}
+
+.rf-eyebrow {
+  margin: 0 0 0.85em;
+  font-size: max(0.76em, var(--rf-label-min));
+  font-weight: 700;
+  letter-spacing: 0.34em;
+  color: var(--rf-grey);
+  text-transform: uppercase;
+}
+
+.rf-heading {
+  margin: 0;
+  font-size: 2.3em;
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: 0.12em;
+  color: var(--rf-ink);
+}
+
+.rf-subheading {
+  margin: 1.9em 0 0.8em;
+  font-size: max(0.76em, var(--rf-label-min));
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--rf-grey);
+}
+
+/* The red "speed streak" accent that follows titles. */
+.rf-streak {
+  display: inline-block;
+  width: 1.1em;
+  height: 0.12em;
+  margin-left: 0.32em;
+  vertical-align: 0.3em;
+  background: var(--rf-red);
+  transform: skewX(-32deg);
+}
+
+.rf-delta {
+  display: inline-block;
+  padding: 0.16em 0.5em 0.18em;
+  border-radius: 0.2em;
+  font-size: 0.92em;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Faster than the best: white on ink. Slower: red. Tied: grey. */
+.rf-delta--good {
+  color: #fff;
+  background: var(--rf-ink);
+}
+
+.rf-delta--bad {
+  color: var(--rf-red);
+  background: rgba(224, 40, 28, 0.11);
+}
+
+.rf-delta--even {
+  color: var(--rf-grey);
+  background: rgba(21, 24, 27, 0.07);
+}
+
+.rf-muted {
+  color: var(--rf-grey-2);
+}
+
+/* Keeps a keycap together with the words that belong to it. */
+.rf-nowrap {
+  white-space: nowrap;
+}
+
+.rf-tag {
+  display: inline-block;
+  padding: 0.3em 0.6em;
+  border: 1px solid var(--rf-line-strong);
+  border-radius: 0.2em;
+  font-size: max(0.68em, var(--rf-label-min));
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--rf-grey);
+}
+
+/* =============================================================================
+   MENU
+   ========================================================================== */
+
+.rf-menu {
+  position: absolute;
+  inset: 0;
+  font-size: clamp(13px, calc(var(--rf-u) * 1.02), 44px);
+  line-height: 1.4;
+  color: var(--rf-ink);
+  pointer-events: none;
+}
+
+/* While any screen is open the menu swallows clicks, so nothing reaches the canvas. */
+.rf-menu.rf-is-open {
+  pointer-events: auto;
+}
+
+/* Dimming behind pause / finish / resume. The main menu keeps the city clear. */
+.rf-veil {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity var(--rf-med) ease;
+}
+
+/* No blur while paused: the frozen scene and the HUD timer plate stay crisp. */
+.rf-menu[data-veil='pause'] .rf-veil {
+  opacity: 1;
+  background: linear-gradient(90deg, rgba(228, 233, 238, 0.55) 0%, rgba(228, 233, 238, 0.24) 55%, rgba(228, 233, 238, 0.1) 100%);
+  -webkit-backdrop-filter: saturate(0.7);
+  backdrop-filter: saturate(0.7);
+}
+
+.rf-menu[data-veil='finish'] .rf-veil {
+  opacity: 1;
+  background: rgba(238, 241, 244, 0.42);
+  -webkit-backdrop-filter: blur(7px) saturate(1.1);
+  backdrop-filter: blur(7px) saturate(1.1);
+}
+
+.rf-menu[data-veil='resume'] .rf-veil {
+  opacity: 1;
+  background: rgba(14, 20, 26, 0.2);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+
+/* Screens cross-fade; hidden ones are also `inert` (set from Menu.ts). */
+.rf-screen {
+  position: absolute;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 170ms ease,
+    transform 240ms var(--rf-ease),
+    visibility 0s linear 240ms;
+}
+
+.rf-screen.rf-is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    opacity 210ms ease,
+    transform 280ms var(--rf-ease),
+    visibility 0s;
+}
+
+/* ---- Side sheet (main, pause, controls, settings) ------------------------ */
+
+.rf-sheet {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  box-sizing: border-box;
+  width: 29em;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 3.4em 3em 2.4em 3.4em;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: var(--rf-sheet-bg);
+  -webkit-backdrop-filter: var(--rf-sheet-blur);
+  backdrop-filter: var(--rf-sheet-blur);
+  border-right: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0.5em 0 3em rgba(18, 34, 52, 0.13);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(21, 24, 27, 0.25) transparent;
+  transform: translateX(calc(-1.8em * var(--rf-motion)));
+}
+
+.rf-sheet.rf-is-active {
+  transform: none;
+}
+
+.rf-sheet--wide {
+  width: 40em;
+  padding-top: 2.8em;
+}
+
+/* ---- Title block --------------------------------------------------------- */
+
+.rf-brand {
+  display: flex;
+  flex-direction: column;
+}
+
+.rf-title {
+  margin: 0;
+  font-size: 4.6em;
+  font-weight: 200;
+  line-height: 0.96;
+  letter-spacing: 0.05em;
+  color: var(--rf-ink);
+}
+
+.rf-title__line {
+  display: block;
+}
+
+.rf-title__line--accent {
+  display: flex;
+  align-items: center;
+}
+
+/* In the big title the streak runs from "FLOW" to the sheet's edge (padding 3em). */
+.rf-title__line--accent .rf-streak {
+  flex: 1 1 auto;
+  min-width: 0.8em;
+  width: auto;
+  height: 0.11em;
+  margin: 0.04em calc(-3em / 4.6) 0 0.3em;
+  vertical-align: 0;
+  transform-origin: left center;
+}
+
+.rf-title--pause {
+  font-size: 3.5em;
+}
+
+.rf-title--pause .rf-streak {
+  margin-right: calc(-3em / 3.5);
+}
+
+.rf-subtitle {
+  margin: 1.25em 0 0;
+  font-size: 0.86em;
+  font-weight: 600;
+  letter-spacing: 0.44em;
+  color: var(--rf-grey);
+}
+
+.rf-tagline {
+  max-width: 19em;
+  margin: 1.5em 0 0;
+  padding-left: 0.9em;
+  border-left: 0.16em solid var(--rf-line-strong);
+  font-size: 0.92em;
+  line-height: 1.6;
+  color: var(--rf-grey);
+  text-wrap: balance; /* no orphaned last word; ignored where unsupported */
+}
+
+/* ---- Buttons ------------------------------------------------------------- */
+
+/* Auto margins centre the list in the space between title and footer. */
+.rf-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28em;
+  margin: auto 0;
+  padding: 2.2em 0 1.2em;
+}
+
+.rf-nav__rule {
+  height: 1px;
+  margin: 0.4em 1.1em;
+  background: var(--rf-line);
+}
+
+.rf-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 3.15em;
+  margin: 0;
+  padding: 0.5em 1.1em 0.5em 1.25em;
+  border: 0;
+  border-radius: 0.18em;
+  background: transparent;
+  color: var(--rf-ink);
+  font: inherit;
+  font-size: 1em;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.2em;
+  text-align: left;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color var(--rf-fast) ease,
+    color var(--rf-fast) ease,
+    transform var(--rf-fast) var(--rf-ease);
+}
+
+/* Red accent bar that grows on hover/focus. */
+.rf-btn::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.75em;
+  bottom: 0.75em;
+  width: 0.22em;
+  background: var(--rf-red);
+  transform: scaleY(0);
+  transition: transform var(--rf-fast) var(--rf-ease);
+}
+
+/* Chevron that slides in on hover/focus. */
+.rf-btn::after {
+  content: '';
+  flex: none;
+  box-sizing: border-box;
+  width: 0.5em;
+  height: 0.5em;
+  margin-right: 0.15em;
+  border-top: 0.13em solid currentColor;
+  border-right: 0.13em solid currentColor;
+  opacity: 0;
+  transform: translateX(calc(-0.5em * var(--rf-motion))) rotate(45deg);
+  transition:
+    opacity var(--rf-fast) ease,
+    transform var(--rf-fast) var(--rf-ease);
+}
+
+.rf-btn:hover,
+.rf-btn:focus-visible {
+  background: var(--rf-ink);
+  color: #fff;
+}
+
+.rf-btn:hover::before,
+.rf-btn:focus-visible::before {
+  transform: scaleY(1);
+}
+
+.rf-btn:hover::after,
+.rf-btn:focus-visible::after {
+  opacity: 1;
+  transform: rotate(45deg);
+}
+
+.rf-btn:active {
+  transform: translateX(calc(0.15em * var(--rf-motion)));
+}
+
+.rf-btn:focus-visible {
+  outline: 0.14em solid var(--rf-red);
+  outline-offset: 0.16em;
+}
+
+.rf-btn--primary {
+  background: var(--rf-red);
+  color: #fff;
+}
+
+.rf-btn--primary::before {
+  display: none;
+}
+
+.rf-btn--primary::after {
+  opacity: 1;
+  transform: rotate(45deg);
+}
+
+.rf-btn--primary:hover,
+.rf-btn--primary:focus-visible {
+  background: var(--rf-red-deep);
+}
+
+.rf-btn--primary:focus-visible {
+  outline-color: var(--rf-ink);
+}
+
+.rf-btn--quiet {
+  color: var(--rf-grey);
+}
+
+/* Back: chevron points left, Esc keycap on the right. */
+.rf-btn--back {
+  justify-content: flex-start;
+  gap: 0.9em;
+}
+
+.rf-btn--back::after {
+  order: -1;
+  opacity: 1;
+  transform: rotate(-135deg);
+}
+
+.rf-btn--back:hover::after,
+.rf-btn--back:focus-visible::after {
+  transform: translateX(calc(-0.2em * var(--rf-motion))) rotate(-135deg);
+}
+
+.rf-btn__key {
+  margin-left: auto;
+  font-size: 0.9em;
+  letter-spacing: 0;
+}
+
+.rf-btn__key .rf-key {
+  margin: 0;
+}
+
+/* Staggered entrance for menu lists, kept short so a quick Esc -> Resume never
+   waits on it (the last pause button settles ~430 ms after the menu opens). */
+.rf-screen.rf-is-active .rf-nav > .rf-btn {
+  animation: rf-rise 240ms var(--rf-ease) backwards;
+  animation-delay: calc(40ms + var(--i, 0) * 30ms);
+}
+
+@keyframes rf-rise {
+  from {
+    opacity: 0;
+    transform: translateX(calc(-0.9em * var(--rf-motion)));
+  }
+}
+
+/* ---- Main menu footer (best time) ---------------------------------------- */
+
+.rf-best {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8em;
+  min-height: 2.4em;
+  margin-top: 1.8em;
+  padding: 1.15em 0 0 1.25em;
+  border-top: 1px solid var(--rf-line);
+}
+
+.rf-best__label {
+  font-size: max(0.76em, var(--rf-label-min));
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  color: var(--rf-grey);
+}
+
+.rf-best__label--empty {
+  color: var(--rf-grey-2);
+}
+
+.rf-best__time {
+  font-size: 1.55em;
+  font-weight: 300;
+  letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--rf-ink);
+}
+
+/* ---- Main menu quick settings (mouse sensitivity + camera motion) -------- */
+
+/* The Settings screen's rows, inset to line up with the button labels and the
+   best time (1.25em), and tightened so the main menu stays one calm column. The
+   inset sits on the container so it does not depend on the labels' font sizes. */
+.rf-quick {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  padding-left: 1.25em;
+  border-top: 1px solid var(--rf-line);
+}
+
+.rf-quick__title {
+  margin: 0;
+  padding: 1.35em 0 0.1em;
+  font-size: max(0.7em, var(--rf-label-min));
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--rf-grey);
+}
+
+/* A narrower gap and segment buttons keep "Camera motion" on one line at the label floor. */
+.rf-quick .rf-field {
+  column-gap: 0.7em;
+  padding: 0.6em 1.1em 0.6em 0;
+  border-bottom: 0;
+}
+
+.rf-quick .rf-field__label {
+  font-size: max(0.74em, var(--rf-label-min));
+}
+
+.rf-quick .rf-field__value {
+  font-size: 0.9em;
+}
+
+.rf-quick .rf-range {
+  height: 1.5em;
+}
+
+.rf-quick .rf-seg__btn {
+  padding: 0.68em 0.8em;
+}
+
+.rf-quick + .rf-best {
+  margin-top: 0.7em;
+}
+
+/* Fades in just after the staggered buttons. */
+.rf-screen.rf-is-active .rf-quick {
+  animation: rf-fade-in 260ms ease 150ms backwards;
+}
+
+@keyframes rf-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.rf-footnote {
+  margin: 1.4em 0 0;
+  padding-left: 1.25em;
+  font-size: 0.82em;
+  color: var(--rf-grey);
+}
+
+.rf-footnote b {
+  color: var(--rf-ink-2);
+  font-weight: 700;
+}
+
+/* ---- Sub-panels (controls / settings) ------------------------------------ */
+
+.rf-head {
+  flex: none;
+}
+
+.rf-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 1.2em -1em 0 0;
+  padding: 0 1em 0.2em 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(21, 24, 27, 0.25) transparent;
+}
+
+.rf-foot {
+  flex: none;
+  margin-top: 1.1em;
+  padding-top: 1em;
+  border-top: 1px solid var(--rf-line);
+}
+
+/* Controls list */
+.rf-keys {
+  margin: 0;
+}
+
+.rf-keys__row {
+  display: grid;
+  grid-template-columns: 10.5em minmax(0, 1fr);
+  align-items: center;
+  min-height: 2.2em;
+  border-bottom: 1px solid var(--rf-line);
+}
+
+.rf-keys dt {
+  display: flex;
+  align-items: center;
+  gap: 0.05em;
+}
+
+.rf-keys dt .rf-key {
+  font-size: max(0.8em, var(--rf-label-min));
+}
+
+.rf-keys dd {
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.rf-keys__aside {
+  margin-left: 0.35em;
+  font-weight: 400;
+  color: var(--rf-grey);
+}
+
+.rf-keys__or {
+  margin: 0 0.3em;
+  color: var(--rf-grey-2);
+}
+
+.rf-note {
+  margin: 1em 0 0;
+  padding: 0.6em 0.9em;
+  border-left: 0.2em solid var(--rf-red);
+  background: rgba(224, 40, 28, 0.07);
+  font-size: 0.88em;
+  line-height: 1.6;
+  color: var(--rf-ink-2);
+}
+
+.rf-scroll .rf-subheading {
+  margin: 1.5em 0 0.6em;
+}
+
+.rf-tips {
+  display: grid;
+  gap: 0.4em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rf-tips li {
+  position: relative;
+  padding-left: 1.5em;
+  line-height: 1.55;
+  color: var(--rf-ink-2);
+  text-wrap: pretty; /* no single word on a wrapped tip's last line; ignored where unsupported */
+}
+
+.rf-tips li::before {
+  content: '';
+  position: absolute;
+  left: 0.1em;
+  top: 0.72em;
+  width: 0.7em;
+  height: 0.15em;
+  background: var(--rf-red);
+  transform: skewX(-32deg);
+}
+
+.rf-tips b {
+  font-weight: 700;
+  color: var(--rf-ink);
+}
+
+/* Settings rows */
+.rf-fields {
+  display: flex;
+  flex-direction: column;
+}
+
+.rf-field {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 1em;
+  row-gap: 0.55em;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 0.75em 0.1em;
+  border: 0;
+  border-bottom: 1px solid var(--rf-line);
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+.rf-field__label {
+  font-size: max(0.78em, var(--rf-label-min));
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--rf-ink-2);
+  transition: color var(--rf-fast) ease;
+}
+
+.rf-field__value {
+  min-width: 3.4em;
+  font-size: 0.95em;
+  font-weight: 600;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--rf-ink);
+}
+
+.rf-field__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3em;
+}
+
+.rf-field__note {
+  font-size: max(0.8em, var(--rf-label-min));
+  letter-spacing: 0.01em;
+  color: var(--rf-grey);
+}
+
+.rf-field--range .rf-range {
+  grid-column: 1 / -1;
+}
+
+.rf-field--switch {
+  cursor: pointer;
+}
+
+.rf-field--switch:hover .rf-field__label,
+.rf-field--switch:focus-visible .rf-field__label {
+  color: var(--rf-ink);
+}
+
+.rf-field--switch:focus-visible {
+  outline: 0.14em solid var(--rf-red);
+  outline-offset: -0.14em;
+}
+
+/* Toggle switch */
+.rf-switch {
+  position: relative;
+  flex: none;
+  width: 2.7em;
+  height: 1.5em;
+  border-radius: 0.75em;
+  background: rgba(21, 24, 27, 0.2);
+  transition: background-color var(--rf-fast) ease;
+}
+
+.rf-switch::after {
+  content: '';
+  position: absolute;
+  top: 0.2em;
+  left: 0.2em;
+  width: 1.1em;
+  height: 1.1em;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0.08em 0.25em rgba(0, 0, 0, 0.28);
+  transition: transform var(--rf-fast) var(--rf-ease);
+}
+
+.rf-field--switch[aria-checked='true'] .rf-switch {
+  background: var(--rf-red);
+}
+
+.rf-field--switch[aria-checked='true'] .rf-switch::after {
+  transform: translateX(1.2em);
+}
+
+/* Segmented control */
+.rf-seg {
+  display: inline-flex;
+  gap: 0.2em;
+  padding: 0.2em;
+  border-radius: 0.3em;
+  background: rgba(21, 24, 27, 0.07);
+}
+
+.rf-seg__btn {
+  margin: 0;
+  padding: 0.75em 1em;
+  border: 0;
+  border-radius: 0.22em;
+  background: transparent;
+  color: var(--rf-grey);
+  font: inherit;
+  font-size: max(0.76em, var(--rf-label-min));
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color var(--rf-fast) ease,
+    color var(--rf-fast) ease;
+}
+
+.rf-seg__btn:hover {
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--rf-ink);
+}
+
+.rf-seg__btn[aria-pressed='true'] {
+  background: var(--rf-ink);
+  color: #fff;
+}
+
+.rf-seg__btn:focus-visible {
+  outline: 0.18em solid var(--rf-red);
+  outline-offset: 0.12em;
+}
+
+/* Range slider (--rf-fill is set from Menu.ts for the WebKit/Blink fill).
+   font-size: inherit, so the em-sized track and thumb scale with the menu like
+   everything else (inputs otherwise keep the browser's fixed ~13px control font). */
+.rf-range {
+  --rf-fill: 50%;
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 1.7em;
+  margin: 0;
+  background: transparent;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+.rf-range:focus {
+  outline: none;
+}
+
+.rf-range:focus-visible {
+  outline: 0.14em solid var(--rf-red);
+  outline-offset: 0.2em;
+}
+
+.rf-range::-webkit-slider-runnable-track {
+  height: 0.2em;
+  border-radius: 0.1em;
+  background: linear-gradient(90deg, var(--rf-red) 0 var(--rf-fill), rgba(21, 24, 27, 0.16) var(--rf-fill) 100%);
+}
+
+.rf-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  box-sizing: border-box;
+  width: 0.75em;
+  height: 1.45em;
+  margin-top: -0.625em;
+  border: 0.14em solid #fff;
+  border-radius: 0.14em;
+  background: var(--rf-ink);
+  box-shadow: 0 0.1em 0.35em rgba(18, 34, 52, 0.3);
+  transition: background-color var(--rf-fast) ease;
+}
+
+.rf-range::-moz-range-track {
+  height: 0.2em;
+  border-radius: 0.1em;
+  background: rgba(21, 24, 27, 0.16);
+}
+
+.rf-range::-moz-range-progress {
+  height: 0.2em;
+  border-radius: 0.1em;
+  background: var(--rf-red);
+}
+
+.rf-range::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 0.75em;
+  height: 1.45em;
+  border: 0.14em solid #fff;
+  border-radius: 0.14em;
+  background: var(--rf-ink);
+  box-shadow: 0 0.1em 0.35em rgba(18, 34, 52, 0.3);
+  transition: background-color var(--rf-fast) ease;
+}
+
+.rf-range:hover::-webkit-slider-thumb,
+.rf-range:focus-visible::-webkit-slider-thumb {
+  background: var(--rf-red);
+}
+
+.rf-range:hover::-moz-range-thumb,
+.rf-range:focus-visible::-moz-range-thumb {
+  background: var(--rf-red);
+}
+
+/* ---- Finish screen ------------------------------------------------------- */
+
+.rf-screen--finish {
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 1.5em;
+}
+
+.rf-card {
+  box-sizing: border-box;
+  width: min(60em, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 2.7em 3.1em 2.6em;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 0.4em;
+  background: rgba(250, 250, 248, 0.86);
+  -webkit-backdrop-filter: blur(22px) saturate(1.3);
+  backdrop-filter: blur(22px) saturate(1.3);
+  box-shadow: 0 2em 5em rgba(18, 34, 52, 0.2), 0 0.2em 0.6em rgba(18, 34, 52, 0.08);
+  transform: translateY(calc(1.2em * var(--rf-motion))) scale(calc(1 - 0.015 * var(--rf-motion)));
+  transition: transform 260ms var(--rf-ease);
+}
+
+.rf-screen--finish.rf-is-active .rf-card {
+  transform: none;
+}
+
+.rf-heading--xl {
+  font-size: 2.55em;
+  letter-spacing: 0.14em;
+}
+
+.rf-finish {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: 3em;
+  margin-top: 2.1em;
+}
+
+.rf-finish__label {
+  margin: 0;
+  font-size: max(0.76em, var(--rf-label-min));
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  color: var(--rf-grey);
+}
+
+.rf-finish__time {
+  margin: 0.1em 0 0.18em -0.04em;
+  font-size: 5.1em;
+  font-weight: 200;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  color: var(--rf-ink);
+  white-space: nowrap;
+}
+
+.rf-finish__badge-slot {
+  min-height: 2.15em;
+}
+
+.rf-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5em 1.05em 0.52em;
+  background: var(--rf-red);
+  color: #fff;
+  font-size: 0.86em;
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  transform: skewX(-12deg);
+  box-shadow: 0 0.3em 1em rgba(224, 40, 28, 0.3);
+}
+
+.rf-badge > span {
+  display: inline-block;
+  transform: skewX(12deg);
+}
+
+.rf-stats {
+  margin: 1.2em 0 0;
+}
+
+.rf-stats__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  min-height: 2.7em;
+  border-top: 1px solid var(--rf-line);
+}
+
+.rf-stats dt {
+  font-size: max(0.76em, var(--rf-label-min));
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--rf-grey);
+}
+
+.rf-stats dd {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.rf-finish__splits .rf-subheading {
+  margin-top: 0.15em;
+}
+
+.rf-splits {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.rf-splits thead th {
+  padding: 0 0 0.75em;
+  border-bottom: 1px solid var(--rf-line-strong);
+  font-size: max(0.68em, var(--rf-label-min));
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-align: left;
+  text-transform: uppercase;
+  color: var(--rf-grey);
+}
+
+.rf-splits tbody th,
+.rf-splits td {
+  height: 2.45em;
+  padding: 0;
+  border-bottom: 1px solid var(--rf-line);
+}
+
+.rf-splits tbody th {
+  font-size: max(0.8em, var(--rf-label-min));
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-align: left;
+  color: var(--rf-ink-2);
+}
+
+.rf-splits td {
+  font-weight: 500;
+}
+
+.rf-splits thead th:nth-child(n + 2),
+.rf-splits td {
+  text-align: right;
+}
+
+.rf-splits thead th:last-child,
+.rf-splits td:last-child {
+  width: 6.5em;
+}
+
+.rf-splits .rf-splits__total th,
+.rf-splits .rf-splits__total td {
+  border-bottom: 0;
+  font-weight: 700;
+  color: var(--rf-ink);
+}
+
+.rf-card__actions {
+  display: flex;
+  gap: 0.8em;
+  margin-top: 2.2em;
+}
+
+.rf-card__actions .rf-btn {
+  width: auto;
+  min-width: 13em;
+}
+
+.rf-card__actions .rf-btn:not(.rf-btn--primary) {
+  box-shadow: inset 0 0 0 1px var(--rf-line-strong);
+}
+
+/* ---- Click-to-continue prompt -------------------------------------------- */
+
+.rf-resume {
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.rf-resume:focus-visible {
+  outline: none;
+}
+
+.rf-resume__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.1em;
+  padding: 1.15em 1.9em 1.15em 1.6em;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 0.35em;
+  background: rgba(250, 250, 248, 0.9);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  backdrop-filter: blur(14px) saturate(1.3);
+  box-shadow: 0 1.2em 3em rgba(18, 34, 52, 0.22);
+  transform: scale(calc(1 - 0.04 * var(--rf-motion)));
+  transition:
+    transform 260ms var(--rf-ease),
+    box-shadow var(--rf-fast) ease;
+}
+
+.rf-resume.rf-is-active .rf-resume__chip {
+  transform: none;
+}
+
+.rf-resume:hover .rf-resume__chip,
+.rf-resume:focus-visible .rf-resume__chip {
+  box-shadow: 0 0 0 0.16em var(--rf-red), 0 1.2em 3em rgba(18, 34, 52, 0.22);
+}
+
+.rf-resume__label {
+  padding-left: 0.32em; /* balances the trailing letter-spacing */
+  font-size: 1.05em;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  color: var(--rf-ink);
+}
+
+/* Secondary way out: Esc opens the pause menu (Settings, Quit) without the mouse. */
+.rf-resume__alt {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7em;
+  padding-left: 1.4em;
+  border-left: 1px solid var(--rf-line-strong);
+  font-size: max(0.76em, var(--rf-label-min));
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  color: var(--rf-grey);
+  text-transform: uppercase;
+}
+
+.rf-resume__alt .rf-key {
+  margin: 0;
+}
+
+/* Little mouse with a highlighted left button. */
+.rf-resume__mouse {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: 1.2em;
+  height: 1.75em;
+  border: 0.13em solid var(--rf-ink);
+  border-radius: 0.6em;
+  overflow: hidden;
+}
+
+.rf-resume__mouse::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 50%;
+  height: 42%;
+  background: var(--rf-red);
+  animation: rf-blink 1.3s ease-in-out infinite;
+}
+
+.rf-resume__mouse::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 0.12em;
+  height: 42%;
+  margin-left: -0.06em;
+  background: var(--rf-ink);
+}
+
+@keyframes rf-blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* =============================================================================
+   HUD
+   ========================================================================== */
+
+.rf-hud {
+  position: absolute;
+  inset: 0;
+  font-size: clamp(12px, calc(var(--rf-u) * 0.94), 40px);
+  line-height: 1.3;
+  color: var(--rf-ink);
+  transition:
+    opacity 200ms ease,
+    visibility 0s;
+}
+
+.rf-hud.rf-is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 140ms ease,
+    visibility 0s linear 140ms;
+}
+
+/* Safety net: no HUD behind the main menu or the finish screen, and only the
+   timer plate while paused. Separate rules so browsers without :has() simply
+   ignore them. */
+body:has(.rf-menu[data-hud='off']) .rf-hud {
+  opacity: 0;
+  visibility: hidden;
+}
+
+body:has(.rf-menu[data-hud='pause']) .rf-hud > :not(.rf-status) {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* ---- Speed vignette + edge streaks (opacity driven by --rf-speed) -------- */
+
+.rf-speed {
+  --rf-speed: 0;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: calc(var(--rf-speed) * var(--rf-speed-fx));
+  will-change: opacity;
+}
+
+.rf-speed__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 72% 68% at 50% 50%,
+    rgba(12, 26, 42, 0) 52%,
+    rgba(12, 26, 42, 0.09) 74%,
+    rgba(12, 26, 42, 0.26) 100%
+  );
+}
+
+.rf-speed__streaks {
+  position: absolute;
+  inset: -8%;
+  opacity: 0;
+  background:
+    repeating-conic-gradient(
+      from 2deg at 50% 50%,
+      rgba(255, 255, 255, 0) 0deg 5.2deg,
+      rgba(255, 255, 255, 0.4) 5.5deg 5.7deg,
+      rgba(255, 255, 255, 0) 6deg 11deg
+    ),
+    repeating-conic-gradient(
+      from 0deg at 50% 50%,
+      rgba(255, 255, 255, 0) 0deg 3.1deg,
+      rgba(255, 255, 255, 0.24) 3.3deg 3.4deg,
+      rgba(255, 255, 255, 0) 3.6deg 7deg
+    );
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, transparent 62%, rgba(0, 0, 0, 0.55) 82%, #000 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, transparent 62%, rgba(0, 0, 0, 0.55) 82%, #000 100%);
+}
+
+/* Streaks fade in above ~45% speed and flicker slightly while visible. */
+.rf-speed.rf-is-fast .rf-speed__streaks {
+  opacity: calc((var(--rf-speed) - 0.45) * 0.9);
+  animation: rf-streaks 0.36s steps(3) infinite;
+}
+
+@keyframes rf-streaks {
+  to {
+    transform: rotate(2.4deg);
+  }
+}
+
+/* ---- Crosshair ----------------------------------------------------------- */
+
+.rf-crosshair {
+  position: absolute;
+  inset: 0;
+  width: 0.38em;
+  height: 0.38em;
+  margin: auto;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow:
+    0 0 0 1px rgba(16, 20, 24, 0.62),
+    0 0 0.32em rgba(16, 20, 24, 0.25);
+}
+
+/* ---- Timer + checkpoint progress (top right) ----------------------------- */
+
+.rf-status {
+  position: absolute;
+  top: 1.8em;
+  right: 2em;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 0.55em 1em 0.65em 1.1em;
+  border-radius: 0.3em;
+}
+
+.rf-timer {
+  font-size: 2.2em;
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+  color: var(--rf-ink);
+  contain: content;
+}
+
+.rf-timer__cs {
+  font-size: 0.68em;
+  color: var(--rf-ink-2);
+}
+
+.rf-cp {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9em;
+  margin-top: 0.45em;
+  padding-top: 0.5em;
+  border-top: 1px solid var(--rf-line-strong);
+}
+
+.rf-cp__label {
+  font-size: max(0.74em, var(--rf-label-min));
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  font-variant-numeric: tabular-nums;
+  color: var(--rf-ink-2);
+}
+
+.rf-cp__pips {
+  display: flex;
+  gap: 0.28em;
+}
+
+.rf-cp__pip {
+  display: block;
+  width: 1em;
+  height: 0.28em;
+  background: rgba(21, 24, 27, 0.2);
+  transform: skewX(-28deg);
+  transition: background-color 240ms ease;
+}
+
+.rf-cp__pip.rf-is-on {
+  background: var(--rf-red);
+}
+
+.rf-cp__pip.rf-is-new {
+  animation: rf-pip 700ms var(--rf-ease);
+}
+
+@keyframes rf-pip {
+  30% {
+    transform: skewX(-28deg) scaleY(2.4);
+  }
+}
+
+/* ---- Checkpoint toast (top centre) --------------------------------------- */
+
+.rf-toast {
+  position: absolute;
+  top: 1.8em;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3em;
+  width: max-content;
+  margin: 0 auto;
+  padding: 0.7em 1.5em 0.75em;
+  border-radius: 0.3em;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(calc(-1em * var(--rf-motion)));
+  transition:
+    opacity 200ms ease,
+    transform 260ms var(--rf-ease),
+    visibility 0s linear 260ms;
+}
+
+.rf-toast.rf-is-on {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 180ms ease,
+    transform 280ms var(--rf-ease),
+    visibility 0s;
+}
+
+.rf-toast__title {
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+  font-size: max(0.76em, var(--rf-label-min));
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  color: var(--rf-ink);
+}
+
+.rf-toast__mark {
+  width: 0.75em;
+  height: 0.75em;
+  background: var(--rf-red);
+  transform: skewX(-18deg);
+}
+
+.rf-toast__row {
+  display: flex;
+  align-items: center;
+  gap: 0.75em;
+}
+
+.rf-toast__split {
+  font-size: 1.75em;
+  font-weight: 300;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Section banner (left) ----------------------------------------------- */
+
+.rf-banner {
+  position: absolute;
+  left: 0;
+  top: 25%;
+  display: flex;
+  align-items: center;
+  gap: 1.05em;
+  padding: 1em 4em 1.05em 2.3em;
+  background: linear-gradient(90deg, rgba(250, 250, 248, 0.82) 0%, rgba(250, 250, 248, 0.66) 100%);
+  -webkit-backdrop-filter: var(--rf-glass-blur);
+  backdrop-filter: var(--rf-glass-blur);
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 3.4em), transparent);
+  mask-image: linear-gradient(90deg, #000 calc(100% - 3.4em), transparent);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(calc(-2.2em * var(--rf-motion)));
+  transition:
+    opacity 260ms ease,
+    transform 320ms var(--rf-ease),
+    visibility 0s linear 320ms;
+}
+
+.rf-banner.rf-is-on {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 220ms ease,
+    transform 380ms var(--rf-ease),
+    visibility 0s;
+}
+
+.rf-banner__num {
+  font-size: 4.3em;
+  font-weight: 200;
+  line-height: 0.86;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  color: var(--rf-ink);
+}
+
+.rf-banner__bar {
+  align-self: stretch;
+  width: 0.26em;
+  background: var(--rf-red);
+  transform: skewX(-14deg) scaleY(calc(1 - 0.8 * var(--rf-motion)));
+  transition: transform 360ms var(--rf-ease) 60ms;
+}
+
+.rf-banner.rf-is-on .rf-banner__bar {
+  transform: skewX(-14deg);
+}
+
+.rf-banner__eyebrow {
+  font-size: max(0.72em, var(--rf-label-min));
+  font-weight: 700;
+  letter-spacing: 0.36em;
+  color: var(--rf-grey);
+}
+
+.rf-banner__title {
+  margin-top: 0.28em;
+  font-size: 1.5em;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  white-space: nowrap;
+  color: var(--rf-ink);
+}
+
+/* ---- Hint line (bottom centre) ------------------------------------------- */
+
+.rf-hints {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 9%;
+}
+
+.rf-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(46em, 90%);
+  margin: 0 auto;
+  padding: 0.55em 1.3em 0.6em;
+  border-radius: 0.3em;
+  font-size: 1.08em;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  text-align: center;
+  color: var(--rf-ink);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(calc(0.6em * var(--rf-motion)));
+  transition:
+    opacity 160ms ease,
+    transform 200ms var(--rf-ease),
+    visibility 0s linear 200ms;
+}
+
+/* The incoming hint waits a beat so it cross-fades with the outgoing one. */
+.rf-hint.rf-is-on {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 220ms ease 90ms,
+    transform 280ms var(--rf-ease) 90ms,
+    visibility 0s;
+}
+
+.rf-hint .rf-key {
+  font-size: max(0.74em, var(--rf-label-min));
+}
+
+/* ---- Full-screen flash (animated from HUD.ts with the Web Animations API) - */
+
+.rf-flash {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: #fff;
+  pointer-events: none;
+}
+
+.rf-flash--finish {
+  background: radial-gradient(ellipse at 50% 50%, #fff 0%, rgba(255, 255, 255, 0.9) 45%, rgba(255, 255, 255, 0.62) 100%);
+}
+
+/* =============================================================================
+   Responsiveness and accessibility
+   ========================================================================== */
+
+@media (max-width: 760px) {
+  .rf-sheet,
+  .rf-sheet--wide {
+    width: 100%;
+  }
+
+  .rf-finish {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.6em;
+  }
+}
+
+/* Short viewports (e.g. a 1280x720 or 1366x768 window minus browser chrome): the
+   font size sits on its 13px floor, so tighten the sub-panels' vertical rhythm to
+   keep every setting (fullscreen included) and every control tip on screen
+   without scrolling, down to 1280x600. */
+@media (max-height: 700px) {
+  .rf-sheet--wide {
+    padding-top: 2em;
+    padding-bottom: 1.5em;
+  }
+
+  .rf-scroll {
+    margin-top: 0.8em;
+  }
+
+  .rf-field {
+    padding: 0.5em 0.1em;
+    row-gap: 0.35em;
+  }
+
+  .rf-range {
+    height: 1.5em;
+  }
+
+  .rf-keys__row {
+    min-height: 1.95em;
+  }
+
+  .rf-note {
+    margin-top: 0.65em;
+    padding-top: 0.45em;
+    padding-bottom: 0.45em;
+  }
+
+  .rf-scroll .rf-subheading {
+    margin: 1.05em 0 0.5em;
+  }
+
+  .rf-tips {
+    gap: 0.25em;
+  }
+
+  .rf-foot {
+    margin-top: 0.6em;
+    padding-top: 0.6em;
+  }
+
+  /* Main menu: title, buttons, quick settings and best time in one column down to
+     ~560px of height (1280x600 included) without scrolling. */
+  .rf-sheet--main {
+    padding-top: 2.4em;
+    padding-bottom: 1.5em;
+  }
+
+  .rf-sheet--main .rf-tagline {
+    margin-top: 1em;
+  }
+
+  .rf-sheet--main .rf-nav {
+    padding: 1.4em 0 0.8em;
+  }
+
+  .rf-sheet--main .rf-nav > .rf-btn {
+    min-height: 2.85em;
+  }
+
+  .rf-quick__title {
+    padding-top: 0.9em;
+  }
+
+  .rf-quick .rf-field {
+    padding-top: 0.42em;
+    padding-bottom: 0.42em;
+  }
+
+  .rf-sheet--main .rf-best {
+    margin-top: 0.5em;
+    padding-top: 0.8em;
+  }
+}
+
+/* Without backdrop blur the panels go nearly opaque so text stays readable. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .rf-glass,
+  .rf-sheet,
+  .rf-card,
+  .rf-banner,
+  .rf-resume__chip {
+    background: rgba(250, 250, 248, 0.95);
+  }
+}
+
+/* Reduced motion. The OS preference calms the menus and the HUD alike; the in-game
+   'Reduced' camera motion setting gives the HUD the same treatment through
+   .rf-hud--calm (HUD.setReducedMotion): entrances fade in place, the streaks stop
+   flickering, the new-checkpoint pip does not pop, and the speed vignette and
+   streaks drop to 40 % strength. */
+.rf-hud--calm {
+  --rf-motion: 0;
+  --rf-speed-fx: 0.4;
+}
+
+.rf-hud--calm .rf-speed.rf-is-fast .rf-speed__streaks,
+.rf-hud--calm .rf-cp__pip.rf-is-new {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --rf-motion: 0;
+    --rf-speed-fx: 0.4;
+  }
+
+  .rf-screen.rf-is-active .rf-nav > .rf-btn,
+  .rf-screen.rf-is-active .rf-quick,
+  .rf-speed.rf-is-fast .rf-speed__streaks,
+  .rf-cp__pip.rf-is-new,
+  .rf-resume__mouse::before {
+    animation: none;
+  }
+}
