@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "slug": "nemotron35-lightning",
+  "title": "Rooftop Flow",
+  "blurb": "Nemotron 3.5 Lightning with thinking on: white rooftops, red guides, six sections.",
+  "model": {
+    "family": "Nemotron 3.5 Lightning",
+    "id": "openrouter/nvidia/nemotron-3.5-lightning",
+    "provider": "opencode",
+    "effort": "default"
+  },
+  "status": "partial",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-15T22:08:41.645Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "parkour-best-time"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [
+      "this.createGround is not a function"
+    ],
+    "replacementChars": 0,
+    "grounded": false,
+    "moves": false,
+    "notes": "Unplayable after 2 fix rounds: crashes on load with 'this.createGround is not a function' (Level.ts calls a method it never defines), so only a blank sky shows and no menu appears."
+  },
+  "fixRounds": [
+    {
+      "issue": "Production build failed: const forward/right reassigned in PlayerController.ts (ILLEGAL_REASSIGNMENT).",
+      "at": "2026-12-15T22:05:07.258Z"
+    },
+    {
+      "issue": "Crashed on load (blank sky, no menu): camera.domElement.addEventListener in PlayerController.ts; PerspectiveCamera has no domElement.",
+      "at": "2026-12-15T22:05:07.365Z"
+    }
+  ],
+  "notes": ""
+}

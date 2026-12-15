@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "slug": "nemotron3-super-medium",
+  "title": "Rooftop Flow",
+  "blurb": "Nemotron 3 Super 120B on medium: a single-file rooftop course with red guides.",
+  "model": {
+    "family": "Nemotron 3 Super",
+    "id": "openrouter/nvidia/nemotron-3-super-120b-a12b",
+    "provider": "opencode",
+    "effort": "medium"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-15T22:18:38.931Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Playable after 2 fix rounds but trivial: holding W+Shift reaches LEVEL COMPLETE in 2.94 s with no jumps, slides or vaults; red obstacles don't block. Grey rooftops, no city backdrop."
+  },
+  "fixRounds": [
+    {
+      "issue": "Built in a parkour-game subfolder (moved up by orchestrator). Sprinting left only sky in view: ground is a flat y<=1 check with no level collision, and camera offset is added every frame.",
+      "at": "2026-12-15T22:05:31.906Z"
+    },
+    {
+      "issue": "Start Game unclickable (menu inherits pointer-events:none from #ui-overlay); with a scripted start, sprinting reaches the red wall at ~1.9 s and from 2.5 s only sky shows (fell off the level, no respawn).",
+      "at": "2026-12-15T22:15:49.246Z"
+    }
+  ],
+  "notes": ""
+}

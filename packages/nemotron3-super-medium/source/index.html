@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ROOFTOP FLOW - Parkour Game</title>
+    <style>
+      body, html {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        height: 100%;
+        background: #87ceeb; /* Sky blue */
+      }
+      #game-container {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      canvas {
+        display: block;
+      }
+      #ui-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 10;
+      }
+      #hud {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        color: white;
+        font-family: sans-serif;
+        z-index: 11;
+        pointer-events: none;
+      }
+      #menu {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: rgba(0, 0, 0, 0.7);
+        color: white;
+        padding: 20px;
+        border-radius: 10px;
+        text-align: center;
+        z-index: 11;
+      }
+      #finish-screen {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: rgba(0, 0, 0, 0.8);
+        color: white;
+        padding: 30px;
+        border-radius: 15px;
+        text-align: center;
+        z-index: 11;
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="game-container">
+      <canvas id="game-canvas"></canvas>
+    </div>
+    <div id="ui-overlay">
+      <div id="hud">
+        <div>Time: <span id="timer">0.00</span>s</div>
+        <div id="checkpoint-text" style="display: none;">Checkpoint!</div>
+        <div id="controls-hint" style="font-size: 0.9em; opacity: 0.7;">WASD: Move | Mouse: Look | Shift: Sprint | Space: Jump | Ctrl: Slide | E: Vault | R: Restart | Esc: Pause</div>
+      </div>
+    </div>
+    <div id="menu">
+      <h1>ROOFTOP FLOW</h1>
+      <button id="start-btn">Start Game</button>
+      <button id="controls-btn">Controls</button>
+      <div id="controls-panel" style="display: none; margin-top: 20px; text-align: left;">
+        <h3>Controls:</h3>
+        <p>WASD: Move</p>
+        <p>Mouse: Look around</p>
+        <p>Shift: Sprint</p>
+        <p>Space: Jump</p>
+        <p>Ctrl/C: Slide</p>
+        <p>E: Vault / Interact</p>
+        <p>R: Restart from checkpoint</p>
+        <p>Esc: Pause / Unlock mouse</p>
+      </div>
+    </div>
+    <div id="finish-screen">
+      <h1>LEVEL COMPLETE!</h1>
+      <div>Time: <span id="final-time">0.00</span>s</div>
+      <div id="best-time">Best: 0.00s</div>
+      <button id="restart-btn">Play Again</button>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

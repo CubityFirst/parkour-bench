@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ROOFTOP FLOW - Parkour Game</title>
+    <style>body,html{background:#87ceeb;height:100%;margin:0;padding:0;overflow:hidden}#game-container{justify-content:center;align-items:center;width:100%;height:100%;display:flex}canvas{display:block}#ui-overlay{z-index:10;width:100%;height:100%;position:absolute;top:0;left:0}#hud{color:#fff;z-index:11;pointer-events:none;font-family:sans-serif;position:absolute;top:20px;left:20px}#menu{color:#fff;text-align:center;z-index:11;background:#000000b3;border-radius:10px;padding:20px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}#finish-screen{color:#fff;text-align:center;z-index:11;background:#000c;border-radius:15px;padding:30px;display:none;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}</style>
+    <script type="module" crossorigin src="./assets/index-oxlLMvHf.js"></script>
+  </head>
+  <body>
+    <div id="game-container">
+      <canvas id="game-canvas"></canvas>
+    </div>
+    <div id="ui-overlay">
+      <div id="hud">
+        <div>Time: <span id="timer">0.00</span>s</div>
+        <div id="checkpoint-text" style="display: none;">Checkpoint!</div>
+        <div id="controls-hint" style="font-size: 0.9em; opacity: 0.7;">WASD: Move | Mouse: Look | Shift: Sprint | Space: Jump | Ctrl: Slide | E: Vault | R: Restart | Esc: Pause</div>
+      </div>
+    </div>
+    <div id="menu">
+      <h1>ROOFTOP FLOW</h1>
+      <button id="start-btn">Start Game</button>
+      <button id="controls-btn">Controls</button>
+      <div id="controls-panel" style="display: none; margin-top: 20px; text-align: left;">
+        <h3>Controls:</h3>
+        <p>WASD: Move</p>
+        <p>Mouse: Look around</p>
+        <p>Shift: Sprint</p>
+        <p>Space: Jump</p>
+        <p>Ctrl/C: Slide</p>
+        <p>E: Vault / Interact</p>
+        <p>R: Restart from checkpoint</p>
+        <p>Esc: Pause / Unlock mouse</p>
+      </div>
+    </div>
+    <div id="finish-screen">
+      <h1>LEVEL COMPLETE!</h1>
+      <div>Time: <span id="final-time">0.00</span>s</div>
+      <div id="best-time">Best: 0.00s</div>
+      <button id="restart-btn">Play Again</button>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+/* Main styles for the parkour game */
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: 'Arial', sans-serif;
+  background: #87CEEB;
+  color: white;
+}
+
+#three-container {
+  width: 100%;
+  height: 100%;
+}
+
+/* HUD and menu styles will be in the UI components */

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "slug": "nemotron3-ultra-high",
+  "title": "Rooftop Flow",
+  "blurb": "Nemotron 3 Ultra 550B on high: white rooftops, red runner-vision guides, six sections.",
+  "model": {
+    "family": "Nemotron 3 Ultra",
+    "id": "openrouter/nvidia/nemotron-3-ultra-550b-a55b",
+    "provider": "opencode",
+    "effort": "high"
+  },
+  "status": "partial",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-15T22:21:38.536Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "rooftop-flow-best-time",
+    "rooftop-flow-reduced-motion",
+    "rooftop-flow-sensitivity"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Partial after 2 fix rounds (the second was cut off by the OpenRouter key limit): stands at spawn and sprints ~3 s, then sticks at 0 speed beside the first checkpoint marker with nothing visible blocking, while W+Shift is held."
+  },
+  "fixRounds": [
+    {
+      "issue": "Page error after Start Game: setHex on undefined material color/emissive in Checkpoints.ts; sky black, timer stuck at 0.00, sprint did not move.",
+      "at": "2026-12-15T22:05:32.046Z"
+    },
+    {
+      "issue": "State reads falling while standing on the roof; sprinting runs off the first roof at ~4 s and falls forever under the city with no respawn; spawn camera inside the checkpoint marker.",
+      "at": "2026-12-15T22:08:31.418Z"
+    }
+  ],
+  "notes": ""
+}
