@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "deepseek41-flash-1214-low",
+  "title": "Rooftop Flow",
+  "blurb": "Sprint, slide and wall-run a 15.5 m gap across six white rooftop sections.",
+  "model": {
+    "family": "DeepSeek V4.1 Flash 1214",
+    "id": "opencode-go/deepseek-v4.1-flash",
+    "provider": "opencode",
+    "effort": "low"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-15T15:33:35.573Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "rooftop-flow-best-time-v1",
+    "rooftop-flow-settings-v1"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Built with the 1214 snapshot (OpenCode Go serves it under the same id as 1017, labelled 1214). Stable at spawn. Sprinting reaches the red vault barrier and stops with the E vault prompt. The model's own course bot finishes in 35.4 s with all checkpoints. Full route unverified."
+  },
+  "fixRounds": [],
+  "notes": ""
+}

@@ -1,0 +1,25 @@
+{
+  "name": "rooftop-flow",
+  "private": true,
+  "version": "1.0.0",
+  "description": "ROOFTOP FLOW — a first-person rooftop parkour game built with Three.js, TypeScript and Vite.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "test:smoke": "node scripts/run-with-server.mjs scripts/verify.mjs",
+    "test:movement": "node scripts/run-with-server.mjs scripts/mechanics-test.mjs",
+    "test:course": "node scripts/run-with-server.mjs scripts/bot-test.mjs"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.187.0",
+    "playwright-core": "^1.66.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.4"
+  }
+}
