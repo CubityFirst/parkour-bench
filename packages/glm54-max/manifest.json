@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "glm54-max",
+  "title": "Rooftop Flow",
+  "blurb": "GLM-5.4 on max: white rooftops, red guides, wall runs and a timed route.",
+  "model": {
+    "family": "GLM-5.4",
+    "id": "opencode-go/glm-5.4",
+    "provider": "opencode",
+    "effort": "max"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-16T18:37:37.583Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "rooftop-flow.best.v1",
+    "rooftop-flow.settings.v1"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Cut off twice by the OpenCode Go 5-hour limit while running its own headless tests; packaged as it stood. Sprints ~2.7 s to a gap and stops with a SPACE JUMP prompt. Heavy fog and bloom wash the scene out."
+  },
+  "fixRounds": [],
+  "notes": ""
+}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "qwen4-max-xhigh",
+  "title": "Rooftop Flow",
+  "blurb": "Qwen4 Max on xhigh: white rooftops, red takeoff pads and a first-person body.",
+  "model": {
+    "family": "Qwen4 Max",
+    "id": "opencode-go/qwen4-max",
+    "provider": "opencode",
+    "effort": "xhigh"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-16T18:38:12.750Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "rooftopflow.best",
+    "rooftopflow.settings"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Cut off twice by the OpenCode Go 5-hour limit while running its own test suite; packaged as it stood. Sprints into the red duct and stops with the slide prompt."
+  },
+  "fixRounds": [],
+  "notes": ""
+}

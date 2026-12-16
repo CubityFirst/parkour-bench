@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ROOFTOP FLOW</title>
+    <meta name="description" content="ROOFTOP FLOW - a first-person rooftop parkour game built with Three.js." />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas"></canvas>
+      <div id="vignette" aria-hidden="true"></div>
+
+      <!-- In-game HUD -->
+      <div id="hud" class="hidden" aria-live="polite">
+        <div id="crosshair" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
+        <div id="timer">00:00.000</div>
+        <div id="checkpoint-toast"><span class="bar"></span><span id="checkpoint-text">CHECKPOINT</span></div>
+        <div id="hint" class="hidden"><span class="key" id="hint-key"></span><span class="text" id="hint-text"></span></div>
+        <div id="objective">REACH THE RED FINISH GATE</div>
+      </div>
+
+      <!-- Loading -->
+      <div id="loading" class="screen">
+        <div class="loading-box"><div class="spinner"></div><div>BUILDING THE CITY</div></div>
+      </div>
+
+      <!-- Main menu -->
+      <div id="menu" class="screen hidden">
+        <div class="panel menu-panel">
+          <div class="brand">
+            <div class="brand-top">ROOFTOP</div>
+            <div class="brand-bottom">FLOW<span class="brand-dot"></span></div>
+          </div>
+          <p class="tagline">A first-person parkour run across the rooftops.</p>
+          <div class="menu-main">
+            <button id="btn-start" class="btn primary" type="button">START GAME</button>
+            <button id="btn-controls" class="btn" type="button">CONTROLS</button>
+            <div class="best-line">BEST TIME <span id="menu-best">--:--.---</span></div>
+            <div class="settings-head">SETTINGS</div>
+            <div id="settings-root" class="settings"></div>
+          </div>
+          <div id="controls-panel" class="hidden">
+            <table class="controls-table">
+              <tbody>
+                <tr><td><span class="key">W A S D</span></td><td>Move</td></tr>
+                <tr><td><span class="key">MOUSE</span></td><td>Look</td></tr>
+                <tr><td><span class="key">SHIFT</span></td><td>Sprint</td></tr>
+                <tr><td><span class="key">SPACE</span></td><td>Jump (hold for height)</td></tr>
+                <tr><td><span class="key">C</span> <span class="key">CTRL</span></td><td>Slide / crouch</td></tr>
+                <tr><td><span class="key">E</span></td><td>Vault</td></tr>
+                <tr><td><span class="key">R</span></td><td>Restart from checkpoint</td></tr>
+                <tr><td><span class="key">ESC</span></td><td>Pause</td></tr>
+              </tbody>
+            </table>
+            <p class="controls-tip">Jump toward a wall to wall-run. Jump at a ledge to climb it. Red marks the way.</p>
+            <button id="btn-controls-back" class="btn" type="button">BACK</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pause -->
+      <div id="pause" class="screen hidden">
+        <div class="panel">
+          <h2 class="screen-title">PAUSED</h2>
+          <div class="stack">
+            <button id="btn-resume" class="btn primary" type="button">RESUME</button>
+            <button id="btn-restart-checkpoint" class="btn" type="button">RESTART FROM CHECKPOINT</button>
+            <button id="btn-restart-run" class="btn" type="button">RESTART RUN</button>
+            <button id="btn-pause-controls" class="btn" type="button">CONTROLS</button>
+            <button id="btn-quit" class="btn" type="button">MAIN MENU</button>
+          </div>
+          <div class="settings-head">SETTINGS</div>
+          <div id="pause-settings-root" class="settings"></div>
+          <p id="lock-hint" class="lock-hint hidden">Mouse not captured - press RESUME to continue.</p>
+        </div>
+      </div>
+
+      <!-- Finish -->
+      <div id="finish" class="screen hidden">
+        <div class="panel finish-panel">
+          <div class="finish-kicker">LEVEL COMPLETE</div>
+          <div id="finish-time" class="finish-time">00:00.000</div>
+          <div id="finish-best" class="finish-best">BEST 00:00.000</div>
+          <div id="finish-new" class="finish-new hidden">NEW BEST TIME</div>
+          <div class="stack row">
+            <button id="btn-finish-restart" class="btn primary" type="button">RESTART</button>
+            <button id="btn-finish-menu" class="btn" type="button">MAIN MENU</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

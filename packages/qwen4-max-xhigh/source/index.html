@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23ffffff'/%3E%3Crect x='3' y='3' width='10' height='10' fill='%23e8322e'/%3E%3C/svg%3E" />
+    <title>ROOFTOP FLOW</title>
+    <link rel="stylesheet" href="/src/styles/main.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- In-game HUD -->
+      <div id="hud" class="hidden">
+        <div id="crosshair"></div>
+        <div id="hud-top">
+          <div id="timer">0:00.00</div>
+          <div id="checkpoint-label">CHECKPOINT 0/7</div>
+        </div>
+        <div id="hint"></div>
+        <div id="toast"></div>
+        <div id="speedometer"><div id="speed-bar"></div></div>
+      </div>
+
+      <!-- Main menu -->
+      <div id="menu" class="overlay">
+        <div class="panel menu-panel">
+          <h1 class="title">ROOFTOP<span>FLOW</span></h1>
+          <p class="tagline">A rooftop parkour run above the city</p>
+          <div class="menu-buttons">
+            <button id="btn-start" class="btn btn-primary">START RUN</button>
+            <button id="btn-controls" class="btn">CONTROLS</button>
+          </div>
+          <div class="settings">
+            <label class="setting">
+              <span>Mouse sensitivity</span>
+              <input id="set-sensitivity" type="range" min="0.3" max="3" step="0.05" value="1" />
+              <output id="out-sensitivity">1.00</output>
+            </label>
+            <label class="setting">
+              <span>Camera motion</span>
+              <select id="set-motion">
+                <option value="full">Full</option>
+                <option value="reduced">Reduced</option>
+              </select>
+            </label>
+            <label class="setting">
+              <span>Sound</span>
+              <select id="set-sound">
+                <option value="on">On</option>
+                <option value="off">Off</option>
+              </select>
+            </label>
+          </div>
+          <p id="menu-best" class="best"></p>
+        </div>
+      </div>
+
+      <!-- Controls overlay -->
+      <div id="controls" class="overlay hidden">
+        <div class="panel">
+          <h2>CONTROLS</h2>
+          <table class="controls-table">
+            <tr><td>W A S D</td><td>Move</td></tr>
+            <tr><td>Mouse</td><td>Look</td></tr>
+            <tr><td>Shift</td><td>Sprint</td></tr>
+            <tr><td>Space</td><td>Jump (hold for higher)</td></tr>
+            <tr><td>Ctrl / C</td><td>Slide</td></tr>
+            <tr><td>E</td><td>Vault / mantle</td></tr>
+            <tr><td>R</td><td>Restart from checkpoint</td></tr>
+            <tr><td>Esc</td><td>Pause</td></tr>
+          </table>
+          <p class="tip">Keep your momentum: chain sprint &rarr; jump &rarr; slide &rarr; wall-run. Red marks the route.</p>
+          <button id="btn-controls-back" class="btn">BACK</button>
+        </div>
+      </div>
+
+      <!-- Pause menu -->
+      <div id="pause" class="overlay hidden">
+        <div class="panel">
+          <h2>PAUSED</h2>
+          <div class="menu-buttons">
+            <button id="btn-resume" class="btn btn-primary">RESUME</button>
+            <button id="btn-restart-cp" class="btn">RESTART CHECKPOINT</button>
+            <button id="btn-quit" class="btn">QUIT TO MENU</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Finish screen -->
+      <div id="finish" class="overlay hidden">
+        <div class="panel">
+          <h2 class="complete">LEVEL COMPLETE</h2>
+          <p id="finish-time" class="finish-time"></p>
+          <p id="finish-best" class="best"></p>
+          <div class="menu-buttons">
+            <button id="btn-again" class="btn btn-primary">RUN AGAIN</button>
+            <button id="btn-finish-menu" class="btn">MENU</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="click-to-play" class="hidden">CLICK TO TAKE CONTROL</div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
