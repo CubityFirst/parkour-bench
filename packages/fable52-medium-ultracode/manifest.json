@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "slug": "fable52-medium-ultracode",
+  "title": "Rooftop Flow",
+  "blurb": "Slide, vault and wall-run over ivory rooftops and sea-green glass to an emerald finish.",
+  "model": {
+    "family": "Fable 5.2",
+    "id": "claude-fable-5-2",
+    "provider": "claudeAgent",
+    "effort": "medium-ultracode"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-17T23:29:05.138Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "rooftop-flow.bestTime"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Fresh run (an earlier attempt from 2026-12-14 was stopped and set aside in runs/_stopped). Sprint test: stands at spawn, sprints at 9.5 m/s to the first low wall and stops with an 'E - Vault the low wall' prompt. Own look (ivory concrete, sea-green glass, emerald guides) instead of white and red. Packaged from PowerShell because of the G:/Scripts path-casing build issue."
+  },
+  "fixRounds": [],
+  "notes": ""
+}

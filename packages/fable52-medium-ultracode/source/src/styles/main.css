@@ -1,0 +1,1066 @@
+/* ROOFTOP FLOW - interface styles.
+   Colours mirror src/core/palette.ts (uiInk / uiPaper / uiGrey / uiAccent). */
+
+:root {
+  --ink: #14181c;
+  --paper: #f6f2ea;
+  --grey: #8a8f94;
+  --accent: #00c27a;
+  --accent-deep: #008a58;
+
+  --ink-soft: rgba(20, 24, 28, 0.62);
+  --rule: rgba(20, 24, 28, 0.16);
+  --rule-strong: rgba(20, 24, 28, 0.42);
+  --veil: rgba(246, 242, 234, 0.8);
+  --halo: 0 0 6px rgba(246, 242, 234, 0.9), 0 0 1px rgba(246, 242, 234, 0.9);
+
+  /* Condensed system faces first; every fallback still reads well tracked-out in caps. */
+  --font: 'Bahnschrift', 'DIN Alternate', 'Avenir Next Condensed', 'Roboto Condensed',
+    'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --t-fast: 140ms;
+  --t-med: 280ms;
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-stretch: 75%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+#app {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+#game {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  touch-action: none;
+}
+
+#ui {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ====================================================================== */
+/* HUD                                                                     */
+/* ====================================================================== */
+
+.hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--t-med) var(--ease),
+    visibility 0s linear var(--t-med);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+.hud.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity var(--t-med) var(--ease),
+    visibility 0s;
+}
+
+/* Crosshair: a dot with a faint ring. Dark core + paper edge stays readable on any surface. */
+.hud-crosshair {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+}
+
+.hud-crosshair-dot {
+  position: absolute;
+  left: -2px;
+  top: -2px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 0 0 1px rgba(246, 242, 234, 0.85);
+}
+
+.hud-crosshair-ring {
+  position: absolute;
+  left: -9px;
+  top: -9px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid rgba(20, 24, 28, 0.22);
+  box-shadow: 0 0 0 1px rgba(246, 242, 234, 0.18);
+}
+
+/* Timer + section pips, top centre */
+.hud-top {
+  position: absolute;
+  top: clamp(16px, 3.2vh, 34px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.hud-timer {
+  padding: 7px 18px 6px;
+  font-size: clamp(20px, 2.5vh, 28px);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  /* Balances the trailing tracking so the digits sit optically centred. */
+  text-indent: 0.14em;
+  line-height: 1;
+  color: var(--ink);
+  background: rgba(246, 242, 234, 0.6);
+  border-bottom: 1px solid var(--rule-strong);
+}
+
+.hud-pips {
+  display: flex;
+  gap: 6px;
+}
+
+.hud-pip {
+  width: 22px;
+  height: 3px;
+  background: rgba(20, 24, 28, 0.2);
+  box-shadow: 0 0 0 1px rgba(246, 242, 234, 0.35);
+  transition: background-color var(--t-med) var(--ease);
+}
+
+.hud-pip.is-done {
+  background: var(--accent);
+}
+
+.hud-pip.is-current {
+  background: var(--ink);
+}
+
+/* Checkpoint toast */
+.hud-toast {
+  position: absolute;
+  top: clamp(96px, 15vh, 150px);
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 12px 26px 11px;
+  background: rgba(246, 242, 234, 0.86);
+  border-left: 3px solid var(--accent);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, -8px);
+  transition:
+    opacity var(--t-med) var(--ease),
+    transform var(--t-med) var(--ease);
+}
+
+.hud-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.hud-toast-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  color: var(--accent-deep);
+}
+
+.hud-toast-name {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--ink);
+}
+
+.hud-toast-time {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  color: var(--ink-soft);
+}
+
+/* Move tag, just under the crosshair */
+.hud-state {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 34px);
+  transform: translateX(-50%);
+  padding: 4px 9px 3px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-indent: 0.3em;
+  white-space: nowrap;
+  color: var(--ink);
+  /* Same paper chip as the timer and hints: stays readable over glass, sky and emerald. */
+  background: rgba(246, 242, 234, 0.72);
+  border-left: 2px solid var(--accent);
+  opacity: 0;
+  transition: opacity var(--t-fast) linear;
+}
+
+.hud-state.is-visible {
+  opacity: 1;
+}
+
+/* Contextual hint */
+.hud-hint {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(56px, 12vh, 120px);
+  max-width: min(86vw, 640px);
+  padding: 10px 22px 9px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  line-height: 1.7;
+  color: var(--ink);
+  background: rgba(246, 242, 234, 0.78);
+  border-top: 1px solid var(--rule-strong);
+  opacity: 0;
+  transform: translate(-50%, 6px);
+  transition:
+    opacity var(--t-med) var(--ease),
+    transform var(--t-med) var(--ease);
+}
+
+.hud-hint.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.hud-hint kbd {
+  display: inline-block;
+  margin: 0 0.3em;
+  padding: 1px 7px 0;
+  font: inherit;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--paper);
+  background: var(--ink);
+}
+
+/* Speed readout, bottom left */
+.hud-speed {
+  position: absolute;
+  left: clamp(18px, 3vw, 40px);
+  bottom: clamp(18px, 3.4vh, 38px);
+  width: 132px;
+  opacity: 0.85;
+}
+
+.hud-speed-readout {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  margin-bottom: 6px;
+  color: var(--ink);
+  text-shadow: var(--halo);
+}
+
+.hud-speed-value {
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+
+.hud-speed-unit {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  color: var(--ink-soft);
+}
+
+.hud-speed-track {
+  height: 2px;
+  background: rgba(20, 24, 28, 0.2);
+  box-shadow: 0 0 0 1px rgba(246, 242, 234, 0.3);
+  overflow: hidden;
+}
+
+.hud-speed-fill {
+  width: 100%;
+  height: 100%;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition:
+    transform 90ms linear,
+    background-color var(--t-med) linear;
+  will-change: transform;
+}
+
+.hud-speed.is-fast .hud-speed-fill {
+  background: var(--accent);
+}
+
+/* Respawn flash */
+.hud-flash {
+  position: absolute;
+  inset: 0;
+  background: var(--paper);
+  opacity: 0;
+}
+
+.hud-flash.is-active {
+  animation: hud-flash 620ms var(--ease) both;
+}
+
+@keyframes hud-flash {
+  0% {
+    opacity: 0.92;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ====================================================================== */
+/* Menus                                                                   */
+/* ====================================================================== */
+
+.menu {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  /* A light paper veil: the scene stays visible, brighter toward the reading column. */
+  background:
+    linear-gradient(
+      90deg,
+      rgba(246, 242, 234, 0.94) 0%,
+      rgba(246, 242, 234, 0.86) 34%,
+      rgba(246, 242, 234, 0.5) 100%
+    );
+  backdrop-filter: blur(5px) saturate(0.9);
+  -webkit-backdrop-filter: blur(5px) saturate(0.9);
+  transition:
+    opacity var(--t-med) var(--ease),
+    visibility 0s linear var(--t-med);
+}
+
+/*
+ * Behind the main menu the scene is redrawn every frame, and a full-screen backdrop blur
+ * would have to be redone every frame too. Only the frozen pause / finish frames are blurred.
+ */
+.menu.is-live {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.menu.is-open {
+  pointer-events: auto;
+  opacity: 1;
+  visibility: visible;
+  cursor: default;
+  transition:
+    opacity var(--t-med) var(--ease),
+    visibility 0s;
+}
+
+.menu-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  overflow-y: auto;
+  padding: clamp(20px, 5vh, 64px) clamp(22px, 8vw, 132px);
+  animation: menu-rise var(--t-med) var(--ease) both;
+}
+
+@keyframes menu-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.menu-column {
+  width: min(100%, 440px);
+  /* Auto margins keep the column centred yet scrollable when the window is short. */
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 3.6vh, 38px);
+}
+
+/* Headings */
+.menu-header {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.menu-eyebrow {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  color: var(--grey);
+}
+
+.menu-eyebrow::before {
+  content: '';
+  width: 28px;
+  height: 2px;
+  background: var(--accent);
+}
+
+.menu-title {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-size: clamp(50px, 9.5vh, 96px);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.menu-title-line--accent {
+  color: var(--accent);
+}
+
+.menu-heading {
+  margin: 0;
+  font-size: clamp(34px, 6vh, 58px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.menu-tagline,
+.menu-note {
+  margin: 0;
+  max-width: 36ch;
+  font-size: 15px;
+  font-stretch: 90%;
+  line-height: 1.6;
+  letter-spacing: 0.03em;
+  color: var(--ink-soft);
+}
+
+.menu-note {
+  max-width: 46ch;
+  font-size: 13px;
+}
+
+/* Buttons: a ruled list, not a stack of boxes */
+.menu-actions {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--rule);
+}
+
+.menu-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  margin: 0;
+  padding: 15px 14px 14px 0;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    padding-left var(--t-fast) var(--ease),
+    color var(--t-fast) linear,
+    background-color var(--t-fast) linear;
+}
+
+/* Accent tick that slides in on hover / focus. */
+.menu-button::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 3px;
+  height: 0;
+  background: var(--accent);
+  transform: translateY(-50%);
+  transition: height var(--t-fast) var(--ease);
+}
+
+.menu-button:hover,
+.menu-button:focus-visible {
+  padding-left: 16px;
+  background: rgba(20, 24, 28, 0.035);
+}
+
+.menu-button:hover::before,
+.menu-button:focus-visible::before {
+  height: 56%;
+}
+
+.menu-button:active {
+  color: var(--accent-deep);
+}
+
+.menu-button--primary {
+  padding: 18px 18px 17px;
+  margin-bottom: -1px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 15px;
+  border-bottom-color: var(--ink);
+}
+
+.menu-button--primary::before {
+  display: none;
+}
+
+.menu-button--primary:hover,
+.menu-button--primary:focus-visible {
+  padding-left: 24px;
+  background: var(--accent-deep);
+  border-bottom-color: var(--accent-deep);
+  color: #fff;
+}
+
+.menu-button--primary:active {
+  color: #fff;
+  background: var(--ink);
+}
+
+.menu-button-arrow {
+  width: 22px;
+  height: 2px;
+  background: var(--accent);
+  position: relative;
+  flex: none;
+}
+
+.menu-button-arrow::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: -3px;
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid var(--accent);
+  border-right: 2px solid var(--accent);
+  transform: rotate(45deg);
+  transform-origin: center;
+}
+
+.menu-button--primary:hover .menu-button-arrow,
+.menu-button--primary:focus-visible .menu-button-arrow,
+.menu-button--primary:hover .menu-button-arrow::after,
+.menu-button--primary:focus-visible .menu-button-arrow::after {
+  background-color: #fff;
+  border-color: #fff;
+}
+
+.menu-button--primary:hover .menu-button-arrow::after,
+.menu-button--primary:focus-visible .menu-button-arrow::after {
+  background-color: transparent;
+}
+
+.menu :focus {
+  outline: none;
+}
+
+.menu :focus-visible {
+  outline: 2px solid var(--accent-deep);
+  outline-offset: 3px;
+}
+
+/* Settings */
+.menu-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.menu-settings-title,
+.menu-result-label,
+.menu-best-label {
+  margin: 0;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--grey);
+}
+
+.menu-setting {
+  display: grid;
+  grid-template-columns: minmax(0, 11em) minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  min-height: 28px;
+}
+
+.menu-setting-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.menu-slider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.menu-slider-value {
+  flex: none;
+  width: 4.2em;
+  text-align: right;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-soft);
+}
+
+.menu-range {
+  --fill: 50%;
+  flex: 1;
+  min-width: 0;
+  height: 24px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.menu-range::-webkit-slider-runnable-track {
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--ink) 0,
+    var(--ink) var(--fill),
+    var(--rule-strong) var(--fill),
+    var(--rule-strong) 100%
+  );
+}
+
+.menu-range::-moz-range-track {
+  height: 2px;
+  background: var(--rule-strong);
+}
+
+.menu-range::-moz-range-progress {
+  height: 2px;
+  background: var(--ink);
+}
+
+.menu-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 8px;
+  height: 18px;
+  margin-top: -8px;
+  border: 0;
+  border-radius: 0;
+  background: var(--ink);
+  transition: background-color var(--t-fast) linear;
+}
+
+.menu-range::-moz-range-thumb {
+  width: 8px;
+  height: 18px;
+  border: 0;
+  border-radius: 0;
+  background: var(--ink);
+  transition: background-color var(--t-fast) linear;
+}
+
+.menu-range:hover::-webkit-slider-thumb,
+.menu-range:focus-visible::-webkit-slider-thumb {
+  background: var(--accent-deep);
+}
+
+.menu-range:hover::-moz-range-thumb,
+.menu-range:focus-visible::-moz-range-thumb {
+  background: var(--accent-deep);
+}
+
+/* Segmented Full / Reduced control */
+.menu-segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--rule-strong);
+}
+
+.menu-segment {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+.menu-segment + .menu-segment {
+  border-left: 1px solid var(--rule-strong);
+}
+
+.menu-segment input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.menu-segment-text {
+  display: block;
+  padding: 7px 8px 6px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-indent: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  transition:
+    background-color var(--t-fast) linear,
+    color var(--t-fast) linear;
+}
+
+.menu-segment:hover .menu-segment-text {
+  color: var(--ink);
+  background: rgba(20, 24, 28, 0.05);
+}
+
+.menu-segment input:checked + .menu-segment-text {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.menu-segment input:focus-visible + .menu-segment-text {
+  outline: 2px solid var(--accent-deep);
+  outline-offset: 3px;
+}
+
+/* Best time line on the main menu */
+.menu-best {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+}
+
+.menu-best-value {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+/* Finish screen results */
+.menu-results {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--rule);
+}
+
+.menu-result {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 16px 0 14px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.menu-result-value {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.menu-result-number {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.menu-result--time .menu-result-number {
+  font-size: clamp(38px, 6.4vh, 58px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.menu-flag {
+  order: -1;
+  padding: 5px 9px 4px;
+  background: var(--accent);
+  color: var(--ink);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-indent: 0.1em;
+  white-space: nowrap;
+  animation: menu-flag 520ms var(--ease) 180ms both;
+}
+
+@keyframes menu-flag {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.menu-screen.is-new-best .menu-result--time .menu-result-number {
+  color: var(--accent-deep);
+}
+
+/* Controls table */
+.menu-controls {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 1px solid var(--rule);
+}
+
+.menu-controls th {
+  padding: 10px 0 9px;
+  text-align: left;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--grey);
+  border-bottom: 1px solid var(--rule);
+}
+
+.menu-controls td {
+  padding: 9px 0 8px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: middle;
+}
+
+.menu-controls-keys {
+  width: 46%;
+  white-space: nowrap;
+}
+
+.menu-controls kbd {
+  display: inline-block;
+  min-width: 2.2em;
+  padding: 4px 9px 3px;
+  border: 1px solid var(--rule-strong);
+  background: rgba(246, 242, 234, 0.7);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.menu-controls-or {
+  margin: 0 8px;
+  color: var(--grey);
+  font-size: 11px;
+}
+
+.menu-controls-action {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* ====================================================================== */
+/* Small viewports                                                         */
+/* ====================================================================== */
+
+@media (max-height: 720px) {
+  .menu-column {
+    gap: 16px;
+  }
+  .menu-header {
+    gap: 9px;
+  }
+  .menu-button {
+    padding-top: 11px;
+    padding-bottom: 10px;
+  }
+  .menu-button--primary {
+    padding-top: 14px;
+    padding-bottom: 13px;
+  }
+  .menu-settings {
+    gap: 8px;
+  }
+  .menu-controls td {
+    padding: 6px 0 5px;
+  }
+}
+
+@media (max-width: 560px) {
+  .menu {
+    background: var(--veil);
+  }
+  .menu-setting {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .hud-speed {
+    width: 96px;
+  }
+}
+
+/* ====================================================================== */
+/* Reduced motion: the OS preference, or the in-game "Reduced" setting     */
+/* ====================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t-fast: 1ms;
+    --t-med: 1ms;
+  }
+  .menu-screen,
+  .menu-flag {
+    animation: none;
+  }
+  .hud-toast,
+  .hud-toast.is-visible {
+    transform: translate(-50%, 0);
+  }
+  .hud-hint,
+  .hud-hint.is-visible {
+    transform: translate(-50%, 0);
+  }
+  .menu-button:hover,
+  .menu-button:focus-visible {
+    padding-left: 0;
+  }
+  .menu-button--primary:hover,
+  .menu-button--primary:focus-visible {
+    padding-left: 18px;
+  }
+  .hud-speed-fill {
+    transition: none;
+  }
+  /* The respawn cue stays, as a short gentle fade rather than a bright flash. */
+  .hud-flash.is-active {
+    animation: hud-flash-soft 260ms linear both;
+  }
+}
+
+:root[data-motion='reduced'] {
+  --t-fast: 1ms;
+  --t-med: 1ms;
+}
+
+:root[data-motion='reduced'] .menu-screen,
+:root[data-motion='reduced'] .menu-flag {
+  animation: none;
+}
+
+:root[data-motion='reduced'] .hud-toast,
+:root[data-motion='reduced'] .hud-hint {
+  transform: translate(-50%, 0);
+}
+
+:root[data-motion='reduced'] .menu-button:hover,
+:root[data-motion='reduced'] .menu-button:focus-visible {
+  padding-left: 0;
+}
+
+:root[data-motion='reduced'] .menu-button--primary:hover,
+:root[data-motion='reduced'] .menu-button--primary:focus-visible {
+  padding-left: 18px;
+}
+
+:root[data-motion='reduced'] .hud-flash.is-active {
+  animation: hud-flash-soft 260ms linear both;
+}
+
+@keyframes hud-flash-soft {
+  0% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+  }
+}
