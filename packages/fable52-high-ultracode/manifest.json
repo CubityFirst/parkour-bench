@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "slug": "fable52-high-ultracode",
+  "title": "Rooftop Flow",
+  "blurb": "Sprint, slide and wall-run across white rooftops, following red planks to the finish.",
+  "model": {
+    "family": "Fable 5.2",
+    "id": "claude-fable-5-2",
+    "provider": "claudeAgent",
+    "effort": "high-ultracode"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-19T02:16:48.874Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Sprint test: stands at spawn, sprints at 8.6 m/s past the first low barrier and stops at the red vault barrier with E Vault / Space Jump prompts. Keeps the brief's white rooftops and red guides. The run was cut off twice (a T3 server restart, then a user pause) and resumed each time; those were resumes, not fix rounds. Packaged from PowerShell because of the G:/Scripts path-casing build issue."
+  },
+  "fixRounds": [],
+  "notes": ""
+}

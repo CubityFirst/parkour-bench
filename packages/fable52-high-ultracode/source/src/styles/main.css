@@ -1,0 +1,1246 @@
+/* ==========================================================================
+   ROOFTOP FLOW - interface styles
+   --------------------------------------------------------------------------
+   White, ink and gray with one red accent. Type-led: a condensed heavy face
+   for titles and numbers, generous letter-spacing on small labels, and one
+   recurring shape - the forward-leaning slant - on plates, bars and marks.
+
+   Everything is sized in rem and the root font size follows the viewport, so
+   the whole interface is one 80 x 45 rem design that scales from 1024x576 to
+   2560x1440 without reflowing.
+   ========================================================================== */
+
+:root {
+  --ink: #14171c;
+  --ink-soft: #2a2f36;
+  --gray: #5f6771; /* secondary text (readable on white) */
+  --gray-light: #8d959e;
+  --line: rgba(20, 23, 28, 0.13);
+  --paper: #ffffff;
+  --red: #e5231b;
+  --red-deep: #c2160f;
+
+  --font: 'Bahnschrift', 'DIN Alternate', 'Helvetica Neue', 'Segoe UI', Arial, sans-serif;
+  --slant: -12deg;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* 16px at 1280x720; limited by whichever of width / height is tighter. */
+  font-size: clamp(11px, min(2.2222vh, 1.25vw), 34px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  /* Sky colours, visible only until the 3D scene draws its first frame. */
+  background: linear-gradient(180deg, #2f7fe0 0%, #8fc0ee 55%, #cfe6f7 100%);
+  color: var(--ink);
+  font-family: var(--font);
+  font-weight: 400;
+  line-height: 1.2;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+#game {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+
+/* --------------------------------------------------------------------------
+   Key caps (HUD hints, controls table, key legend)
+   -------------------------------------------------------------------------- */
+
+.key {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.9em;
+  height: 1.9em;
+  padding: 0.08em 0.55em 0;
+  border-radius: 0.24em;
+  background: var(--ink);
+  box-shadow: 0 0.16em 0 rgba(20, 23, 28, 0.28);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.76em;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+/* ==========================================================================
+   HUD
+   ========================================================================== */
+
+.hud {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hud * {
+  pointer-events: none;
+}
+
+.hud__layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.2s ease,
+    visibility 0s linear 0.2s;
+}
+
+.hud__layer.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.3s ease;
+}
+
+/* Slanted white plate shared by the HUD read-outs. Drawn on a pseudo element
+   so the text itself stays upright. */
+.hud__timer,
+.hud__toast-tag,
+.hud__toast-body,
+.hud__hint,
+.hud__prompt,
+.hud__corner {
+  position: relative;
+  isolation: isolate;
+}
+
+.hud__timer::before,
+.hud__toast-tag::before,
+.hud__toast-body::before,
+.hud__hint::before,
+.hud__prompt::before,
+.hud__corner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0.3rem 1.2rem rgba(18, 42, 78, 0.16);
+  transform: skewX(var(--slant));
+}
+
+/* --- Crosshair: a white dot with a thin dark ring, readable on white roofs and blue sky --- */
+
+.hud__crosshair {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0.36rem;
+  height: 0.36rem;
+  margin: -0.18rem 0 0 -0.18rem;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 0.1rem rgba(20, 23, 28, 0.6),
+    0 0 0.5rem rgba(20, 23, 28, 0.22);
+}
+
+/* --- Run timer --- */
+
+.hud__timer {
+  position: absolute;
+  top: 1.5rem;
+  left: 50%;
+  min-width: 9.4rem;
+  padding: 0.5rem 1.6rem 0.36rem;
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+.hud__timer::before {
+  /* red base line under the plate */
+  border-bottom: 0.17rem solid var(--red);
+}
+
+.hud__timer-value {
+  display: block;
+  font-size: 1.9rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+/* --- Checkpoint toast --- */
+
+.hud__toast {
+  position: absolute;
+  top: 5.1rem;
+  left: 50%;
+  display: flex;
+  align-items: stretch;
+  gap: 0.22rem;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, -0.7rem);
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease;
+}
+
+.hud__toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  transition:
+    opacity 0.22s ease,
+    transform 0.4s var(--ease-out);
+}
+
+.hud__toast-tag {
+  display: flex;
+  align-items: center;
+  padding: 0.56rem 1.1rem 0.46rem;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-indent: 0.1em;
+  text-transform: uppercase;
+}
+
+.hud__toast-tag::before {
+  background: var(--red);
+}
+
+.hud__toast-body {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.56rem 1.2rem 0.46rem;
+}
+
+.hud__toast-label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.hud__toast-time {
+  color: var(--gray);
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+/* --- Contextual hint (lower centre) and action prompt (under the crosshair) ---
+   Both are absolutely positioned and fade in place, so nothing ever jumps. */
+
+.hud__hint,
+.hud__prompt {
+  position: absolute;
+  left: 50%;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(-50%, 0.35rem);
+  transition:
+    opacity 0.17s ease,
+    transform 0.17s ease;
+}
+
+.hud__hint.is-visible,
+.hud__prompt.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.hud__hint {
+  bottom: 6.2rem;
+  padding: 0.62rem 1.5rem 0.56rem;
+  font-size: 1.02rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.hud__prompt {
+  top: calc(50% + 2rem);
+  padding: 0.42rem 1rem 0.38rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.hud__prompt::before {
+  background: rgba(255, 255, 255, 0.84);
+}
+
+.hud__hint .key,
+.hud__prompt .key {
+  margin: -0.2em 0.5em 0 0.5em;
+}
+
+.hud__hint .key:first-child,
+.hud__prompt .key:first-child {
+  margin-left: 0;
+}
+
+/* --- Corner cluster: section pips + speed. Small and quiet. --- */
+
+.hud__corner {
+  position: absolute;
+  left: 2rem;
+  bottom: 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem 0.55rem;
+}
+
+.hud__corner::before {
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: none;
+}
+
+.hud__pips {
+  display: flex;
+  gap: 0.26rem;
+}
+
+.hud__pips:empty {
+  display: none;
+}
+
+.hud__pip {
+  width: 1rem;
+  height: 0.26rem;
+  background: rgba(20, 23, 28, 0.2);
+  transform: skewX(-24deg);
+  transition: background-color 0.3s ease;
+}
+
+.hud__pip.is-reached {
+  background: var(--ink);
+}
+
+.hud__pip.is-current {
+  background: var(--red);
+}
+
+.hud__speed {
+  display: flex;
+  align-items: baseline;
+  gap: 0.32rem;
+}
+
+.hud__speed-value {
+  min-width: 2.1rem;
+  font-size: 1.08rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-align: right;
+}
+
+.hud__speed-unit {
+  color: var(--gray);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.hud__speed-bar {
+  position: relative;
+  align-self: center;
+  width: 5.4rem;
+  height: 0.2rem;
+  margin-left: 0.4rem;
+  overflow: hidden;
+  background: rgba(20, 23, 28, 0.18);
+}
+
+.hud__speed-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: background-color 0.2s ease;
+}
+
+.hud__speed-bar.is-fast .hud__speed-fill {
+  background: var(--red);
+}
+
+/* --- Full-screen flash (animated from HUD.flash with the Web Animations API) --- */
+
+.hud__flash {
+  position: absolute;
+  inset: 0;
+  background: #ffffff;
+  opacity: 0;
+}
+
+.hud__flash--dark {
+  background: #0d1014;
+}
+
+/* ==========================================================================
+   Menus
+   ========================================================================== */
+
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+  color: var(--ink);
+  cursor: default;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.14s ease,
+    visibility 0s linear 0.14s;
+}
+
+.menu.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.24s ease;
+}
+
+/* --- Backdrop: the world stays visible; a slanted white sheet carries the text --- */
+
+.menu__scrim {
+  position: absolute;
+  inset: 0;
+  /* a light veil over the whole scene; stronger when the run is paused / over */
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.08) 78%);
+}
+
+.menu[data-screen='pause'] .menu__scrim,
+.menu[data-screen='finish'] .menu__scrim {
+  background: linear-gradient(90deg, rgba(244, 246, 248, 0.62) 0%, rgba(244, 246, 248, 0.34) 100%);
+}
+
+.menu__sheet,
+.menu__edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  transform: skewX(var(--slant));
+  transform-origin: 0 100%;
+}
+
+.menu__sheet {
+  /* starts far off-screen so the skew never uncovers the top-left corner */
+  left: -40rem;
+  width: 78rem;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.97) 60%, rgba(255, 255, 255, 0.93) 100%);
+  box-shadow: 0 0 4rem rgba(18, 42, 78, 0.2);
+}
+
+.menu__edge {
+  left: 38rem;
+  width: 0.34rem;
+  background: var(--red);
+}
+
+.menu.is-open .menu__sheet,
+.menu.is-open .menu__edge {
+  animation: sheet-in 0.45s var(--ease-out) both;
+}
+
+@keyframes sheet-in {
+  from {
+    translate: -3rem 0;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+/* --- Content column --- */
+
+.menu__column {
+  position: absolute;
+  left: 6rem;
+  top: 0;
+  bottom: 1.5rem;
+  width: 30rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.screen {
+  outline: none;
+  animation: screen-in 0.3s var(--ease-out) both;
+}
+
+@keyframes screen-in {
+  from {
+    opacity: 0;
+    translate: -0.9rem 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* --- Wordmark --- */
+
+.wordmark {
+  margin: 0;
+  font-size: 6.6rem;
+  font-weight: 700;
+  font-stretch: 75%;
+  letter-spacing: -0.005em;
+  line-height: 0.84;
+  text-transform: uppercase;
+}
+
+.wordmark__top {
+  display: block;
+}
+
+.wordmark__bottom {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  margin-top: 0.5rem;
+}
+
+.wordmark__flow {
+  font-weight: 300;
+  letter-spacing: 0.035em;
+}
+
+/* speed streaks: three red slanted bars that thin out behind the word */
+.wordmark__streaks {
+  display: flex;
+  gap: 0.5rem;
+  height: 0.69em;
+  margin-top: -0.06em;
+  transform: skewX(var(--slant));
+}
+
+.wordmark__streaks i {
+  display: block;
+  height: 100%;
+  background: var(--red);
+}
+
+.wordmark__streaks i:nth-child(1) {
+  width: 4.1rem;
+}
+
+.wordmark__streaks i:nth-child(2) {
+  width: 1.2rem;
+}
+
+.wordmark__streaks i:nth-child(3) {
+  width: 0.42rem;
+}
+
+.tagline {
+  margin: 1.5rem 0 2.3rem;
+  color: var(--gray);
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+}
+
+/* --- Screen titles --- */
+
+.screen__title,
+.finish__heading {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin: 0 0 1.5rem;
+  font-size: 2.5rem;
+  font-weight: 700;
+  font-stretch: 75%;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.screen__title::before,
+.finish__heading::before {
+  content: '';
+  flex: none;
+  width: 0.26em;
+  height: 0.74em;
+  margin-top: -0.06em;
+  background: var(--red);
+  transform: skewX(var(--slant));
+}
+
+.screen__title--large {
+  margin-bottom: 2rem;
+  font-size: 4.8rem;
+}
+
+/* --- Buttons --- */
+
+.btn-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 21rem;
+}
+
+.btn-list--row {
+  flex-direction: row;
+  align-items: center;
+  gap: 1.4rem;
+  width: auto;
+}
+
+.btn {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 3.3rem;
+  margin: 0;
+  padding: 0.1rem 1.7rem 0 1.4rem;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  transition: color 0.14s ease;
+}
+
+/* The plate is a pseudo element so its slanted cut does not clip the focus ring. */
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(20, 23, 28, 0.065);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.7rem) 100%, 0 100%);
+  transition: background-color 0.14s ease;
+}
+
+/* red tick that grows on the left edge of the selected button */
+.btn::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0.3rem;
+  background: var(--red);
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+  transition: transform 0.18s var(--ease-out);
+}
+
+.btn__label {
+  transition: transform 0.18s var(--ease-out);
+}
+
+.btn__arrow {
+  width: 0.52rem;
+  height: 0.52rem;
+  margin-bottom: 0.1rem;
+  border-top: 0.14rem solid currentColor;
+  border-right: 0.14rem solid currentColor;
+  opacity: 0;
+  transform: translateX(-0.6rem) rotate(45deg);
+  transition:
+    opacity 0.14s ease,
+    transform 0.18s var(--ease-out);
+}
+
+/* "Selected" look. Hovering a button focuses it (Menu.ts), so focus is the one
+   source of truth and exactly one button is ever highlighted. The :hover rule
+   only covers an unfocused browser window, and only while the pointer is
+   really moving (a cursor resting where a screen opens selects nothing). */
+.btn:focus,
+.menu.is-pointer-live .btn:hover {
+  color: #ffffff;
+}
+
+.btn:focus::before,
+.menu.is-pointer-live .btn:hover::before {
+  background: var(--ink);
+}
+
+.btn:focus::after,
+.menu.is-pointer-live .btn:hover::after {
+  transform: scaleY(1);
+}
+
+.btn:focus .btn__label,
+.menu.is-pointer-live .btn:hover .btn__label {
+  transform: translateX(0.4rem);
+}
+
+.btn:focus .btn__arrow,
+.menu.is-pointer-live .btn:hover .btn__arrow {
+  opacity: 1;
+  transform: translateX(0) rotate(45deg);
+}
+
+.btn:focus-visible {
+  outline: 0.13rem solid var(--ink);
+  outline-offset: 0.2rem;
+}
+
+.btn:active::before {
+  background: #000000;
+}
+
+.btn:active .btn__label {
+  transform: translateX(0.55rem);
+}
+
+/* Primary: solid red, stays red when selected. */
+.btn--primary {
+  color: #ffffff;
+}
+
+.btn--primary::before {
+  background: var(--red);
+}
+
+.btn--primary::after {
+  background: var(--ink);
+}
+
+.btn--primary:focus::before,
+.menu.is-pointer-live .btn--primary:hover::before {
+  background: var(--red-deep);
+}
+
+.btn--primary:active::before {
+  background: #a5120c;
+}
+
+.btn--back {
+  width: 11rem;
+}
+
+/* Quiet text-only button (Reset to defaults). */
+.btn--text {
+  width: auto;
+  height: 2.4rem;
+  padding: 0.1rem 0.3rem 0;
+  color: var(--gray);
+  font-size: 0.76rem;
+  letter-spacing: 0.18em;
+}
+
+.btn--text::before,
+.btn--text::after,
+.btn--text .btn__arrow {
+  display: none;
+}
+
+.btn--text:focus,
+.menu.is-pointer-live .btn--text:hover {
+  color: var(--red);
+}
+
+.btn--text:focus .btn__label,
+.menu.is-pointer-live .btn--text:hover .btn__label,
+.btn--text:active .btn__label {
+  transform: none;
+}
+
+/* --- Main menu: best time --- */
+
+.best {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin-top: 1.9rem;
+}
+
+.best__label,
+.stat__label,
+.setting__label {
+  color: var(--gray);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.best__value {
+  font-size: 1.55rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+}
+
+/* --- Finish screen --- */
+
+.finish__heading {
+  margin-bottom: 0.9rem;
+  color: var(--red);
+  font-size: 1.5rem;
+  letter-spacing: 0.2em;
+}
+
+.finish__time-row {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+}
+
+.finish__time {
+  font-size: 7.4rem;
+  font-weight: 700;
+  font-stretch: 75%;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  line-height: 0.95;
+}
+
+.badge {
+  position: relative;
+  isolation: isolate;
+  flex: none;
+  padding: 0.5rem 0.95rem 0.4rem;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-indent: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  animation: badge-in 0.5s var(--ease-out) 0.25s both;
+}
+
+.badge::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--red);
+  transform: skewX(var(--slant));
+}
+
+@keyframes badge-in {
+  from {
+    opacity: 0;
+    translate: -1rem 0;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.finish__stats {
+  width: 24rem;
+  margin: 1.5rem 0 2.2rem;
+  border-top: 1px solid var(--line);
+}
+
+.stat {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0.72rem 0 0.6rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.stat__value {
+  font-size: 1.4rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+  white-space: pre;
+}
+
+.stat__group {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.stat__value--muted {
+  color: var(--gray-light);
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+.stat__value--muted:empty {
+  display: none;
+}
+
+.stat__value--gain {
+  color: var(--red);
+}
+
+/* --- Controls screen --- */
+
+.controls {
+  display: grid;
+  grid-template-columns: 10.5rem 1fr;
+  width: 28rem;
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+
+.controls__keys,
+.controls__action {
+  display: flex;
+  align-items: center;
+  min-height: 2.3rem;
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.controls__keys {
+  gap: 0.28rem;
+  font-size: 0.95rem;
+}
+
+.controls__separator {
+  margin: 0 0.15rem;
+  color: var(--gray-light);
+}
+
+.controls__action {
+  padding-top: 0.1rem;
+  font-size: 0.98rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+.techniques {
+  display: grid;
+  gap: 0.7rem;
+  width: 28rem;
+  margin: 1.2rem 0 1.6rem;
+}
+
+.technique {
+  display: grid;
+  grid-template-columns: 6.6rem 1fr;
+  align-items: baseline;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+  letter-spacing: 0.015em;
+  line-height: 1.4;
+}
+
+.technique__name {
+  color: var(--red);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* --- Settings screen --- */
+
+.settings {
+  width: 28rem;
+  margin-bottom: 1.7rem;
+  border-top: 1px solid var(--line);
+}
+
+.setting {
+  display: block;
+  padding: 0.95rem 0 0.9rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.setting__label {
+  color: var(--ink);
+}
+
+.setting__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 0.35rem;
+}
+
+.setting__value {
+  font-size: 1.08rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.03em;
+}
+
+.setting--toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.setting__text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+
+.setting__description {
+  color: var(--gray);
+  font-size: 0.82rem;
+  letter-spacing: 0.015em;
+  line-height: 1.35;
+}
+
+/* Slider: thin track, ink fill up to the thumb, slanted red thumb. */
+.slider {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 1.7rem;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+  --fill: 50%;
+}
+
+.slider::-webkit-slider-runnable-track {
+  height: 0.24rem;
+  background: linear-gradient(90deg, var(--ink) var(--fill), rgba(20, 23, 28, 0.16) var(--fill));
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 0.62rem;
+  height: 1.3rem;
+  margin-top: -0.53rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--red);
+  transform: skewX(var(--slant));
+  transition:
+    background-color 0.14s ease,
+    transform 0.14s var(--ease-out);
+}
+
+.slider::-moz-range-track {
+  height: 0.24rem;
+  background: rgba(20, 23, 28, 0.16);
+}
+
+.slider::-moz-range-progress {
+  height: 0.24rem;
+  background: var(--ink);
+}
+
+.slider::-moz-range-thumb {
+  width: 0.62rem;
+  height: 1.3rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--red);
+  transform: skewX(var(--slant));
+}
+
+.slider:hover::-webkit-slider-thumb,
+.slider:focus-visible::-webkit-slider-thumb {
+  background: var(--red-deep);
+  transform: skewX(var(--slant)) scaleY(1.15);
+}
+
+.slider:hover::-moz-range-thumb,
+.slider:focus-visible::-moz-range-thumb {
+  background: var(--red-deep);
+}
+
+.slider:focus-visible {
+  outline: 0.13rem solid var(--ink);
+  outline-offset: 0.25rem;
+}
+
+/* Segmented two-way switch. */
+.segmented {
+  display: flex;
+  flex: none;
+  padding: 0.2rem;
+  background: rgba(20, 23, 28, 0.07);
+}
+
+.segmented__option {
+  min-width: 5.6rem;
+  margin: 0;
+  padding: 0.56rem 0.9rem 0.46rem;
+  border: 0;
+  background: transparent;
+  color: var(--gray);
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-indent: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  outline: none;
+  transition:
+    background-color 0.14s ease,
+    color 0.14s ease;
+}
+
+.segmented__option:hover {
+  color: var(--ink);
+}
+
+.segmented__option.is-selected {
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.segmented__option:focus-visible {
+  outline: 0.13rem solid var(--red);
+  outline-offset: 0.12rem;
+}
+
+/* --- Notice line (space is always reserved, so showing it never shifts the layout) --- */
+
+.menu__notice {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 1.3rem;
+  margin: 1.3rem 0 0;
+  font-size: 0.88rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.menu__notice::before {
+  content: '';
+  flex: none;
+  width: 0.26rem;
+  height: 0.9rem;
+  background: var(--red);
+  transform: skewX(var(--slant));
+}
+
+.menu__notice.is-visible {
+  opacity: 1;
+}
+
+/* --- Key legend (bottom left) --- */
+
+.menu__legend {
+  position: absolute;
+  left: 6rem;
+  bottom: 2rem;
+  display: flex;
+  gap: 1.7rem;
+  color: var(--gray);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.legend__label {
+  margin-left: 0.3rem;
+  padding-top: 0.1em;
+}
+
+.legend--sub {
+  display: none;
+}
+
+.menu:not([data-view='root']) .legend--sub {
+  display: flex;
+}
+
+.key--small {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgba(20, 23, 28, 0.4);
+  color: var(--ink);
+  font-size: 0.92em;
+  letter-spacing: 0.06em;
+}
+
+/* ==========================================================================
+   Reduced motion: keep the fades, drop the movement.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .menu *,
+  .menu *::before,
+  .menu *::after,
+  .hud *,
+  .hud *::before,
+  .hud *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .hud__layer,
+  .hud__toast,
+  .hud__hint,
+  .hud__prompt,
+  .menu,
+  .menu__notice {
+    transition-duration: 0.15s !important;
+  }
+
+  .hud__toast,
+  .hud__toast.is-visible,
+  .hud__hint,
+  .hud__hint.is-visible,
+  .hud__prompt,
+  .hud__prompt.is-visible {
+    transform: translate(-50%, 0);
+  }
+}
