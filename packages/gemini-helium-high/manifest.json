@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "gemini-helium-high",
+  "title": "Rooftop Flow",
+  "blurb": "Sprint, slide, wall-run and zipline over white rooftops and blue glass to a finish portal.",
+  "model": {
+    "family": "Gemini Helium",
+    "id": "gemini-helium",
+    "provider": "antigravity",
+    "effort": "high"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-19T10:53:04.626Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "rooftop-flow-best-time-v1",
+    "rooftop-flow-settings-v1"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Sprints at 11.2 m/s along the red chevron lane and stops at the first vault barrier with the E vault prompt; HUD shows sector, checkpoints, best time and sprint badge. Child ran tsc, vite build and its own isolated headless Playwright check (0 errors)."
+  },
+  "fixRounds": [],
+  "notes": ""
+}
