@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "gemini-helium-medium",
+  "title": "Rooftop Flow",
+  "blurb": "Sprint, slide and wall-run along red route accents to a spinning finish arch.",
+  "model": {
+    "family": "Gemini Helium",
+    "id": "gemini-helium",
+    "provider": "antigravity",
+    "effort": "medium"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-19T10:47:54.967Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "rooftop-flow:best-time-ms",
+    "rooftop-flow:settings"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Sprints at 11.6 m/s to the first red vault box and stops with the E vault prompt; HUD, sector label and checkpoint banner work. Child built with tsc and vite only; it skipped browser tests. Packaging edit: one controls-screen line said 'Runner Vision' (the inspiring game's feature name); changed to 'route accents'."
+  },
+  "fixRounds": [],
+  "notes": ""
+}
