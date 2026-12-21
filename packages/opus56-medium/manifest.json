@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "opus56-medium",
+  "title": "PARAPET",
+  "blurb": "Sprint, wall-run and ride a cable over 15 white rooftops to a red finish gate.",
+  "model": {
+    "family": "Opus 5.6",
+    "id": "claude-opus-5-6",
+    "provider": "claudeAgent",
+    "effort": "medium"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-21T20:34:17.113Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "parapet-fifteen-rooftops.best.1",
+    "parapet-fifteen-rooftops.settings"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Sprints from the start and stops at the first red pipe with the Space jump / E vault prompt; timer starts on first movement. Child ran tsc, vite build, scripted completion (about 61 s) with early-jump and 60/90/120/240 Hz checks, about 200,000 random collision steps and an isolated headless Chrome full run (0 errors). Billboards use invented brands. Same game name as opus56-high (PARAPET); separate save keys."
+  },
+  "fixRounds": [],
+  "notes": ""
+}
