@@ -1,0 +1,21 @@
+{
+  "name": "vermilion-line",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node tests/course.test.ts",
+    "test:browser": "node tests/browser.mjs"
+  },
+  "dependencies": { "three": "^0.188.0" },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/three": "^0.188.0",
+    "playwright-core": "^1.66.1",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.5"
+  }
+}

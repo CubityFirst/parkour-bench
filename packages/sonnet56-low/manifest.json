@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "slug": "sonnet56-low",
+  "title": "Vermilion Line",
+  "blurb": "Sprint, slide, wall-run and ride a cable across rooftops to a red finish gate.",
+  "model": {
+    "family": "Sonnet 5.6",
+    "id": "claude-sonnet-5-6",
+    "provider": "claudeAgent",
+    "effort": "low"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-21T20:05:01.782Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Runs from the start, past the red tower, and stops at the first red barrier with the E vault / Space jump prompt (no speed readout in this HUD). Child ran tsc, vite build, a scripted bot at 60 and 120 Hz (about 52 s) and an isolated headless Chrome check (0 errors). Removed the model's 4.3 MB shots folder from the package only."
+  },
+  "fixRounds": [],
+  "notes": ""
+}
