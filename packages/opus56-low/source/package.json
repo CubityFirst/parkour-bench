@@ -1,0 +1,21 @@
+{
+  "name": "vermilion",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test:course": "esbuild scripts/verify-course.ts --bundle --platform=node --format=esm --outfile=node_modules/.cache/verify-course.mjs --log-level=warning && node node_modules/.cache/verify-course.mjs"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.188.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "opus56-low",
+  "title": "Vermilion",
+  "blurb": "Sprint, wall-run and ride a cable across white rooftops to a red finish gate.",
+  "model": {
+    "family": "Opus 5.6",
+    "id": "claude-opus-5-6",
+    "provider": "claudeAgent",
+    "effort": "low"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-21T20:17:58.753Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "vermilion.best",
+    "vermilion.settings"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Sprints from the start and stops at the first red barrier with the E vault prompt (no speed readout in this HUD). Child ran tsc, vite build, a scripted 76 s completion in physics and in the real game, 300 sloppy-timing runs (274 finished) and an isolated headless Chrome check. Removed the model's 188 MB .smoke test folder from the package only."
+  },
+  "fixRounds": [],
+  "notes": ""
+}

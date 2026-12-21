@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vermilion</title>
+  <meta name="description" content="A first-person rooftop run. Follow the red.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23e0101c' d='M4 5h9l3 13 3-13h9l-8 22h-8z'/%3E%3C/svg%3E">
+</head>
+<body class="in-menu">
+  <canvas id="view"></canvas>
+  <div id="shade"></div>
+  <div id="fade"></div>
+
+  <div id="hud">
+    <div id="crosshair"></div>
+    <div id="top"><div id="clock">00:00.00</div><div id="progress"></div></div>
+    <div id="notice" role="status"></div>
+    <div id="hint"></div>
+  </div>
+
+  <main id="ui">
+    <section id="main" class="screen on">
+      <h1>Vermilion</h1>
+      <p class="lead">One run across the rooftops. Follow the red.</p>
+      <nav>
+        <button id="start" class="primary">Start game</button>
+        <button data-panel="controls" aria-expanded="false">Controls</button>
+        <button data-panel="settings" aria-expanded="false">Settings</button>
+      </nav>
+      <p id="menu-best" class="note"></p>
+    </section>
+
+    <section id="pause" class="screen">
+      <h2>Paused</h2>
+      <nav>
+        <button id="resume" class="primary">Resume</button>
+        <button id="pause-checkpoint">Back to checkpoint</button>
+        <button id="pause-restart">Restart run</button>
+        <button data-panel="controls" aria-expanded="false">Controls</button>
+        <button data-panel="settings" aria-expanded="false">Settings</button>
+        <button id="pause-quit">Quit to menu</button>
+      </nav>
+    </section>
+
+    <section id="finish" class="screen">
+      <h2>LEVEL COMPLETE</h2>
+      <div id="final-time" class="big">00:00.00</div>
+      <p id="verdict"></p>
+      <dl>
+        <div><dt>Best time</dt><dd id="final-best"></dd></div>
+        <div><dt>Falls</dt><dd id="final-falls"></dd></div>
+      </dl>
+      <nav>
+        <button id="finish-restart" class="primary">Restart</button>
+        <button id="finish-quit">Main menu</button>
+      </nav>
+    </section>
+
+    <aside id="controls" class="panel">
+      <h3>Controls</h3>
+      <dl class="keys">
+        <div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Move</dd></div>
+        <div><dt><kbd>Mouse</kbd></dt><dd>Look</dd></div>
+        <div><dt><kbd>Shift</kbd></dt><dd>Sprint</dd></div>
+        <div><dt><kbd>Space</kbd></dt><dd>Jump, hold to go higher</dd></div>
+        <div><dt><kbd>C</kbd><kbd>Ctrl</kbd></dt><dd>Slide</dd></div>
+        <div><dt><kbd>E</kbd></dt><dd>Vault, grab cable</dd></div>
+        <div><dt><kbd>R</kbd></dt><dd>Back to checkpoint</dd></div>
+        <div><dt><kbd>Esc</kbd></dt><dd>Pause</dd></div>
+      </dl>
+      <p>Jump alongside a red wall at speed to run on it. Hold W at a ledge to climb it.</p>
+      <p>Outside fullscreen, Ctrl+W closes the tab, so slide with C.</p>
+    </aside>
+
+    <aside id="settings" class="panel">
+      <h3>Settings</h3>
+      <label class="row" for="sensitivity"><span>Mouse sensitivity</span><output id="sensitivity-value"></output>
+        <input id="sensitivity" type="range" min="0.2" max="3" step="0.05"></label>
+      <label class="row" for="volume"><span>Volume</span><output id="volume-value"></output>
+        <input id="volume" type="range" min="0" max="1" step="0.05"></label>
+      <label class="switch"><span>Reduce camera motion</span><input id="motion" type="checkbox"><i></i></label>
+      <label class="switch"><span>Fullscreen</span><input id="fullscreen" type="checkbox"><i></i></label>
+    </aside>
+  </main>
+
+  <p id="failure">Vermilion needs WebGL 2. Turn on hardware acceleration in your browser settings, then reload.</p>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
