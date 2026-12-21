@@ -1,0 +1,557 @@
+/* A white wall standing at the left of the picture, with its shaded side face to the right. */
+.slab {
+  --pad: 2.75rem;
+  --slab-width: 33rem;
+
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--slab-width);
+  max-width: 100%;
+  background: var(--paper);
+  pointer-events: auto;
+  visibility: hidden;
+  transform: translateX(-112%);
+  transition: transform 0.34s cubic-bezier(0.5, 0, 0.75, 0), visibility 0s 0.34s, width 0.6s var(--ease-out);
+}
+
+.slab::after {
+  content: '';
+  position: absolute;
+  inset: 0 -0.7rem 0 auto;
+  width: 0.7rem;
+  background: var(--shade);
+  clip-path: polygon(0 0, 100% 0.7rem, 100% 100%, 0 100%);
+}
+
+.slab--open {
+  visibility: visible;
+  transform: none;
+  transition: transform 0.5s var(--ease-out), visibility 0s, width 0.6s var(--ease-out);
+}
+
+.slab[data-view='loading'] {
+  width: 100%;
+}
+
+.slab[data-view='controls'],
+.slab[data-view='settings'] {
+  --slab-width: 43rem;
+}
+
+.slab[data-view='finish'] {
+  --slab-width: 40rem;
+}
+
+.view {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: var(--slab-width);
+  max-width: 100vw;
+  height: 100%;
+  padding: 2.25rem var(--pad);
+  overflow: hidden auto;
+  scrollbar-width: thin;
+}
+
+/* The title beam leaves the wall, so these views cannot clip. */
+.view--title {
+  overflow: visible;
+}
+
+/* Title */
+
+.title {
+  --cap: 6.2rem;
+
+  position: relative;
+  flex: none;
+  height: var(--cap);
+}
+
+.wordmark {
+  display: block;
+  height: 100%;
+  fill: var(--ink);
+}
+
+.title__beam {
+  position: absolute;
+  top: 0;
+  left: calc(var(--cap) * 4.475);
+  width: 11rem;
+  height: calc(var(--cap) * 0.21);
+  background: linear-gradient(var(--red) 82%, var(--red-shade) 0);
+  transform-origin: left;
+}
+
+.slab[data-view='main'] .title__beam {
+  animation: beam-settle 0.7s var(--ease-out);
+}
+
+/* While loading, the beam itself is the progress bar. Transform only: it keeps moving when the main thread is busy. */
+.slab[data-view='loading'] .title__beam {
+  width: 100vw;
+  animation: beam-build 14s cubic-bezier(0.05, 0.7, 0.2, 1) both;
+}
+
+.slab--halted[data-view='loading'] .title__beam {
+  animation: none;
+  transform: scaleX(0.02);
+}
+
+.slab--halted .loading-note {
+  visibility: hidden;
+}
+
+@keyframes beam-build {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(0.6); }
+}
+
+@keyframes beam-settle {
+  from { transform: scaleX(3); }
+}
+
+.loading-note,
+.lede {
+  margin-top: 1.1rem;
+  font-size: 1.2rem;
+}
+
+/* Actions */
+
+.actions {
+  display: flex;
+  flex-direction: column;
+}
+
+.view > .actions {
+  margin-top: auto;
+}
+
+.action {
+  position: relative;
+  padding: 0.62rem 0 0.5rem;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  background: none;
+  color: var(--ink);
+  font: 600 1.45rem/1.2 var(--font-display);
+  text-align: left;
+  cursor: pointer;
+  transition: padding 0.18s var(--ease-out);
+}
+
+.action--plain:hover,
+.action--plain:focus-visible {
+  padding-inline: 1.1rem;
+  background: var(--ink);
+  color: var(--paper);
+  outline: none;
+}
+
+.action--primary {
+  padding: 1.05rem 1.1rem 0.9rem;
+  border: 0;
+  background: var(--red);
+  color: #fff;
+  font-size: 2.1rem;
+  font-weight: 700;
+}
+
+.action--primary:hover {
+  background: var(--ink);
+}
+
+.action--primary:focus-visible,
+.back:focus-visible {
+  outline: 0.2rem solid var(--ink);
+  outline-offset: 0.2rem;
+}
+
+.action:active {
+  background: var(--grey);
+  color: #fff;
+}
+
+/* Settings */
+
+.settings {
+  display: flex;
+  flex-direction: column;
+}
+
+.setting {
+  display: grid;
+  grid-template-columns: 1fr 15rem;
+  align-items: center;
+  gap: 1.25rem;
+  min-height: 3rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: 1.05rem;
+}
+
+.setting small,
+.control small {
+  display: block;
+  color: var(--grey);
+  font-size: 0.92rem;
+}
+
+.setting__slider {
+  display: grid;
+  grid-template-columns: 1fr 3.2rem;
+  align-items: center;
+}
+
+.setting__value {
+  text-align: right;
+  font-weight: 600;
+}
+
+.slider {
+  --filled: 0;
+  --thumb: 0.7rem;
+
+  width: 100%;
+  height: 2.2rem;
+  appearance: none;
+  background:
+    linear-gradient(var(--ink), var(--ink)) left center / calc(var(--filled) * 100%) 0.25rem no-repeat,
+    linear-gradient(var(--rule), var(--rule)) center / 100% 0.25rem no-repeat;
+  cursor: pointer;
+}
+
+.slider::-webkit-slider-thumb {
+  width: var(--thumb);
+  height: 1.5rem;
+  appearance: none;
+  border: 0;
+  border-radius: 0;
+  background: var(--ink);
+}
+
+.slider::-moz-range-thumb {
+  width: var(--thumb);
+  height: 1.5rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--ink);
+}
+
+.slider:hover::-webkit-slider-thumb { background: var(--red); }
+.slider:hover::-moz-range-thumb { background: var(--red); }
+
+.slider:focus-visible {
+  outline: 0.15rem solid var(--ink);
+  outline-offset: 0.2rem;
+}
+
+.choices {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+}
+
+.choice {
+  position: relative;
+  cursor: pointer;
+}
+
+.choice + .choice {
+  margin-left: -1px;
+}
+
+.choice input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.choice span {
+  display: block;
+  padding: 0.42rem 0.4rem 0.34rem;
+  border: 1px solid var(--rule);
+  color: var(--grey);
+  font-size: 1rem;
+  text-align: center;
+}
+
+.choice:hover span {
+  color: var(--ink);
+}
+
+.choice input:checked + span {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+}
+
+.choice input:focus-visible + span {
+  outline: 0.15rem solid var(--ink);
+  outline-offset: 0.2rem;
+}
+
+/* Best time on the main menu */
+
+.best {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 1.4rem;
+  font-size: 1.05rem;
+}
+
+.best__time {
+  font: 700 2.6rem/1 var(--font-display);
+}
+
+.best__time--empty {
+  color: var(--grey);
+  font-size: 1.45rem;
+  font-weight: 600;
+}
+
+/* Panels */
+
+.heading {
+  font: 700 3.4rem/1 var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* The rows share the free height, up to a comfortable limit. */
+.panel-header + * {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  border-top: 0.2rem solid var(--ink);
+}
+
+.panel-header + * > * {
+  flex: 1 0 auto;
+  max-height: 4.6rem;
+}
+
+.heading--large {
+  font-size: 6.2rem;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1.1rem;
+}
+
+.back {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.3rem 0.35rem 0.3rem 0.9rem;
+  border: 0;
+  background: var(--ink);
+  color: #fff;
+  font: 600 1.05rem/1 var(--font);
+  cursor: pointer;
+}
+
+.back:hover {
+  background: var(--red);
+}
+
+.back .key {
+  border-color: transparent;
+}
+
+.control {
+  display: grid;
+  grid-template-columns: 3rem 11.5rem 1fr;
+  align-items: center;
+  min-height: 3.15rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.control__action {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.control small {
+  font-weight: 400;
+}
+
+.figure {
+  width: 2.3rem;
+  height: 2.3rem;
+  fill: none;
+  stroke: var(--ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.figure .solid {
+  fill: var(--ink);
+  stroke: none;
+}
+
+.figure .limb {
+  stroke-width: 5.6;
+}
+
+.figure .line {
+  stroke-width: 3;
+  stroke-linecap: butt;
+  stroke-linejoin: miter;
+}
+
+.footnote {
+  margin-top: 1rem;
+  font-size: 1rem;
+  color: var(--grey);
+}
+
+.footnote strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Finish */
+
+.view--finish {
+  padding-top: 0;
+}
+
+.finish-heading {
+  flex: none;
+  margin: 0 calc(var(--pad) * -1);
+  padding: 2.25rem var(--pad) 1.5rem;
+  background: var(--red);
+  color: #fff;
+  font: 700 4.2rem/0.95 var(--font-display);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.result {
+  margin-block: auto;
+}
+
+.result__time {
+  position: relative;
+  font: 700 8.6rem/1 var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+.result__flag {
+  position: absolute;
+  top: 0.4rem;
+  right: 0;
+  padding: 0.35rem 0.6rem 0.25rem;
+  background: var(--ink);
+  color: #fff;
+  font: 600 1.05rem/1 var(--font);
+  letter-spacing: 0;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-block: 0.2rem solid var(--ink);
+}
+
+.facts > div {
+  padding: 0.6rem 0;
+}
+
+.facts dt {
+  color: var(--grey);
+  font-size: 1rem;
+}
+
+.facts dd {
+  font: 600 1.7rem/1.1 var(--font-display);
+}
+
+.splits {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1.05rem;
+}
+
+.splits th,
+.splits td {
+  padding: 0.36rem 0 0.28rem;
+  border-bottom: 1px solid var(--rule);
+  font-weight: 600;
+  text-align: right;
+}
+
+.splits th:first-child {
+  text-align: left;
+}
+
+.splits thead th {
+  color: var(--grey);
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
+.splits thead th:last-child {
+  padding-right: 0.4rem;
+}
+
+.delta {
+  display: inline-block;
+  padding: 0.1rem 0.4rem 0.02rem;
+  color: var(--grey);
+}
+
+.delta--ahead {
+  background: var(--ink);
+  color: #fff;
+}
+
+.actions--row {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.25rem;
+}
+
+/* Message plate */
+
+.message {
+  /* Centred in the part of the picture the slab leaves free. */
+  --covered: 33rem;
+
+  position: absolute;
+  bottom: 2.25rem;
+  left: calc((100% + var(--covered)) / 2);
+  width: max-content;
+  max-width: 24rem;
+  padding: 1.1rem 1.4rem 1rem;
+  background: var(--ink);
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 600;
+  transform: translateX(-50%);
+}
+
+.message[data-screen='finish'] {
+  --covered: 40rem;
+}
+
+.message[data-screen='none'] {
+  --covered: 0rem;
+
+  bottom: 24%;
+}
+
+.message[data-screen='loading'] {
+  inset: 11rem auto auto 2.75rem;
+  max-width: 38rem;
+  transform: none;
+}

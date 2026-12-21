@@ -1,0 +1,110 @@
+@import './menu.css';
+@import './hud.css';
+
+:root {
+  --ink: #11151a;
+  --paper: #f7f8f9;
+  --shade: #b4c4d6;
+  --grey: #56616c;
+  --rule: #cdd4da;
+  --red: #e2130c;
+  --red-shade: #a30d10;
+
+  /* DIN-style signage faces where the system has one, then the plainest grotesque available. */
+  --font: 'Bahnschrift', 'Avenir Next', 'Helvetica Neue', 'Roboto', 'Arial', sans-serif;
+  --font-display: 'Bahnschrift', 'DIN Alternate', 'Avenir Next', 'Helvetica Neue', 'Roboto', 'Arial', sans-serif;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* The whole interface is sized in rem, so it grows with the window like the picture does. */
+  font-size: clamp(13px, min(5px + 0.85vw, 5px + 1.5vh), 30px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+body {
+  font-family: var(--font);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+#view {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#ui {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.noscript {
+  position: fixed;
+  left: 2.5rem;
+  bottom: 2.5rem;
+  max-width: 28rem;
+  font-size: 1.4rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.keys {
+  display: inline-flex;
+  gap: 0.25em;
+}
+
+.key {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.9em;
+  height: 1.9em;
+  padding: 0.1em 0.35em 0;
+  border: 0.1em solid currentcolor;
+  font: 600 0.95rem/1 var(--font);
+}
+
+.key--wide {
+  padding-inline: 0.55em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 1ms !important;
+    transition-delay: 0s !important;
+    animation-duration: 1ms !important;
+    animation-delay: 0s !important;
+  }
+}

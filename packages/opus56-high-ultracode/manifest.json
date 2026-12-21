@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "opus56-high-ultracode",
+  "title": "PARAPET",
+  "blurb": "Six-section rooftop run with a zipline, six checkpoints and a red gate; reviewed by agents",
+  "model": {
+    "family": "Opus 5.6",
+    "id": "claude-opus-5-6",
+    "provider": "claudeAgent",
+    "effort": "high-ultracode"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-21T22:21:58.290Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "parapet.best.v1",
+    "parapet.settings.v1"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "PARAPET (Ultracode): workflow built city, body and audio in parallel; three reviewers reproduced findings, all fixed (late-zipline white screen, zipline respawn aim). 17 tests, 40/40 noisy runs finish; perfect line 57 s. 0 fix rounds."
+  },
+  "fixRounds": [],
+  "notes": ""
+}
