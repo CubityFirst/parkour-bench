@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "sonnet56-medium",
+  "title": "Vermilion Run",
+  "blurb": "Carry a parcel across white rooftops by wall run and cable to a red door.",
+  "model": {
+    "family": "Sonnet 5.6",
+    "id": "claude-sonnet-5-6",
+    "provider": "claudeAgent",
+    "effort": "medium"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-21T20:25:38.227Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "vermilion-run.best",
+    "vermilion-run.settings"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Sprints from the start and stops against the first low red duct with the Space jump prompt (no speed readout in this HUD). Child ran tsc, vite build, a headless physics completion through all 10 checkpoints (scripted run about 60 s), wall-gap take-off sweeps and an isolated headless Chrome check (0 errors). Billboards use invented brands. Removed the model's 11 MB tests/shots from the package only."
+  },
+  "fixRounds": [],
+  "notes": ""
+}

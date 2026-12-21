@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vermilion Run</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path fill='%23e5141f' d='M2 2l12 6-12 6 4-6z'/></svg>" />
+    <script type="module" crossorigin src="./assets/index-ltIskxtZ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-ClgzvGDW.css">
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+    <div id="fade"></div>
+
+    <div id="hud" class="hidden">
+      <div id="speedlines"></div>
+      <div id="crosshair"></div>
+      <div id="clock">
+        <div id="timer">0:00.00</div>
+        <div id="section"></div>
+        <div id="speedtrack"><div id="speedbar"></div></div>
+      </div>
+      <div id="toast"></div>
+      <div id="hint"></div>
+      <div id="prompt" class="hidden">Click to capture the mouse · Esc to pause</div>
+    </div>
+
+    <section id="screen-main" class="screen">
+      <div class="panel">
+        <p class="kicker">Kestrel Post · Rooftop courier</p>
+        <h1>VERMILION<br /><em>RUN</em></h1>
+        <p class="lead">One parcel. A long way across the rooftops. Get it to the red door.</p>
+        <button class="primary" data-action="start">Start Game</button>
+        <button data-action="controls">Controls</button>
+        <div class="settings-slot"></div>
+        <p id="menu-best" class="best"></p>
+      </div>
+    </section>
+
+    <section id="screen-controls" class="screen hidden">
+      <div class="panel">
+        <h2>Controls</h2>
+        <dl>
+          <dt>W A S D</dt><dd>Move</dd>
+          <dt>Mouse</dt><dd>Look</dd>
+          <dt>Shift</dt><dd>Sprint</dd>
+          <dt>Space</dt><dd>Jump (hold for height) · leap off walls and cables</dd>
+          <dt>C / Ctrl</dt><dd>Slide · crouch</dd>
+          <dt>E</dt><dd>Vault</dd>
+          <dt>R</dt><dd>Restart from checkpoint</dd>
+          <dt>Esc</dt><dd>Pause and release the mouse</dd>
+        </dl>
+        <p class="note">Jump beside a red wall while holding W to run along it. Ledges are grabbed automatically.
+          C is safer than Ctrl: browsers close the tab on Ctrl+W.</p>
+        <button data-action="back">Back</button>
+      </div>
+    </section>
+
+    <section id="screen-pause" class="screen hidden">
+      <div class="panel">
+        <h2>Paused</h2>
+        <button class="primary" data-action="resume">Resume</button>
+        <button data-action="checkpoint">Restart from checkpoint</button>
+        <button data-action="restart">Restart run</button>
+        <button data-action="controls">Controls</button>
+        <button data-action="quit">Main menu</button>
+        <div class="settings-slot"></div>
+      </div>
+    </section>
+
+    <section id="screen-finish" class="screen hidden">
+      <div class="panel">
+        <p class="kicker">Parcel delivered</p>
+        <h2>LEVEL COMPLETE</h2>
+        <div class="result"><span>Time</span><strong id="finish-time"></strong></div>
+        <div class="result"><span>Best</span><strong id="finish-best"></strong></div>
+        <div class="result"><span>Falls</span><strong id="finish-falls"></strong></div>
+        <p id="finish-record" class="record">New best time</p>
+        <button class="primary" data-action="restart">Restart</button>
+        <button data-action="quit">Main menu</button>
+      </div>
+    </section>
+
+    <div id="fatal" class="hidden">This game needs a desktop browser with WebGL enabled.</div>
+
+    <template id="settings-template">
+      <div class="settings">
+        <label><span>Mouse sensitivity <output data-readout="sensitivity"></output></span>
+          <input type="range" min="0.2" max="3" step="0.05" data-setting="sensitivity" /></label>
+        <label><span>Volume</span><input type="range" min="0" max="1" step="0.05" data-setting="volume" /></label>
+        <label class="check"><input type="checkbox" data-setting="reducedMotion" /><span>Reduce camera motion</span></label>
+      </div>
+    </template>
+
+  </body>
+</html>
