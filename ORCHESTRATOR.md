@@ -48,8 +48,16 @@ substitute silently.
   - Claude (2026-12-21): `claude-opus-5-6` and `claude-sonnet-5-6` (both at max) fail at once
     with "400 unknown provider". `orchestrator_capabilities` lists both, but without a
     display label (effort default, low…max, no ultracode), unlike the models that work.
-    An unlabelled entry is a sign the model isn't usable yet. `runs/opus56-max` and
-    `runs/sonnet56-max` are seeded and unused.
+    An unlabelled entry is a sign the model isn't usable yet. Later that day both gained
+    labels, the full effort range and Ultracode, and runs started normally.
+  - Ultracode via `delegate_task` (2026-12-21): T3 begins every delegated task with "Act as
+    the implementation sub-agent for this task." Sonnet 5.6 low Ultracode read that as a ban
+    on workflows and built the game alone, so it was really a plain low run; it was moved to
+    `runs/_stopped/sonnet56-low-ultracode-noworkflow-2026-12-21` and rerun. Opus 5.6 low
+    Ultracode used a workflow anyway. For every Ultracode run, add this line to the task:
+    "Ultracode is on for this run. Use workflows and subagents as you normally would with
+    Ultracode; being started as a delegated task does not restrict that." Before publishing
+    an Ultracode build, check its report or thread for workflow use.
 - **Concurrency:** five OpenCode Go runs in parallel used up the Go usage cap in about
   20 minutes, so run **at most 2 Go jobs at once**. The Grok subscription (`grok`
   provider) hit "Grok usage limit reached" with 4 runs at once, and again with 4 in flight
