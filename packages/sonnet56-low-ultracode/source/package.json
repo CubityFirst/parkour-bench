@@ -1,0 +1,14 @@
+{
+  "name": "vermilion-line",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "node tests/course.test.ts"
+  },
+  "dependencies": { "three": "^0.188.0" },
+  "devDependencies": { "@types/three": "^0.188.0", "@types/node": "^24.0.0", "typescript": "~5.9.3", "vite": "^8.4.5" }
+}
