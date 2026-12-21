@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "slug": "opus56-xhigh",
+  "title": "PARAPET",
+  "blurb": "Sprint, wall-run and ride a long cable across a white, blue and red city to a finish gate.",
+  "model": {
+    "family": "Opus 5.6",
+    "id": "claude-opus-5-6",
+    "provider": "claudeAgent",
+    "effort": "xhigh"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-21T21:05:48.185Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "parapet.settings"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Sprints from the start and stops at the first red barrier with the E vault prompt. Has a long loading screen ('Lacing up'); the first package shot only that, so tools/shoot.mjs now waits up to 20 s for the start button. Child ran 17 tests (scripted full run 61.5 s at full momentum, 69.1 s without), a clean lockfile install and headless Chrome checks. Bundles Archivo (SIL OFL 1.1). Same game name as opus56-medium and opus56-high; separate save keys."
+  },
+  "fixRounds": [],
+  "notes": ""
+}
