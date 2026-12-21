@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "slug": "opus56-low-ultracode",
+  "title": "WHITELINE",
+  "blurb": "Follow glowing red accents over 600 m of rooftops by wall run, springboard and cable.",
+  "model": {
+    "family": "Opus 5.6",
+    "id": "claude-opus-5-6",
+    "provider": "claudeAgent",
+    "effort": "low-ultracode"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-21T20:45:01.217Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "whiteline.settings"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Sprints from the start over the first low red pipe and stops at the red rail with the Space jump prompt. Ultracode used: three independent reviewers found 16 problems, all fixed. Child ran 18 tests (60/60 scripted runs finish with moves up to 1.6 m early; clean run about 60.6 s), vite build and an isolated headless Chrome full run."
+  },
+  "fixRounds": [],
+  "notes": ""
+}

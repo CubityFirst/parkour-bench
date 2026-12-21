@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="WHITELINE - a first-person rooftop parkour time trial." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23fff'/%3E%3Cpath d='M2 12 9 4h5L7 12z' fill='%23e3120b'/%3E%3C/svg%3E" />
+    <title>WHITELINE</title>
+    <script type="module" crossorigin src="./assets/index-D2mBLjVP.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CRDEx8z2.css">
+  </head>
+  <body>
+    <canvas id="view"></canvas>
+
+    <div id="hud" hidden>
+      <div id="crosshair"></div>
+      <div id="timer">00:00.00</div>
+      <div id="notice" role="status"></div>
+      <div id="hint"></div>
+    </div>
+    <div id="fade"></div>
+
+    <section id="screen-main" class="screen" hidden>
+      <div class="panel">
+        <h1>WHITE<b>LINE</b></h1>
+        <p class="tagline">One city. One route. Don't stop.</p>
+        <nav>
+          <button id="btn-start" class="primary">Start Game</button>
+          <button id="btn-controls">Controls</button>
+        </nav>
+        <p class="menu-message" role="status"></p>
+        <div class="settings-slot"></div>
+        <p id="menu-best"></p>
+      </div>
+    </section>
+
+    <section id="screen-pause" class="screen" hidden>
+      <div class="panel">
+        <h2>Paused</h2>
+        <nav>
+          <button id="btn-resume" class="primary">Resume</button>
+          <button id="btn-checkpoint">Last checkpoint</button>
+          <button id="btn-restart">Restart run</button>
+          <button id="btn-pause-controls">Controls</button>
+          <button id="btn-quit">Main menu</button>
+        </nav>
+        <p class="menu-message" role="status"></p>
+        <div class="settings-slot"></div>
+      </div>
+    </section>
+
+    <section id="screen-controls" class="screen" hidden>
+      <div class="panel">
+        <h2>Controls</h2>
+        <dl class="keys">
+          <dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Move</dd>
+          <dt><kbd>Mouse</kbd></dt><dd>Look</dd>
+          <dt><kbd>Shift</kbd></dt><dd>Sprint</dd>
+          <dt><kbd>Space</kbd></dt><dd>Jump, hold for height. Also jumps off walls and cables</dd>
+          <dt><kbd>C</kbd><kbd>Ctrl</kbd></dt><dd>Slide while running, crouch when slow</dd>
+          <dt><kbd>E</kbd></dt><dd>Vault a low obstacle</dd>
+          <dt><kbd>R</kbd></dt><dd>Back to the last checkpoint</dd>
+          <dt><kbd>Esc</kbd></dt><dd>Pause and free the mouse</dd>
+        </dl>
+        <p class="note">Wall runs, ledge climbs and cable grabs start by themselves: jump at them and hold W.
+          In a normal window, use C to slide, because browsers reserve Ctrl + W.</p>
+        <nav><button id="btn-back" class="primary">Back</button></nav>
+      </div>
+    </section>
+
+    <section id="screen-finish" class="screen" hidden>
+      <div class="panel">
+        <h2>LEVEL COMPLETE</h2>
+        <p id="finish-time">00:00.00</p>
+        <p id="finish-record" hidden>New best time</p>
+        <dl class="stats">
+          <dt>Best</dt><dd id="finish-best"></dd>
+          <dt>Falls</dt><dd id="finish-falls"></dd>
+        </dl>
+        <nav>
+          <button id="btn-again" class="primary">Restart</button>
+          <button id="btn-finish-menu">Main menu</button>
+        </nav>
+        <p class="menu-message" role="status"></p>
+      </div>
+    </section>
+
+    <div id="settings">
+      <label>Mouse sensitivity<output id="out-sens"></output>
+        <input id="set-sens" type="range" min="0.2" max="3" step="0.05" /></label>
+      <label>Sound volume<output id="out-vol"></output>
+        <input id="set-vol" type="range" min="0" max="1" step="0.05" /></label>
+      <label class="check"><input id="set-motion" type="checkbox" />Reduce camera motion</label>
+      <label class="check"><input id="set-effects" type="checkbox" />Bloom and speed blur</label>
+      <label class="check"><input id="set-full" type="checkbox" />Play in fullscreen</label>
+    </div>
+
+    <p id="fatal" hidden>WHITELINE needs WebGL 2. Turn on hardware acceleration in your browser, then reload.</p>
+  </body>
+</html>
