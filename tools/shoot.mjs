@@ -31,6 +31,9 @@ export async function shoot({ url, outDir, start = 'start|play|run', headed = fa
       });
       await page.goto(url, { waitUntil: 'load', timeout: 30000 });
       await page.waitForTimeout(3000);
+      const button = page.getByRole('button', { name: new RegExp(start, 'i') }).first();
+      // Some games show a loading screen before the menu; give the start button up to 20 s more.
+      await button.waitFor({ state: 'visible', timeout: 20000 }).catch(() => {});
       if (name === 'idle') {
         await page.screenshot({ path: join(outDir, 'menu.png') });
         result.frames.push('menu.png');
@@ -42,7 +45,6 @@ export async function shoot({ url, outDir, start = 'start|play|run', headed = fa
           return dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : null;
         });
       }
-      const button = page.getByRole('button', { name: new RegExp(start, 'i') }).first();
       if (!(await button.count())) break;
       result.startButton = true;
       await button.focus();
