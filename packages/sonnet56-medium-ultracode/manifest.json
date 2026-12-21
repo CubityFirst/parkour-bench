@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "sonnet56-medium-ultracode",
+  "title": "VERMILION",
+  "blurb": "Run the Signal Run course by wall run, launch ramp and zipline through six checkpoints.",
+  "model": {
+    "family": "Sonnet 5.6",
+    "id": "claude-sonnet-5-6",
+    "provider": "claudeAgent",
+    "effort": "medium-ultracode"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-21T21:16:45.339Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "vermilion.best",
+    "vermilion.settings"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Sprints at 9.6 m/s through '1/7 First Steps' and stops at the first red barrier with the E vault / Space jump prompt. Ultracode used: a separate verification agent played the built game start to finish (58.75 s, no falls). A later fix (E at a roof rail could vault you off the building) was re-tested by unit tests, build and screenshots but not a full browser playthrough."
+  },
+  "fixRounds": [],
+  "notes": ""
+}
