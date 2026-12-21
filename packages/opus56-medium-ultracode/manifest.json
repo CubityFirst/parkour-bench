@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "opus56-medium-ultracode",
+  "title": "TERN",
+  "blurb": "Follow the red through a white city by wall run, ramp and cable to the finish gate.",
+  "model": {
+    "family": "Opus 5.6",
+    "id": "claude-opus-5-6",
+    "provider": "claudeAgent",
+    "effort": "medium-ultracode"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-21T21:43:07.695Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "tern.best.v1",
+    "tern.settings.v1"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Sprints from the start and stops at the first red box with the E vault prompt. Ultracode used: review found real problems (e.g. launch markers that led players past the red wall) and the ones that mattered were fixed. Child ran 24 tests and a scripted full run in physics and in headless Chrome (61 s, no falls). Invented names and brands throughout. The child added a dated note to the shared parkour-bench-dev-ports memory file, as earlier runs did."
+  },
+  "fixRounds": [],
+  "notes": ""
+}
