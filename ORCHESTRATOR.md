@@ -45,6 +45,11 @@ substitute silently.
     unknown provider"; `claude-opus-4-8`, `claude-opus-4-7`, `claude-opus-4-6` and
     `claude-sonnet-4-6` work. The 4.6 models have no `xhigh` effort (low, medium, high,
     max, ultrathink), so their sets have four levels.
+  - Claude (2026-12-21): `claude-opus-5-6` and `claude-sonnet-5-6` (both at max) fail at once
+    with "400 unknown provider". `orchestrator_capabilities` lists both, but without a
+    display label (effort default, low…max, no ultracode), unlike the models that work.
+    An unlabelled entry is a sign the model isn't usable yet. `runs/opus56-max` and
+    `runs/sonnet56-max` are seeded and unused.
 - **Concurrency:** five OpenCode Go runs in parallel used up the Go usage cap in about
   20 minutes, so run **at most 2 Go jobs at once**. The Grok subscription (`grok`
   provider) hit "Grok usage limit reached" with 4 runs at once, and again with 4 in flight
