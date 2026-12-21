@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "opus56-high",
+  "title": "Parapet",
+  "blurb": "Link moves to build flow across six rooftop sections and a cable to a red arch.",
+  "model": {
+    "family": "Opus 5.6",
+    "id": "claude-opus-5-6",
+    "provider": "claudeAgent",
+    "effort": "high"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-21T20:37:20.046Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "parapet.best",
+    "parapet.settings"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Sprints from the start and stops at the first red hurdle with the Space jump / E vault prompt. Child ran 13 tests, vite build, an autopilot completion (about 59 s) with timing slop, and an isolated headless Chrome check. Bundles the Archivo typeface (SIL OFL 1.1, via @fontsource-variable/archivo). Same game name as opus56-medium (Parapet/PARAPET); separate save keys."
+  },
+  "fixRounds": [],
+  "notes": ""
+}
