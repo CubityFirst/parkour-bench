@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Vermilion Line: a first-person rooftop courier run in the browser." />
+    <title>Vermilion Line</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f4f6f8'/%3E%3Cpath d='M4 24 16 8l12 16h-7l-5-7-5 7z' fill='%23e3170c'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-BjA5VHU8.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CEj5SODA.css">
+  </head>
+  <body>
+    <canvas id="view" aria-label="Game view"></canvas>
+
+    <div id="flash"></div>
+
+    <div id="hud" hidden>
+      <div class="crosshair"></div>
+      <div class="hud-top-left">
+        <span class="label">Section</span>
+        <span id="hud-section">Start</span>
+      </div>
+      <div class="hud-top-right">
+        <span id="hud-timer">0:00.00</span>
+        <span id="hud-best"></span>
+      </div>
+      <div id="hud-toast" role="status"></div>
+      <div id="hud-hint"></div>
+      <div class="hud-speed">
+        <div class="speed-track"><div id="hud-speed-fill"></div></div>
+        <span><b id="hud-speed">0</b> km/h</span>
+      </div>
+    </div>
+
+    <div id="menu">
+      <section id="screen-title" class="screen title-screen">
+        <div class="brand">
+          <p class="eyebrow">Port Alvere &middot; Courier Route 7</p>
+          <h1>Vermilion<br /><em>Line</em></h1>
+          <p class="tagline">One parcel. Sixteen rooftops. Follow the red.</p>
+          <div class="buttons">
+            <button type="button" class="primary" data-action="start">Start run</button>
+            <button type="button" data-action="controls">Controls</button>
+          </div>
+          <p id="title-best" class="best"></p>
+        </div>
+        <div class="panel settings-panel"></div>
+      </section>
+
+      <section id="screen-controls" class="screen" hidden>
+        <div class="panel wide">
+          <h2>Controls</h2>
+          <dl class="keys">
+            <dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Move</dd>
+            <dt><kbd>Mouse</kbd></dt><dd>Look around</dd>
+            <dt><kbd>Shift</kbd></dt><dd>Sprint (hold)</dd>
+            <dt><kbd>Space</kbd></dt><dd>Jump. Hold longer to jump higher</dd>
+            <dt><kbd>C</kbd> / <kbd>Ctrl</kbd></dt><dd>Slide while running, or crouch</dd>
+            <dt><kbd>E</kbd></dt><dd>Vault a low obstacle, grab a cable</dd>
+            <dt><kbd>R</kbd></dt><dd>Restart from checkpoint</dd>
+            <dt><kbd>Esc</kbd></dt><dd>Pause and release the mouse</dd>
+          </dl>
+          <h3>Moves</h3>
+          <ul class="moves">
+            <li><b>Wall run</b> &mdash; jump beside a ribbed red wall and keep holding W. Space leaps away from it.</li>
+            <li><b>Climb</b> &mdash; jump at a ledge and keep holding W to pull yourself up.</li>
+            <li><b>Roll</b> &mdash; hold slide as you land from a big drop to keep your speed.</li>
+          </ul>
+          <p class="note">Ctrl + W closes a browser tab. Slide with <kbd>C</kbd>, or play full screen.</p>
+          <button type="button" class="primary" data-action="back">Back</button>
+        </div>
+      </section>
+
+      <section id="screen-pause" class="screen" hidden>
+        <div class="panel">
+          <h2>Paused</h2>
+          <div class="buttons column">
+            <button type="button" class="primary" data-action="resume">Resume</button>
+            <button type="button" data-action="checkpoint">Restart from checkpoint</button>
+            <button type="button" data-action="restart">Restart whole run</button>
+            <button type="button" data-action="controls">Controls</button>
+            <button type="button" data-action="title">Quit to title</button>
+          </div>
+          <p id="pause-note" class="note"></p>
+        </div>
+        <div class="panel settings-panel"></div>
+      </section>
+
+      <section id="screen-finish" class="screen" hidden>
+        <div class="panel wide finish">
+          <p class="eyebrow">Parcel delivered</p>
+          <h2>Level Complete</h2>
+          <p id="finish-time" class="big-time">0:00.00</p>
+          <p id="finish-record" class="record"></p>
+          <div class="stats">
+            <div><span class="label">Best time</span><b id="finish-best"></b></div>
+            <div><span class="label">Falls</span><b id="finish-falls"></b></div>
+          </div>
+          <table id="finish-splits"></table>
+          <div class="buttons">
+            <button type="button" class="primary" data-action="restart">Restart</button>
+            <button type="button" data-action="title">Title screen</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <noscript>Vermilion Line needs JavaScript.</noscript>
+  </body>
+</html>

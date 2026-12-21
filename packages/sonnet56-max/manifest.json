@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "sonnet56-max",
+  "title": "VERMILION · Rooftop Courier",
+  "blurb": "Run a rooftop courier route by wall run, vault and mantle through five checkpoints.",
+  "model": {
+    "family": "Sonnet 5.6",
+    "id": "claude-sonnet-5-6",
+    "provider": "claudeAgent",
+    "effort": "max"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-21T20:48:04.473Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "vermilion.best",
+    "vermilion.settings"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Starts on 'Delivery 07' and sprints to the first red rail, stopping with the E vault / Space prompt. Billboards use invented brands. Child ran 26 tests, vite build, a scripted full run in the real game (50.54 s, no falls) and 26 headless Chrome menu and control checks (0 errors)."
+  },
+  "fixRounds": [],
+  "notes": ""
+}

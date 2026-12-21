@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "sonnet56-xhigh",
+  "title": "Vermilion Line",
+  "blurb": "Carry a parcel 590 m over rooftops by wall run, springboard and cable to the finish gate.",
+  "model": {
+    "family": "Sonnet 5.6",
+    "id": "claude-sonnet-5-6",
+    "provider": "claudeAgent",
+    "effort": "xhigh"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-21T20:48:37.420Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "vermilion-line.best",
+    "vermilion-line.settings"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Runs at 31-34 km/h and stops at the first red bar with the Space hop / E vault prompt. Child ran 17 movement tests, vite build and 8 headless Chrome checks, including a scripted full run in the rendered game (59.44 s, no falls). Same game name as sonnet56-low and sonnet56-high (Vermilion Line); separate save keys. Removed the model's 7.8 MB .tmp folder from the package only."
+  },
+  "fixRounds": [],
+  "notes": ""
+}
