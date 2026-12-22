@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DAWNLINE — rooftop free-running</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23fff'/%3E%3Crect x='3' y='3' width='4' height='10' fill='%23e3121e'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+
+    <div id="hud" class="hidden">
+      <div id="crosshair"></div>
+      <div id="timer">00:00.00</div>
+      <div id="speed"><span id="speed-value">0</span><small>km/h</small><div id="speed-bar"><i></i></div></div>
+      <div id="toast"></div>
+      <div id="hint"></div>
+    </div>
+    <div id="flash"></div>
+
+    <section id="menu" class="overlay">
+      <div class="panel">
+        <div class="brand"><span class="bar"></span><h1>DAWNLINE</h1></div>
+        <p class="tagline">One rooftop course. Keep your speed. Follow the red.</p>
+        <div class="buttons">
+          <button id="btn-start" class="primary">Start Game</button>
+          <button id="btn-controls">Controls</button>
+        </div>
+        <div id="controls-panel" class="controls hidden">
+          <dl>
+            <dt>W A S D</dt><dd>Move</dd>
+            <dt>Mouse</dt><dd>Look around</dd>
+            <dt>Shift</dt><dd>Sprint</dd>
+            <dt>Space</dt><dd>Jump — hold for height, tap for a hop</dd>
+            <dt>Ctrl / C</dt><dd>Slide</dd>
+            <dt>E</dt><dd>Vault low obstacles, climb ledges</dd>
+            <dt>R</dt><dd>Restart from checkpoint</dd>
+            <dt>Esc</dt><dd>Pause / release mouse</dd>
+          </dl>
+          <p>Wall-run: sprint, jump beside a red wall and keep holding W. Press Space to leap off.
+          Jump at a ledge you can almost reach and hold W to pull yourself up.</p>
+        </div>
+        <div class="settings-slot"></div>
+        <p class="best" id="menu-best"></p>
+      </div>
+    </section>
+
+    <section id="pause" class="overlay hidden">
+      <div class="panel">
+        <div class="brand"><span class="bar"></span><h2>PAUSED</h2></div>
+        <div class="buttons">
+          <button id="btn-resume" class="primary">Resume</button>
+          <button id="btn-checkpoint">Restart from checkpoint</button>
+          <button id="btn-restart-run">Restart run</button>
+          <button id="btn-quit">Main menu</button>
+        </div>
+        <div class="settings-slot"></div>
+        <p class="note" id="pause-note"></p>
+      </div>
+    </section>
+
+    <section id="finish" class="overlay hidden">
+      <div class="panel">
+        <div class="brand"><span class="bar"></span><h2>LEVEL COMPLETE</h2></div>
+        <div class="result">
+          <div><small>Time</small><strong id="finish-time">00:00.00</strong></div>
+          <div><small>Best</small><strong id="finish-best">00:00.00</strong></div>
+        </div>
+        <p class="note" id="finish-note"></p>
+        <div class="buttons">
+          <button id="btn-again" class="primary">Restart</button>
+          <button id="btn-finish-menu">Main menu</button>
+        </div>
+      </div>
+    </section>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
