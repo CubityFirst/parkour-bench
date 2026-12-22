@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SKYFLOW - Parkour Game</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Arial', sans-serif;
+      overflow: hidden;
+      background: #000;
+    }
+
+    #canvas {
+      display: block;
+      width: 100%;
+      height: 100vh;
+    }
+
+    .menu {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      z-index: 100;
+      font-family: 'Courier New', monospace;
+    }
+
+    .menu.hidden {
+      display: none;
+    }
+
+    .menu h1 {
+      font-size: 4em;
+      color: #fff;
+      margin-bottom: 1em;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+      letter-spacing: 2px;
+    }
+
+    .menu p {
+      color: #ccc;
+      margin-bottom: 2em;
+      font-size: 1.1em;
+    }
+
+    .menu-buttons {
+      display: flex;
+      gap: 1em;
+      flex-direction: column;
+    }
+
+    button {
+      padding: 12px 30px;
+      font-size: 1.1em;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Courier New', monospace;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .btn-primary {
+      background: #fff;
+      color: #667eea;
+    }
+
+    .btn-primary:hover {
+      background: #f0f0f0;
+      transform: scale(1.05);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      border: 2px solid #fff;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .controls-panel {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 101;
+      flex-direction: column;
+      color: #fff;
+      font-family: 'Courier New', monospace;
+    }
+
+    .controls-panel.visible {
+      display: flex;
+    }
+
+    .controls-panel h2 {
+      font-size: 2em;
+      margin-bottom: 1em;
+      color: #fff;
+    }
+
+    .controls-list {
+      text-align: left;
+      font-size: 1.2em;
+      line-height: 1.8;
+      margin-bottom: 2em;
+    }
+
+    .controls-list div {
+      display: flex;
+      gap: 2em;
+      margin-bottom: 0.5em;
+    }
+
+    .control-key {
+      color: #ff6b6b;
+      font-weight: bold;
+      min-width: 100px;
+    }
+
+    .control-desc {
+      color: #ccc;
+    }
+
+    .slider-group {
+      margin: 1.5em 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5em;
+    }
+
+    .slider-group label {
+      color: #fff;
+      display: block;
+    }
+
+    .slider-group input[type="range"] {
+      width: 300px;
+      height: 8px;
+      border-radius: 4px;
+      background: #555;
+      outline: none;
+      -webkit-appearance: none;
+    }
+
+    .slider-group input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #667eea;
+      cursor: pointer;
+    }
+
+    .slider-group input[type="range"]::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #667eea;
+      cursor: pointer;
+      border: none;
+    }
+
+    .hud {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      color: #fff;
+      font-family: 'Courier New', monospace;
+      display: none;
+      z-index: 10;
+    }
+
+    .hud.visible {
+      display: block;
+    }
+
+    .timer {
+      font-size: 1.5em;
+      margin-bottom: 1em;
+      color: #fff;
+      text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+    }
+
+    .checkpoint-msg {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(0, 0, 0, 0.7);
+      color: #fff;
+      padding: 20px 40px;
+      border-radius: 4px;
+      font-family: 'Courier New', monospace;
+      font-size: 1.5em;
+      text-align: center;
+      display: none;
+      z-index: 20;
+      animation: fadeInOut 1s ease-in-out;
+    }
+
+    @keyframes fadeInOut {
+      0%, 100% { opacity: 0; }
+      50% { opacity: 1; }
+    }
+
+    .finish-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      z-index: 50;
+      font-family: 'Courier New', monospace;
+      color: #fff;
+      text-align: center;
+    }
+
+    .finish-screen.visible {
+      display: flex;
+    }
+
+    .finish-screen h2 {
+      font-size: 3.5em;
+      margin-bottom: 0.5em;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .finish-time {
+      font-size: 2em;
+      margin-bottom: 0.5em;
+      color: #ffd700;
+    }
+
+    .best-time {
+      font-size: 1.3em;
+      margin-bottom: 2em;
+      color: #ccc;
+    }
+
+    .crosshair {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 20px;
+      height: 20px;
+      transform: translate(-50%, -50%);
+      border: 2px solid #ff6b6b;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 5;
+      display: none;
+    }
+
+    .crosshair.visible {
+      display: block;
+    }
+
+    .pause-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      z-index: 40;
+      font-family: 'Courier New', monospace;
+      color: #fff;
+    }
+
+    .pause-screen.visible {
+      display: flex;
+    }
+
+    .pause-screen h2 {
+      font-size: 3em;
+      margin-bottom: 2em;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+
+  <div class="menu" id="mainMenu">
+    <h1>SKYFLOW</h1>
+    <p>ROOFTOP PARKOUR EXPERIENCE</p>
+    <div class="menu-buttons">
+      <button class="btn-primary" id="startBtn">START GAME</button>
+      <button class="btn-secondary" id="controlsBtn">CONTROLS</button>
+    </div>
+  </div>
+
+  <div class="controls-panel" id="controlsPanel">
+    <h2>CONTROLS</h2>
+    <div class="controls-list">
+      <div><span class="control-key">WASD</span><span class="control-desc">Move</span></div>
+      <div><span class="control-key">MOUSE</span><span class="control-desc">Look Around</span></div>
+      <div><span class="control-key">SHIFT</span><span class="control-desc">Sprint</span></div>
+      <div><span class="control-key">SPACE</span><span class="control-desc">Jump</span></div>
+      <div><span class="control-key">CTRL / C</span><span class="control-desc">Slide</span></div>
+      <div><span class="control-key">E</span><span class="control-desc">Vault</span></div>
+      <div><span class="control-key">R</span><span class="control-desc">Restart Checkpoint</span></div>
+      <div><span class="control-key">ESC</span><span class="control-desc">Pause / Menu</span></div>
+    </div>
+
+    <div class="slider-group">
+      <label>MOUSE SENSITIVITY: <span id="sensitivityValue">1.0</span></label>
+      <input type="range" id="sensitivitySlider" min="0.1" max="3" step="0.1" value="1.0">
+    </div>
+
+    <div class="slider-group">
+      <label>CAMERA MOTION: <span id="motionValue">1.0</span></label>
+      <input type="range" id="motionSlider" min="0" max="1" step="0.1" value="1.0">
+    </div>
+
+    <button class="btn-primary" style="margin-top: 2em;" id="backBtn">BACK</button>
+  </div>
+
+  <div class="crosshair" id="crosshair"></div>
+
+  <div class="hud" id="hud">
+    <div class="timer">TIME: <span id="timer">0:00</span></div>
+  </div>
+
+  <div class="checkpoint-msg" id="checkpointMsg"></div>
+
+  <div class="pause-screen" id="pauseScreen">
+    <h2>PAUSED</h2>
+    <button class="btn-primary" id="resumeBtn">RESUME</button>
+    <button class="btn-secondary" id="menuBtn" style="margin-top: 1em;">MAIN MENU</button>
+  </div>
+
+  <div class="finish-screen" id="finishScreen">
+    <h2>LEVEL COMPLETE!</h2>
+    <div class="finish-time" id="finishTime">TIME: 0:00</div>
+    <div class="best-time" id="bestTime">BEST: --:--</div>
+    <button class="btn-primary" id="restartBtn" style="margin-top: 2em;">TRY AGAIN</button>
+    <button class="btn-secondary" id="menuBtn2" style="margin-top: 1em;">MAIN MENU</button>
+  </div>
+
+  <script type="module" src="src/main.ts"></script>
+</body>
+</html>

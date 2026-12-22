@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "slug": "haiku45",
+  "title": "SKYFLOW",
+  "blurb": "Six sections from tutorial to final sprint across white rooftops marked in red.",
+  "model": {
+    "family": "Haiku 4.5",
+    "id": "claude-haiku-4-5",
+    "provider": "claudeAgent",
+    "effort": "default"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-22T11:03:29.287Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "skyflow_best_time"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "SKYFLOW. 1 fix round: the first build never moved (broken forward vector, ground ray too short) and showed no course. After the fix the player stands on the start platform and moves. The player still spawns facing -Z while the course runs along +X, so it starts 90 degrees off and the sprint-only bot runs off the side; turn right to see the next platform. Short course: 12 platforms, 5 checkpoints. No tests beyond the build. Packaged from PowerShell (path-casing build issue). System fonts only."
+  },
+  "fixRounds": [
+    {
+      "issue": "Production build in headless Chrome: holding Shift+W for 12 s never moved the player; only a grey floor and distant boxes were visible from spawn, with no course in view.",
+      "at": "2026-12-22T11:04:19.379Z"
+    }
+  ],
+  "notes": ""
+}
