@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WHITE NOON</title>
+    <meta name="description" content="A first-person rooftop run through a white city at noon." />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <!-- Linked here as well as imported by main.ts, so the loading state is styled before any script runs. -->
+    <script type="module" crossorigin src="./assets/index-9QPPXHhW.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B6aNe34w.css">
+  </head>
+  <body>
+    <!-- The wordmark is drawn, not typeset, so it looks the same on every system. Both O's are dials at noon. -->
+    <svg class="defs" width="0" height="0" aria-hidden="true">
+      <symbol id="wordmark" viewBox="0 0 414 220">
+        <path
+          fill="currentColor"
+          d="M0 2h21.5l17.25 61.6L56 2h21.5l17.25 61.6L112 2h21.5l-28 100H84L66.75 40.4 49.5 102H28z
+             M142 2h20v40h40V2h20v100h-20V60h-40v42h-20z
+             M236 2h20v100h-20z
+             M265 2h76v18h-28v82h-20V20h-28z
+             M350 2h64v18h-44v23.5h38v17h-38V84h44v18h-64z"
+        />
+        <path
+          fill="currentColor"
+          fill-rule="evenodd"
+          d="M0 118h23.5L66 187.5V118h20v100H62.5L20 148.5V218H0z
+             M151 116a52 52 0 1 1 0 104a52 52 0 1 1 0-104zM151 136a32 32 0 1 0 0 64a32 32 0 1 0 0-64z
+             M263 116a52 52 0 1 1 0 104a52 52 0 1 1 0-104zM263 136a32 32 0 1 0 0 64a32 32 0 1 0 0-64z
+             M328 118h23.5L394 187.5V118h20v100h-23.5L348 148.5V218h-20z"
+        />
+        <path class="wordmark-hands" d="M147.5 141h7v31h-7zM259.5 141h7v31h-7z" />
+      </symbol>
+    </svg>
+
+    <div id="app">
+      <div id="view"></div>
+      <div id="ui"></div>
+      <!-- Shown until #ui has content (see main.css). -->
+      <div class="loader">
+        <svg class="wordmark" role="img" aria-label="White Noon"><use href="#wordmark" /></svg>
+        <p class="loader-status" role="status">Building the city</p>
+        <div class="loader-hand"></div>
+        <noscript>
+          <p>White Noon runs on JavaScript. Please enable it for this page and reload.</p>
+        </noscript>
+      </div>
+    </div>
+  </body>
+</html>
