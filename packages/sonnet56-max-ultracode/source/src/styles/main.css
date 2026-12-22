@@ -1,0 +1,1215 @@
+/* Base page layout. The UI module extends this file. */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #0d1117;
+}
+
+#app,
+#app canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#ui {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* -------------------------------------------------------------------------------------------------
+   Interface: tokens and typography
+   One size drives everything (in em), so the layout scales from 1024x600 up to 4K.
+   ------------------------------------------------------------------------------------------------- */
+:root {
+  --vermilion: #e5321b;
+  --vermilion-deep: #bd2410;
+  --ink: #14181f;
+  --ink-soft: #3b424d;
+  --muted: #5f6773;
+  --rule: rgba(20, 24, 31, 0.13);
+  --mist: #f1f3f6;
+  --paper: rgba(255, 255, 255, 0.94);
+  --ui-size: clamp(13px, calc(6px + min(0.625vw, 1.111vh)), 40px);
+  --ui-font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+.hud,
+.hud-flash,
+.menu {
+  position: fixed;
+  inset: 0;
+  font-family: var(--ui-font);
+  font-size: var(--ui-size);
+  line-height: 1.4;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#ui [hidden] {
+  display: none !important;
+}
+
+.eyebrow,
+.subhead {
+  margin: 0;
+  font-size: 0.74em;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.subhead {
+  margin-bottom: 0.9em;
+}
+
+.heading {
+  margin: 0;
+  font-size: 2.2em;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.012em;
+}
+
+.key {
+  display: inline-block;
+  box-sizing: border-box;
+  min-width: 1.85em;
+  padding: 0.18em 0.45em 0.12em;
+  margin: 0 0.08em;
+  font-family: var(--ui-font);
+  font-size: 0.82em;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  vertical-align: 0.06em;
+  color: var(--ink);
+  background: linear-gradient(#fff, #edf0f4);
+  border: 1px solid rgba(20, 24, 31, 0.3);
+  border-bottom-width: 0.2em;
+  border-radius: 0.38em;
+}
+
+/* -------------------------------------------------------------------------------------------------
+   HUD
+   ------------------------------------------------------------------------------------------------- */
+.hud {
+  z-index: 10;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hud-chip {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.91);
+  border-radius: 0.5em;
+  box-shadow: 0 0.25em 1.3em rgba(10, 22, 46, 0.22);
+}
+
+.hud-crosshair {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0.34em;
+  height: 0.34em;
+  margin: -0.17em 0 0 -0.17em;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 0.11em rgba(14, 18, 28, 0.62);
+  transition:
+    transform 0.12s,
+    background-color 0.12s;
+}
+
+.hud-crosshair.is-ready {
+  background: var(--vermilion);
+  box-shadow: 0 0 0 0.07em #fff;
+  transform: scale(1.7);
+}
+
+.hud-progress {
+  top: 1.5em;
+  left: 1.5em;
+  min-width: 13.5em;
+  padding: 0.65em 1.2em 0.85em 1em;
+  border-left: 0.3em solid var(--vermilion);
+}
+
+.hud-eyebrow {
+  display: block;
+  font-size: 0.7em;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hud-section {
+  display: block;
+  font-size: 1.4em;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+/* The course as a line: stations are checkpoints. */
+.hud-ticks {
+  display: flex;
+  margin-top: 0.6em;
+}
+
+.hud-ticks i {
+  position: relative;
+  flex: 1;
+  height: 0.66em;
+}
+
+.hud-ticks i:last-child {
+  flex: 0 0 0.66em;
+}
+
+.hud-ticks i::before,
+.hud-ticks i::after {
+  content: '';
+  position: absolute;
+}
+
+.hud-ticks i::before {
+  left: 0;
+  top: 0;
+  width: 0.66em;
+  height: 0.66em;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: #fff;
+  border: 0.14em solid rgba(20, 24, 31, 0.3);
+  z-index: 1;
+}
+
+.hud-ticks i::after {
+  left: 0.33em;
+  right: -0.33em;
+  top: calc(0.33em - 1px);
+  height: 2px;
+  background: rgba(20, 24, 31, 0.18);
+}
+
+.hud-ticks i:last-child::after {
+  display: none;
+}
+
+.hud-ticks i.is-done::before {
+  background: var(--vermilion);
+  border-color: var(--vermilion);
+}
+
+.hud-ticks i.is-done::after {
+  background: var(--vermilion);
+}
+
+.hud-ticks i.is-current::before {
+  border: 0.2em solid var(--vermilion);
+  box-shadow: 0 0 0 0.2em rgba(229, 50, 27, 0.25);
+}
+
+.hud-clock {
+  top: 1.5em;
+  right: 1.5em;
+  min-width: 9.6em;
+  padding: 0.5em 1.1em 0.6em;
+  text-align: right;
+}
+
+.hud-time {
+  display: block;
+  font-size: 2em;
+  font-weight: 700;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-note {
+  display: block;
+  font-size: 0.76em;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-clock.is-idle .hud-time {
+  color: var(--muted);
+}
+
+.hud-toast {
+  position: absolute;
+  left: 50%;
+  top: 14%;
+  width: max-content;
+  min-width: 17em;
+  max-width: 90vw;
+  box-sizing: border-box;
+  padding: 0.75em 1.8em 0.85em;
+  text-align: center;
+  background: var(--paper);
+  border-top: 0.3em solid var(--vermilion);
+  border-radius: 0.5em;
+  box-shadow: 0 0.4em 1.8em rgba(10, 22, 46, 0.25);
+  transform: translateX(-50%);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s,
+    visibility 0.3s;
+}
+
+.hud-toast.is-visible {
+  opacity: 1;
+  visibility: visible;
+  animation: toast-in 0.34s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.hud-toast-eyebrow {
+  display: block;
+  font-size: 0.72em;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--vermilion-deep);
+}
+
+.hud-toast-title {
+  display: block;
+  font-size: 1.8em;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.hud-toast-meta {
+  display: flex;
+  justify-content: center;
+  gap: 1.4em;
+  font-weight: 600;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-toast-split.is-empty {
+  display: none;
+}
+
+.hud-tag {
+  position: absolute;
+  left: 50%;
+  top: 63%;
+  width: max-content;
+  padding: 0.3em 0.95em 0.3em 1.15em;
+  font-size: 0.92em;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #fff;
+  background: rgba(20, 24, 31, 0.86);
+  border-radius: 0.35em;
+  transform: translateX(-50%);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.25s,
+    visibility 0.25s;
+}
+
+.hud-tag.is-visible {
+  opacity: 1;
+  visibility: visible;
+  animation: toast-in 0.2s ease-out;
+}
+
+.hud-prompt {
+  left: 50%;
+  top: 56%;
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  width: max-content;
+  padding: 0.4em 1em 0.4em 0.45em;
+  font-weight: 700;
+  transform: translateX(-50%);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.12s,
+    visibility 0.12s;
+}
+
+.hud-prompt.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.hud-prompt .key {
+  font-size: 1em;
+  color: #fff;
+  background: var(--vermilion);
+  border-color: var(--vermilion-deep);
+}
+
+.hud-hint {
+  left: 50%;
+  bottom: 4.2em;
+  width: max-content;
+  max-width: min(46em, 90vw);
+  box-sizing: border-box;
+  padding: 0.55em 1.2em;
+  font-size: 1.04em;
+  font-weight: 600;
+  text-align: center;
+  transform: translateX(-50%);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.25s,
+    visibility 0.25s;
+}
+
+.hud-hint.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Out of the way of the hands during a vault or climb. No fade out: the move is over as soon as a fade is. */
+.hud-hint.is-aside {
+  opacity: 0;
+  visibility: hidden;
+  transition: none;
+}
+
+.hud-flow {
+  position: absolute;
+  left: 50%;
+  bottom: 1.3em;
+  display: grid;
+  gap: 0.3em;
+  justify-items: center;
+  width: 15em;
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.hud-flow.is-visible {
+  opacity: 1;
+}
+
+/* White ring plus dark keyline: the red fill stays readable even over red surfaces. */
+.hud-flow-track {
+  width: 100%;
+  height: 0.32em;
+  overflow: hidden;
+  border-radius: 1em;
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow:
+    0 0 0 0.11em #fff,
+    0 0 0 0.18em rgba(20, 24, 31, 0.38);
+}
+
+.hud-flow-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--vermilion);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+.hud-flow.is-full .hud-flow-track {
+  box-shadow:
+    0 0 0 0.11em #fff,
+    0 0 0.9em 0.14em rgba(229, 50, 27, 0.9);
+}
+
+.hud-flow-label {
+  font-size: 0.7em;
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow:
+    0 0 0.35em rgba(8, 14, 26, 0.9),
+    0 0.08em 0.15em rgba(8, 14, 26, 0.85);
+}
+
+.hud-fade {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #0a0d12;
+}
+
+.hud-fade-caption {
+  margin: 9em 0 0;
+  font-size: 0.9em;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.hud-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 48%, rgba(229, 50, 27, 0.6) 100%);
+  opacity: 0;
+}
+
+.hud-vignette.is-hit {
+  animation: hit 0.6s ease-out;
+}
+
+.hud-flash {
+  z-index: 30;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.78) 45%, rgba(229, 50, 27, 0.6) 100%);
+  opacity: 0;
+}
+
+.hud-flash.is-active {
+  animation: flash 1.15s ease-out forwards;
+}
+
+/* The pause card repeats what matters, so the whole overlay steps aside. Opacity, not just visibility:
+   children that are showing set `visibility: visible` themselves. */
+#ui:has(.menu[data-screen='pause']) .hud {
+  visibility: hidden;
+  opacity: 0;
+}
+
+/* -------------------------------------------------------------------------------------------------
+   Menus
+   ------------------------------------------------------------------------------------------------- */
+.menu {
+  z-index: 20;
+  overflow: auto;
+  pointer-events: auto;
+}
+
+.menu-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.menu--pause,
+.menu--finish,
+.menu--controls {
+  display: flex;
+  box-sizing: border-box;
+  padding: 1.5em;
+}
+
+.menu--pause .menu-scrim,
+.menu--finish .menu-scrim,
+.menu--controls .menu-scrim {
+  background: rgba(12, 20, 36, 0.46);
+}
+
+/* Main menu ------------------------------------------------------------------------------------- */
+.menu--main .menu-scrim {
+  background: linear-gradient(
+    90deg,
+    rgba(248, 249, 251, 0.95) 0,
+    rgba(248, 249, 251, 0.91) 22em,
+    rgba(248, 249, 251, 0.74) 31em,
+    rgba(248, 249, 251, 0) 42em
+  );
+}
+
+.menu-lead {
+  position: absolute;
+  left: 3.8em;
+  top: 50%;
+  width: 27em;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5em;
+  transform: translateY(-50%);
+}
+
+.title {
+  margin: 0.14em 0 0;
+  font-size: 4.7em;
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: -0.028em;
+  text-transform: uppercase;
+}
+
+.title span {
+  display: block;
+}
+
+.title-accent {
+  color: var(--vermilion);
+}
+
+/* The line itself: it enters from the edge of the screen and ends at a station. */
+.brand-line {
+  position: relative;
+  width: 20em;
+  height: 0.32em;
+  margin: 1.3em 0 1.1em -3.8em;
+  background: var(--vermilion);
+}
+
+.brand-line::after {
+  content: '';
+  position: absolute;
+  right: -0.55em;
+  top: 50%;
+  width: 1.1em;
+  height: 1.1em;
+  margin-top: -0.55em;
+  box-sizing: border-box;
+  border: 0.28em solid var(--vermilion);
+  border-radius: 50%;
+  background: #fff;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 1.14em;
+  color: var(--ink-soft);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65em;
+}
+
+.menu-lead .actions {
+  width: 19em;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  width: 100%;
+  margin: 0;
+  padding: 0.7em 1.1em;
+  font-family: var(--ui-font);
+  font-size: 1em;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: left;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(20, 24, 31, 0.22);
+  border-radius: 0.45em;
+  cursor: pointer;
+  transition:
+    background-color 0.12s,
+    border-color 0.12s,
+    transform 0.12s;
+}
+
+.button:hover {
+  background: #fff;
+  border-color: var(--ink);
+  transform: translateX(0.25em);
+}
+
+.button:active {
+  transform: translateX(0.25em) scale(0.99);
+}
+
+.button:focus-visible {
+  outline: 0.18em solid var(--ink);
+  outline-offset: 0.16em;
+}
+
+.button--primary {
+  padding: 0.72em 0.95em;
+  font-size: 1.24em;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--vermilion);
+  border-color: var(--vermilion);
+}
+
+.button--primary:hover {
+  background: var(--vermilion-deep);
+  border-color: var(--vermilion-deep);
+}
+
+.button-arrow {
+  width: 1.3em;
+  height: 1.3em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.best {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9em;
+  margin: 0;
+}
+
+.best strong {
+  font-size: 1.55em;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.menu-footnote {
+  position: absolute;
+  left: 4.5em;
+  bottom: 1.3em;
+  margin: 0;
+  font-size: 0.85em;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: pre;
+}
+
+.card {
+  background: var(--paper);
+  border-radius: 0.7em;
+  box-shadow: 0 1.2em 3.6em rgba(6, 14, 32, 0.3);
+}
+
+.card--settings {
+  position: absolute;
+  right: 2.4em;
+  bottom: 2.4em;
+  width: 25em;
+  box-sizing: border-box;
+  padding: 1.25em 1.5em 1.35em;
+}
+
+/* Settings -------------------------------------------------------------------------------------- */
+.settings {
+  display: grid;
+  gap: 0.5em;
+}
+
+.settings .subhead {
+  margin-bottom: 0.25em;
+}
+
+.setting {
+  display: grid;
+  grid-template-columns: 9.4em minmax(0, 1fr) 3.5em;
+  align-items: center;
+  gap: 0.8em;
+  min-height: 2.15em;
+}
+
+.setting-name {
+  font-size: 0.95em;
+  font-weight: 600;
+}
+
+.setting-value {
+  font-size: 0.9em;
+  font-weight: 700;
+  text-align: right;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.setting--choice .segmented {
+  grid-column: 2 / -1;
+  justify-self: end;
+}
+
+.segmented {
+  display: inline-flex;
+  gap: 0.18em;
+  padding: 0.18em;
+  background: var(--mist);
+  border: 1px solid var(--rule);
+  border-radius: 0.5em;
+}
+
+.segment {
+  position: relative;
+  cursor: pointer;
+}
+
+.segment input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.segment span {
+  display: block;
+  min-width: 4.8em;
+  padding: 0.2em 0.8em;
+  font-size: 0.9em;
+  font-weight: 700;
+  text-align: center;
+  color: var(--ink-soft);
+  border-radius: 0.38em;
+}
+
+.segment:hover span {
+  color: var(--ink);
+  background: #fff;
+}
+
+.segment input:checked + span {
+  color: #fff;
+  background: var(--ink);
+}
+
+.segment input:focus-visible + span {
+  outline: 0.18em solid var(--vermilion);
+  outline-offset: 0.12em;
+}
+
+.slider {
+  width: 100%;
+  height: 1.5em;
+  margin: 0;
+  /* Inputs do not inherit the font size, and everything here is sized in em. */
+  font-size: inherit;
+  background: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+.slider::-webkit-slider-runnable-track {
+  height: 0.3em;
+  border-radius: 1em;
+  background: linear-gradient(90deg, var(--vermilion) calc(var(--fill, 0) * 100%), rgba(20, 24, 31, 0.16) 0);
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 1.05em;
+  height: 1.05em;
+  margin-top: -0.375em;
+  box-sizing: border-box;
+  border: 0.22em solid var(--ink);
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.1s;
+}
+
+.slider:hover::-webkit-slider-thumb {
+  transform: scale(1.15);
+}
+
+.slider::-moz-range-track {
+  height: 0.3em;
+  border-radius: 1em;
+  background: rgba(20, 24, 31, 0.16);
+}
+
+.slider::-moz-range-progress {
+  height: 0.3em;
+  border-radius: 1em;
+  background: var(--vermilion);
+}
+
+.slider::-moz-range-thumb {
+  width: 1.05em;
+  height: 1.05em;
+  box-sizing: border-box;
+  border: 0.22em solid var(--ink);
+  border-radius: 50%;
+  background: #fff;
+}
+
+.slider:focus-visible {
+  outline: 0.18em solid var(--vermilion);
+  outline-offset: 0.2em;
+  border-radius: 0.3em;
+}
+
+/* Pause, controls and finish cards -------------------------------------------------------------- */
+.card--pause,
+.card--controls,
+.card--finish {
+  margin: auto;
+  box-sizing: border-box;
+  border-top: 0.35em solid var(--vermilion);
+}
+
+.card--pause {
+  width: min(48em, 100%);
+  padding: 1.5em 2em 1.8em;
+}
+
+.card-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5em;
+  margin-bottom: 1.25em;
+  padding-bottom: 1em;
+  border-bottom: 1px solid var(--rule);
+}
+
+.card-time {
+  text-align: right;
+}
+
+.card-time strong {
+  display: block;
+  font-size: 2.1em;
+  font-weight: 800;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.pause-grid {
+  display: grid;
+  grid-template-columns: 17em minmax(0, 1fr);
+  gap: 2em;
+  align-items: start;
+}
+
+.pause-settings {
+  padding-left: 2em;
+  border-left: 1px solid var(--rule);
+}
+
+.card--controls {
+  width: min(60em, 100%);
+  padding: 1.4em 2em 1.6em;
+}
+
+.card--controls .card-header .button {
+  width: auto;
+  min-width: 9em;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 1.1em 2.6em;
+}
+
+.bindings,
+.techniques {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bindings li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 0.28em 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.bindings-keys {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.bindings-action {
+  font-weight: 600;
+  text-align: right;
+  color: var(--ink-soft);
+}
+
+.techniques li {
+  margin-bottom: 0.55em;
+  padding: 0.1em 0 0.1em 0.9em;
+  border-left: 0.22em solid var(--vermilion);
+}
+
+.techniques strong {
+  display: block;
+  font-weight: 800;
+}
+
+.techniques p {
+  margin: 0;
+  font-size: 0.93em;
+  color: var(--ink-soft);
+}
+
+.controls-warning {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 0.65em 1em;
+  font-size: 0.93em;
+  font-weight: 600;
+  background: #fdedea;
+  border: 1px solid rgba(229, 50, 27, 0.35);
+  border-radius: 0.45em;
+}
+
+.card--finish {
+  width: min(52em, 100%);
+  padding: 1.6em 2.2em 1.8em;
+}
+
+.finish-header {
+  margin-bottom: 1.2em;
+  padding-bottom: 1em;
+  border-bottom: 1px solid var(--rule);
+}
+
+.finish-title {
+  margin: 0.1em 0 0;
+  font-size: 3.3em;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+
+.finish-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 2.6em;
+}
+
+.finish-time {
+  display: block;
+  font-size: 3.7em;
+  font-weight: 800;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.finish-compare {
+  margin: 0.15em 0 0.9em;
+  font-size: 0.93em;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.finish-compare.is-better {
+  color: var(--vermilion-deep);
+}
+
+.stat {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  padding: 0.3em 0;
+  border-top: 1px solid var(--rule);
+}
+
+.stat .eyebrow {
+  min-width: 7.5em;
+}
+
+.stat strong {
+  font-size: 1.4em;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.badge {
+  margin-left: auto;
+  padding: 0.12em 0.75em;
+  font-size: 0.74em;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--vermilion);
+  border-radius: 0.3em;
+}
+
+.splits {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.splits li {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 0.32em 0 0.32em 1.6em;
+  font-weight: 600;
+}
+
+.splits li::before,
+.splits li::after {
+  content: '';
+  position: absolute;
+  left: 0;
+}
+
+.splits li::before {
+  top: 50%;
+  width: 0.7em;
+  height: 0.7em;
+  margin-top: -0.35em;
+  box-sizing: border-box;
+  border: 0.18em solid var(--vermilion);
+  border-radius: 50%;
+  background: #fff;
+  z-index: 1;
+}
+
+.splits li::after {
+  left: calc(0.35em - 1px);
+  top: 50%;
+  width: 2px;
+  height: 100%;
+  background: var(--vermilion);
+}
+
+.splits li:last-child::after {
+  display: none;
+}
+
+.splits li:last-child::before {
+  background: var(--vermilion);
+}
+
+.splits-time {
+  font-variant-numeric: tabular-nums;
+}
+
+.actions--row {
+  flex-direction: row;
+  gap: 0.9em;
+  margin-top: 1.5em;
+}
+
+.actions--row .button {
+  width: auto;
+  min-width: 13em;
+}
+
+/* Top centre is clear of every panel. */
+.menu-notice {
+  position: fixed;
+  left: 50%;
+  top: 1.2em;
+  width: max-content;
+  max-width: 90vw;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0.7em 1.2em;
+  font-weight: 600;
+  color: #fff;
+  background: var(--ink);
+  border-left: 0.3em solid var(--vermilion);
+  border-radius: 0.45em;
+  box-shadow: 0 0.5em 2em rgba(6, 14, 32, 0.4);
+  transform: translateX(-50%);
+}
+
+.menu-lead,
+.card {
+  animation: rise 0.34s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* -------------------------------------------------------------------------------------------------
+   Motion
+   `translate` is used for entrances so it composes with the transforms that position elements.
+   ------------------------------------------------------------------------------------------------- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 0.9em;
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    translate: 0 -0.7em;
+  }
+}
+
+@keyframes hit {
+  0% {
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes flash {
+  0% {
+    opacity: 0;
+  }
+  9% {
+    opacity: 0.82;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes flash-soft {
+  0% {
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-lead,
+  .card,
+  .hud-toast.is-visible,
+  .hud-tag.is-visible {
+    animation: none;
+  }
+
+  .button,
+  .hud-crosshair,
+  .slider::-webkit-slider-thumb {
+    transition: none;
+  }
+
+  .button:hover,
+  .button:active {
+    transform: none;
+  }
+
+  .hud-flash.is-active {
+    animation: flash-soft 0.9s linear forwards;
+  }
+
+  .hud-vignette.is-hit {
+    animation-duration: 1.2s;
+  }
+}
