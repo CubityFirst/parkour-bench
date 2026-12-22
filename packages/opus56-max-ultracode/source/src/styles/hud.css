@@ -1,0 +1,148 @@
+/* Everything here has to read over pure white roofs, dark glass and bright sky, so words sit on solid plates. */
+.hud {
+  position: absolute;
+  inset: 0;
+  color: var(--ink);
+  font-weight: 600;
+}
+.ready .has-menu .hud {
+  visibility: hidden;
+}
+
+.crosshair {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  margin: -2px;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.9);
+}
+
+/* --- Clock and momentum, on a mast of their own --------------------------------------------------------------------- */
+
+.instruments {
+  position: absolute;
+  top: 2rem;
+  left: 2.25rem;
+}
+.clock {
+  --height: 2.25rem;
+  --tip: calc(var(--height) * var(--fly) * 0.5);
+  display: inline-flex;
+  align-items: center;
+  height: var(--height);
+  padding: 0 calc(var(--tip) + 0.25rem) 0 0.875rem;
+  background: var(--paper);
+  font-size: 1.5rem;
+}
+.figure {
+  width: 1ch;
+  text-align: center;
+}
+
+.momentum {
+  --line: round(0.125rem, 1px);
+  --travel: 8rem;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.momentum-line {
+  width: var(--line);
+  height: calc(var(--travel) + 5rem);
+  background: var(--ink);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.9);
+}
+.momentum-flag {
+  position: absolute;
+  top: 2.75rem;
+  left: var(--line);
+  width: 1.75rem;
+  overflow: visible;
+  transform: translateY(calc((1 - var(--raised)) * var(--travel)));
+  will-change: transform;
+}
+/* The light edge keeps the dark cloth visible in front of dark glass. The path is open, so the mast side has none. */
+.momentum-cloth {
+  fill: var(--ink);
+  stroke: var(--paper);
+  stroke-width: 2.5px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  vector-effect: non-scaling-stroke;
+  transform: skewY(calc((1 - var(--wind)) * 55deg)) scaleX(calc(0.5 + 0.5 * var(--wind)));
+  transition: transform 200ms, fill 120ms;
+}
+.is-full .momentum-cloth {
+  fill: var(--red);
+  transform: scaleX(1.9);
+}
+.is-still .momentum-cloth {
+  transform: none;
+}
+
+/* --- What to press ------------------------------------------------------------------------------------------------- */
+
+.plate {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--paper);
+  opacity: 0;
+  transition: opacity 120ms;
+}
+.plate.is-shown {
+  opacity: 1;
+}
+.prompt {
+  top: calc(50% + 1rem);
+  left: calc(50% + 1.5rem);
+  height: 2.25rem;
+  padding: 0 0.75rem;
+}
+.hint {
+  bottom: 15%;
+  height: 2.75rem;
+  padding: 0 1rem;
+  font-size: 1.125rem;
+}
+.hint,
+.checkpoint {
+  right: 0;
+  left: 0;
+  width: fit-content;
+  margin: 0 auto;
+}
+
+/* --- Checkpoint reached -------------------------------------------------------------------------------------------- */
+
+.checkpoint {
+  --height: 3.25rem;
+  --tip: calc(var(--height) * var(--fly) * 0.5);
+  --drift: -0.75rem;
+  position: absolute;
+  top: 14%;
+  display: flex;
+  align-items: center;
+  gap: 1.125rem;
+  height: var(--height);
+  padding-right: calc(var(--tip) + 0.25rem);
+  background: var(--paper);
+  font-size: 1.5rem;
+  opacity: 0;
+}
+.checkpoint-count {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: 0 1rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+.is-still .checkpoint {
+  --drift: 0px;
+}

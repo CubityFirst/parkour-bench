@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="HALYARD: a first-person rooftop running game. Sprint, jump, slide, vault and wall-run across a bright white city." />
+    <meta name="theme-color" content="#ffffff" />
+    <title>HALYARD</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f3f5f7'/%3E%3Cpath d='M9 28V4l16 7-16 7' fill='%23e3121a'/%3E%3C/svg%3E" />
+    <style>:root{--ink:#10161c;--paper:#fff;--grey:#56626d;--rule:#d5dbe1;--red:#e3121a;--face:Bahnschrift, "DIN Alternate", system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;--glide:cubic-bezier(.16, 1, .3, 1);--mast:round(.1875rem, 1px);--title-sheet:round(clamp(18rem, min(41vw, 72vh), 52rem), 1px);--word-top:round(21vh, 1px);--start-top:round(46vh, 1px);--word-height:round(var(--title-sheet) * .152, 1px);--margin:round(var(--title-sheet) - var(--word-height) * 5.9, 1px);--fly:1.65;font-size:round(clamp(14px,8px + 1.1vh,26px),1px)}body{background:var(--paper);color:var(--ink);font-family:var(--face);margin:0;overflow:hidden}.symbols{position:absolute}.word{top:var(--word-top);left:var(--margin);width:calc(var(--word-height) * 5.82);height:var(--word-height);fill:var(--ink);position:absolute}.pennant{fill:var(--red);display:block;overflow:visible}#loading{z-index:2;background:var(--paper);position:fixed;inset:0}.loading-sky{inset:0 0 0 var(--title-sheet);background:var(--paper);transform-origin:0 0;transition:transform .65s var(--glide);position:absolute}.loading-mast{top:0;bottom:0;left:var(--title-sheet);width:var(--mast);background:var(--ink);position:absolute}.loading-note{top:var(--start-top);left:var(--margin);background:var(--paper);color:var(--grey);margin:0;padding-right:2rem;font-size:1.125rem;line-height:3rem;position:absolute}.loading-hoist{top:var(--word-top);left:calc(var(--title-sheet) + var(--mast));will-change:transform;animation:8s cubic-bezier(.06,.7,.2,1) both hoist;position:absolute}.loading-hoist .pennant{width:calc(var(--word-height) * var(--fly));height:var(--word-height);transform-origin:0;will-change:transform;animation:.7s ease-in-out infinite alternate flutter}@keyframes hoist{0%{transform:translateY(80vh)}to{transform:translateY(4vh)}}@keyframes flutter{0%{transform:skewY(-2.5deg)}to{transform:skewY(2.5deg)}}.ready #loading{z-index:0;visibility:hidden}.ready .loading-sky{visibility:visible;transform:scaleX(0)}@media (prefers-reduced-motion:reduce){.loading-hoist,.loading-hoist .pennant{animation:none}.loading-sky{transition:opacity .3s}.ready .loading-sky{opacity:0;transform:none}}</style>
+    <script type="module" crossorigin src="./assets/index-CeDkpGD2.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DWT7wVvR.css">
+  </head>
+  <body>
+    <canvas id="view" tabindex="-1" role="img" aria-label="The city from the runner's point of view"></canvas>
+    <div id="ui"></div>
+
+    <svg class="symbols" width="0" height="0" aria-hidden="true">
+      <symbol id="halyard" viewBox="0 0 582 100">
+        <path d="M0 0H24V39H56V0H80V100H56V60H24V100H0ZM85 100 117 0H147L179 100H153.5L147.5 80H116.5L110.5 100ZM122.5 61H141.5L132 30ZM186 0H210V79H248V100H186ZM231 0H258L277 37 296 0H323L289 62V100H265V62ZM304 100 336 0H366L398 100H372.5L366.5 80H335.5L329.5 100ZM341.5 61H360.5L351 30ZM404 0H450C472 0 484 11 484 31 484 45 477.5 55 465 59L488 100H460.5L440 62H428V100H404ZM428 20V43H448C456 43 460 39 460 31.5 460 24 456 20 448 20ZM496 0H534C564 0 582 19 582 50S564 100 534 100H496ZM520 21V79H533C549 79 557 69 557 50S549 21 533 21Z" />
+      </symbol>
+    </svg>
+
+    <div id="loading">
+      <div class="loading-sky"></div>
+      <svg class="word" role="img" aria-label="HALYARD"><use href="#halyard" /></svg>
+      <div class="loading-mast"></div>
+      <div class="loading-hoist">
+        <svg class="pennant" viewBox="0 0 165 100" aria-hidden="true"><path d="M0 0 165 50 0 100Z" /></svg>
+      </div>
+      <p class="loading-note" role="status">Building the city</p>
+      <noscript><p class="loading-note">HALYARD needs JavaScript to run.</p></noscript>
+    </div>
+    <script>
+      // Once the sky has cleared, the loading screen has nothing left to do.
+      document.querySelector('.loading-sky').ontransitionend = () => document.querySelector('#loading').remove();
+    </script>
+
+  </body>
+</html>

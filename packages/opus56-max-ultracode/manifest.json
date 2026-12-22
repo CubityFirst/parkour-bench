@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "slug": "opus56-max-ultracode",
+  "title": "HALYARD",
+  "blurb": "Rooftop run with wall runs, vaults and a cable ride; checked from 20 to 240 fps",
+  "model": {
+    "family": "Opus 5.6",
+    "id": "claude-opus-5-6",
+    "provider": "claudeAgent",
+    "effort": "max-ultracode"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-22T04:25:43.095Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "halyard.settings"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "HALYARD (Ultracode): five workflows (two build workflows cut short by a gateway outage and finished by hand, three review rounds); fixed parapet vaults into the street, wall-run falls and a late cable grab. 98 tests; scripted run 60.8 s in Chrome, Edge and Firefox; identical from 20 to 240 fps; 0 stuck in 86,205 drops. 0 fix rounds."
+  },
+  "fixRounds": [],
+  "notes": ""
+}
