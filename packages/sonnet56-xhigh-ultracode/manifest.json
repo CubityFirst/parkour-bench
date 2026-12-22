@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "sonnet56-xhigh-ultracode",
+  "title": "CINNABAR",
+  "blurb": "Rooftop time trial over Meridian Heights with wall runs, a cable ride and launch ramps",
+  "model": {
+    "family": "Sonnet 5.6",
+    "id": "claude-sonnet-5-6",
+    "provider": "claudeAgent",
+    "effort": "xhigh-ultracode"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-22T01:57:19.069Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "cinnabar.records.v1",
+    "cinnabar.settings.v1"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "CINNABAR (Meridian Heights, Ultracode): build workflow (cut short by rate limit, six files finished by hand) plus two agent review rounds; fixed late-jump deaths by walls, a stuck pause screen, missed jumps awarding checkpoints and a lost final ledge grab. 36 tests, 16/16 browser checks; scripted run 52.2 s, no falls. 0 fix rounds."
+  },
+  "fixRounds": [],
+  "notes": ""
+}
