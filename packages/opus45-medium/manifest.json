@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "slug": "opus45-medium",
+  "title": "SKYLINE RUSH",
+  "blurb": "Six sections from tutorial rooftop to a finish arch, with slide bars and a wall-run gap.",
+  "model": {
+    "family": "Opus 4.5",
+    "id": "claude-opus-4-5",
+    "provider": "claudeAgent",
+    "effort": "medium"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-22T11:04:52.889Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "skyline-best-time",
+    "skyline-settings"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "SKYLINE RUSH. 1 fix round (player fell through floors; collision now snaps to surfaces after the move). After the fix the idle player stays on the start roof and the sprint-only tile bot runs into the first gap and respawns. No tests beyond the build plus the fix round's own position check. Grey city, dark menu. System fonts only."
+  },
+  "fixRounds": [
+    {
+      "issue": "Production build in headless Chrome: with no input the player dropped through the starting roof within about 2 s; holding Shift+W they ran briefly, ended up under the roof, respawned and fell through again every ~2 s.",
+      "at": "2026-12-22T11:05:19.743Z"
+    }
+  ],
+  "notes": ""
+}

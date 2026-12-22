@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SKYLINE RUSH</title>
+  <link rel="stylesheet" href="/src/styles/main.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Main Menu -->
+    <div id="main-menu" class="screen">
+      <div class="menu-content">
+        <h1 class="game-title">SKYLINE<span class="accent">RUSH</span></h1>
+        <p class="tagline">Run. Jump. Flow.</p>
+        <div class="menu-buttons">
+          <button id="start-btn" class="menu-btn primary">START RUN</button>
+          <button id="controls-btn" class="menu-btn">CONTROLS</button>
+        </div>
+        <div class="settings">
+          <label>
+            Mouse Sensitivity
+            <input type="range" id="sensitivity" min="0.1" max="2" step="0.1" value="1">
+          </label>
+          <label>
+            <input type="checkbox" id="reduce-motion"> Reduce Camera Motion
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controls Screen -->
+    <div id="controls-screen" class="screen hidden">
+      <div class="controls-content">
+        <h2>CONTROLS</h2>
+        <div class="controls-grid">
+          <div class="control-item"><span class="key">W A S D</span> Move</div>
+          <div class="control-item"><span class="key">MOUSE</span> Look</div>
+          <div class="control-item"><span class="key">SHIFT</span> Sprint</div>
+          <div class="control-item"><span class="key">SPACE</span> Jump</div>
+          <div class="control-item"><span class="key">CTRL</span> Slide</div>
+          <div class="control-item"><span class="key">E</span> Vault</div>
+          <div class="control-item"><span class="key">R</span> Restart Checkpoint</div>
+          <div class="control-item"><span class="key">ESC</span> Pause</div>
+        </div>
+        <button id="back-btn" class="menu-btn">BACK</button>
+      </div>
+    </div>
+
+    <!-- HUD -->
+    <div id="hud" class="hidden">
+      <div class="crosshair"></div>
+      <div id="timer">0:00.00</div>
+      <div id="checkpoint-notification" class="notification hidden">CHECKPOINT</div>
+      <div id="hint" class="hint hidden"></div>
+    </div>
+
+    <!-- Pause Menu -->
+    <div id="pause-menu" class="screen hidden">
+      <div class="pause-content">
+        <h2>PAUSED</h2>
+        <button id="resume-btn" class="menu-btn primary">RESUME</button>
+        <button id="restart-btn" class="menu-btn">RESTART</button>
+        <button id="quit-btn" class="menu-btn">QUIT TO MENU</button>
+      </div>
+    </div>
+
+    <!-- Finish Screen -->
+    <div id="finish-screen" class="screen hidden">
+      <div class="finish-content">
+        <h2>LEVEL COMPLETE</h2>
+        <div id="final-time" class="big-time">0:00.00</div>
+        <div id="best-time" class="best-time"></div>
+        <button id="finish-restart-btn" class="menu-btn primary">RUN AGAIN</button>
+        <button id="finish-menu-btn" class="menu-btn">MAIN MENU</button>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

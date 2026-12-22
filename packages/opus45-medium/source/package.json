@@ -1,0 +1,20 @@
+{
+  "name": "skyline-rush",
+  "version": "1.0.0",
+  "description": "A first-person parkour game set on futuristic rooftops",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@types/three": "^0.188.0",
+    "playwright": "^1.66.1",
+    "typescript": "^5.3.3",
+    "vite": "^5.0.11"
+  },
+  "dependencies": {
+    "three": "^0.160.0"
+  }
+}
