@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "slug": "fable52-max",
+  "title": "PARAPET",
+  "blurb": "Race six rooftop sections of Meridian Heights, with wall runs, vaults and a zip line.",
+  "model": {
+    "family": "Fable 5.2",
+    "id": "claude-fable-5-2",
+    "provider": "claudeAgent",
+    "effort": "max"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-22T13:36:05.479Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "parapet.best",
+    "parapet.settings",
+    "parapet.splits"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "PARAPET: six-section rooftop time trial (Meridian Heights) with vaults, wall runs and a rideable zip line. Headless check: stands on the roof, sprints, and stops at the first waist-high unit until vaulted. No page or console errors."
+  },
+  "fixRounds": [],
+  "notes": ""
+}

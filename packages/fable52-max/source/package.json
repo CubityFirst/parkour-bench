@@ -1,0 +1,27 @@
+{
+  "name": "parapet",
+  "private": true,
+  "version": "1.0.0",
+  "description": "PARAPET - a first-person rooftop parkour time trial built with Three.js, TypeScript and Vite.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc",
+    "test": "node tests/run-all.ts",
+    "test:browser": "node tests/browser/smoke.ts"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/three": "^0.188.0",
+    "typescript": "~7.1.2",
+    "vite": "^8.4.5"
+  }
+}
