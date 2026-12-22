@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "slug": "fable52-xhigh-ultracode",
+  "title": "UPDRAFT",
+  "blurb": "Seven sections and six checkpoints over a 630 m line of white roofs and glass towers.",
+  "model": {
+    "family": "Fable 5.2",
+    "id": "claude-fable-5-2",
+    "provider": "claudeAgent",
+    "effort": "xhigh-ultracode"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-22T11:36:39.796Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "updraft.bestSplits.v1",
+    "updraft.bestTime.v1",
+    "updraft.settings.v1"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "UPDRAFT. 0 fix rounds (several resumes after rate limits and a gateway error; Ultracode workflows for build, review, fix, finishing and closing rounds). Seven sections, six checkpoints, about 630 m. 727 tests; production build played to the finish by key and mouse events in 61.5 s with 0 respawns; 3000 of 3000 human-model runs inside 60-120 s; 90,000 random-play episodes with no strand or wedge. Known leftovers: 43 of 35,595 sweep runs sprinting backward with E mashed end off the roof; bronze tower and teal duct top still strong. Deleted its own 5.4 GB .scratch and the unused tsx dependency. Fullscreen-while-playing is on by default. System fonts only."
+  },
+  "fixRounds": [],
+  "notes": ""
+}
