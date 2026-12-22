@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SKYLINE SPRINT</title>
+  <script type="module" crossorigin src="./assets/index-0gd9qo2i.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-i82ZPcIA.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="game-canvas"></canvas>
+
+    <div id="menu" class="overlay">
+      <div class="menu-content">
+        <h1>SKYLINE<span class="accent">SPRINT</span></h1>
+        <p class="tagline">Rooftop Parkour</p>
+        <button id="start-btn" class="menu-btn">START RUN</button>
+        <button id="controls-btn" class="menu-btn secondary">CONTROLS</button>
+        <div class="settings">
+          <label>
+            <span>Mouse Sensitivity</span>
+            <input type="range" id="sensitivity" min="0.1" max="2" step="0.1" value="1">
+          </label>
+          <label>
+            <span>Camera Motion</span>
+            <input type="checkbox" id="camera-motion" checked>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div id="controls-screen" class="overlay hidden">
+      <div class="menu-content">
+        <h2>CONTROLS</h2>
+        <div class="controls-grid">
+          <div class="control"><span class="key">W A S D</span><span>Move</span></div>
+          <div class="control"><span class="key">MOUSE</span><span>Look</span></div>
+          <div class="control"><span class="key">SHIFT</span><span>Sprint</span></div>
+          <div class="control"><span class="key">SPACE</span><span>Jump</span></div>
+          <div class="control"><span class="key">CTRL</span><span>Slide</span></div>
+          <div class="control"><span class="key">E</span><span>Vault</span></div>
+          <div class="control"><span class="key">R</span><span>Restart</span></div>
+          <div class="control"><span class="key">ESC</span><span>Pause</span></div>
+        </div>
+        <button id="back-btn" class="menu-btn">BACK</button>
+      </div>
+    </div>
+
+    <div id="hud" class="hidden">
+      <div id="crosshair"></div>
+      <div id="timer">00:00.00</div>
+      <div id="checkpoint-notification" class="hidden">CHECKPOINT</div>
+      <div id="hint" class="hidden"></div>
+    </div>
+
+    <div id="pause-menu" class="overlay hidden">
+      <div class="menu-content">
+        <h2>PAUSED</h2>
+        <button id="resume-btn" class="menu-btn">RESUME</button>
+        <button id="restart-btn" class="menu-btn secondary">RESTART</button>
+        <button id="quit-btn" class="menu-btn secondary">QUIT TO MENU</button>
+      </div>
+    </div>
+
+    <div id="finish-screen" class="overlay hidden">
+      <div class="menu-content">
+        <h2>LEVEL <span class="accent">COMPLETE</span></h2>
+        <div id="finish-time" class="big-time">00:00.00</div>
+        <div id="best-time">Best: --:--.--</div>
+        <button id="finish-restart-btn" class="menu-btn">RUN AGAIN</button>
+        <button id="finish-menu-btn" class="menu-btn secondary">MAIN MENU</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
