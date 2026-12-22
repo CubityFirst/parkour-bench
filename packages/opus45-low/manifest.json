@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "opus45-low",
+  "title": "Skyline Runner",
+  "blurb": "Six sections from tutorial to final sprint, with red wall-run panels and a slide test.",
+  "model": {
+    "family": "Opus 4.5",
+    "id": "claude-opus-4-5",
+    "provider": "claudeAgent",
+    "effort": "low"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-22T10:54:43.083Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "skyline-runner-best",
+    "skyline-runner-settings"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Skyline Runner. 0 fix rounds. No tests beyond the build. Six named sections. Bug: the 'Click to Start' prompt is shown at run start and never hidden (hideClickToStart is never called), so it sits over the crosshair for the whole run. The sprint-only tile bot falls at the first gap. Grey-blue towers rather than a white city. System fonts only."
+  },
+  "fixRounds": [],
+  "notes": ""
+}
