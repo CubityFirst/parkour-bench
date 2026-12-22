@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "sonnet56-high-ultracode",
+  "title": "Vermilion Line",
+  "blurb": "Courier time trial across Calder Heights: seven stretches, a springboard and a zipline",
+  "model": {
+    "family": "Sonnet 5.6",
+    "id": "claude-sonnet-5-6",
+    "provider": "claudeAgent",
+    "effort": "high-ultracode"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-22T00:32:07.526Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "vermilion-line.best",
+    "vermilion-line.settings"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Vermilion Line (Calder Heights, Ultracode): review and fix agents used; fixed forward-hold gap skips, skippable wall runs, a fatal jump at the first wall-run hint and dropped mouse flicks. 60 tests; headless key-event run 65 s, no falls; sloppy bot still fell 3x at turns. 0 fix rounds."
+  },
+  "fixRounds": [],
+  "notes": ""
+}
