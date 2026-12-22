@@ -34,6 +34,14 @@ export async function shoot({ url, outDir, start = 'start|play|run', headed = fa
       const button = page.getByRole('button', { name: new RegExp(start, 'i') }).first();
       // Some games show a loading screen before the menu; give the start button up to 20 s more.
       await button.waitFor({ state: 'visible', timeout: 20000 }).catch(() => {});
+      // Some menus fade or slide in after the button exists; let finite CSS/Web animations finish (up to 5 s).
+      await page
+        .waitForFunction(
+          () => document.getAnimations().every((a) => a.playState !== 'running' || a.effect?.getTiming().iterations === Infinity),
+          null,
+          { timeout: 5000 },
+        )
+        .catch(() => {});
       if (name === 'idle') {
         await page.screenshot({ path: join(outDir, 'menu.png') });
         result.frames.push('menu.png');
