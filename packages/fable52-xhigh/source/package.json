@@ -1,0 +1,24 @@
+{
+  "name": "loftline",
+  "private": true,
+  "version": "1.0.0",
+  "description": "LOFTLINE - a first-person rooftop parkour run across a city in the mist. Three.js + TypeScript + Vite.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx tests/sim.test.ts"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@types/three": "^0.188.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  }
+}

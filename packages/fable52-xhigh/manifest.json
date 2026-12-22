@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "fable52-xhigh",
+  "title": "LOFTLINE",
+  "blurb": "Six sections and 8 checkpoints through a misty city, following magenta guides to the gate.",
+  "model": {
+    "family": "Fable 5.2",
+    "id": "claude-fable-5-2",
+    "provider": "claudeAgent",
+    "effort": "xhigh"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-22T11:55:07.091Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "loftline.best.v1",
+    "loftline.settings.v1"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "LOFTLINE (same title as the Fable 5.2 low run). 0 fix rounds. Six sections, 8 checkpoints, finish gate; magenta guides, teal glass and a misty city by choice. 23 of 23 tests: scripted runner finishes using every move, 12 m gaps need the wall-run, no tunnelling at 70 m/s, identical at 30-360 fps; headless Chrome pass through the real input path. Perfect run 54.9 s, just under the 60-120 s target. No fullscreen or keyboard lock. System fonts only."
+  },
+  "fixRounds": [],
+  "notes": ""
+}
