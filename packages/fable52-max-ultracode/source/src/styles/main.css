@@ -1,0 +1,2086 @@
+/*
+ * SKIPSTOP interface: main menu, in-run display, pause menu and finish screen.
+ *
+ * The interface is printed matter laid over the view: Paper, Ink, Service Magenta and white in
+ * flat fields, with square corners and perfect circles. Nothing here uses a gradient, a shadow,
+ * a blur or a rotation, and every move runs along one axis.
+ *
+ *   1. Palette and tokens
+ *   2. Page, canvas and overlay
+ *   3. Shared pieces
+ *   4. In-run display
+ *   5. Menu panel
+ *   6. Sign rows and their controls
+ *   7. Key to the line
+ *   8. Finish screen
+ *   9. Short and narrow windows
+ *  10. Large displays
+ *  11. Reduced motion
+ */
+
+/* ------------------------------------------------------------------ 1. Palette and tokens */
+
+:root {
+  /* The palette, mirrored from src/core/Palette.ts. */
+  --paper: #f3eedf;
+  --ink: #10231d;
+  --signal: #e0059a;
+  --white: #ffffff;
+  --haze: #dcefe6;
+
+  /* Plates and tints are mixed from the palette, so no fifth colour can creep in. */
+  --ink-plate: color-mix(in srgb, var(--ink) 86%, transparent);
+  --ink-veil: color-mix(in srgb, var(--ink) 64%, transparent);
+  --ink-soft: color-mix(in srgb, var(--ink) 70%, var(--paper));
+  --ink-rule: color-mix(in srgb, var(--ink) 24%, var(--paper));
+  --paper-press: color-mix(in srgb, var(--ink) 8%, var(--paper));
+  --white-soft: color-mix(in srgb, var(--white) 58%, var(--ink));
+  --white-faint: color-mix(in srgb, var(--white) 18%, transparent);
+
+  --font: 'Bahnschrift', 'DIN Alternate', 'DIN Condensed', 'Roboto Condensed', 'Arial Narrow', 'Helvetica Neue', Arial,
+    system-ui, sans-serif;
+
+  /* Motion: mechanical, 120 to 240 ms. Section 11 sets the moving ones to zero. */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --fade: 140ms;
+  --move: 160ms;
+  --move-long: 240ms;
+  --wipe: 350ms;
+  --nudge: 8px;
+  --pulse: running;
+
+  /* Viewport units as seen from inside the overlay, which section 10 magnifies on large displays. */
+  --vw: 1vw;
+  --vh: 1vh;
+}
+
+/* ------------------------------------------------------------------ 2. Page, canvas and overlay */
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--haze);
+}
+
+#game {
+  display: block;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  outline: none;
+}
+
+/* The overlay never takes the mouse; only an open menu panel does. */
+#ui {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  color: var(--ink);
+  font-family: var(--font);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ------------------------------------------------------------------ 3. Shared pieces */
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* A key cap: Ink on Paper panels, Paper on the Ink plates of the in-run display. */
+.keycap {
+  box-sizing: border-box;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  min-width: 24px;
+  height: 24px;
+  padding: 1px 6px 0;
+  background: var(--ink);
+  color: var(--paper);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* Small caps label used above titles and values. */
+.brand-label {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+/* Time difference to the best run. Ahead is the route colour; behind is plain. Never red and green. */
+.chip {
+  box-sizing: border-box;
+  display: inline-grid;
+  place-items: center;
+  height: 26px;
+  padding: 1px 7px 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.chip.is-ahead {
+  background: var(--signal);
+  color: var(--white);
+}
+
+.chip.is-behind {
+  border: 1px solid var(--ink);
+  color: var(--ink);
+}
+
+/* The terminus: a double ring. */
+.terminus-mark {
+  position: relative;
+  box-sizing: border-box;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border: 3px solid currentColor;
+  border-radius: 50%;
+}
+
+.terminus-mark::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.boot-error {
+  position: absolute;
+  left: 24px;
+  top: 24px;
+  max-width: 420px;
+  margin: 0;
+  padding: 16px 20px;
+  border-left: 12px solid var(--signal);
+  background: var(--paper);
+  font-size: 16px;
+}
+
+/* ------------------------------------------------------------------ 4. In-run display */
+
+.hud {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  color: var(--white);
+}
+
+/* Being put back at a stop: the view dissolves into the haze and returns (60 ms in, 320 ms out). */
+.hud-flash {
+  position: absolute;
+  inset: 0;
+  background: var(--haze);
+  opacity: 0;
+  --flash-peak: 1;
+}
+
+.hud-flash.is-soft {
+  --flash-peak: 0.6;
+}
+
+.hud-flash.is-on {
+  animation: hud-flash 380ms linear both;
+}
+
+@keyframes hud-flash {
+  0% {
+    opacity: 0;
+  }
+  15.8% {
+    opacity: var(--flash-peak);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/*
+ * Crosshair: an 8 px ring. Its centre fills while E would do something. It is placed on whole
+ * pixels, so the ring stays sharp in windows of odd width or height.
+ */
+.hud-crosshair {
+  position: absolute;
+  left: calc(50% - 6px);
+  top: calc(50% - 6px);
+  left: calc(round(down, 50%, 1px) - 6px);
+  top: calc(round(down, 50%, 1px) - 6px);
+  width: 12px;
+  height: 12px;
+  overflow: visible;
+  opacity: 0.85;
+  transition: opacity var(--fade) linear;
+}
+
+.hud-crosshair-outline {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+
+.hud-crosshair-ring {
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 1.5;
+}
+
+.hud-crosshair-centre {
+  fill: var(--signal);
+  opacity: 0;
+}
+
+.hud-crosshair.is-live {
+  opacity: 1;
+}
+
+.hud-crosshair.is-live .hud-crosshair-centre {
+  opacity: 1;
+}
+
+.hud.is-finished .hud-crosshair {
+  opacity: 0;
+}
+
+/* Top centre: the clock, with the strip map hanging under it like the two parts of a sign. */
+.hud-top {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  right: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hud-cluster {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.hud-timer {
+  position: relative;
+  box-sizing: border-box;
+  height: 44px;
+  padding: 0 16px 0 12px;
+  border-left: 4px solid var(--signal);
+  background: var(--ink-plate);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* At the terminus the route colour floods the plate from its edge, like ink. */
+.hud-timer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--signal);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--move-long) var(--ease);
+}
+
+.hud-timer.is-final::before {
+  transform: scaleX(1);
+}
+
+.hud-clock {
+  position: relative;
+  display: flex;
+  padding-top: 3px;
+  transition: opacity var(--fade) linear;
+}
+
+.hud-timer.is-waiting .hud-clock {
+  opacity: 0.62;
+}
+
+/* Every character has its own fixed box, so a changing digit never moves its neighbours. */
+.hud-digit {
+  width: 0.6em;
+  text-align: center;
+}
+
+.hud-digit.is-mark {
+  width: 0.3em;
+}
+
+/* The strip hangs under the clock as the lower compartment of the same sign. */
+.hud-strip {
+  position: relative;
+  padding: 0 12px;
+  background: var(--ink-plate);
+}
+
+.hud-strip::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: var(--white-faint);
+}
+
+.hud-stops {
+  position: relative;
+  height: 28px;
+  padding-bottom: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* The line: pale ahead, route colour behind. */
+.hud-stops::before,
+.hud-line-done {
+  content: '';
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 13px;
+  height: 2px;
+}
+
+.hud-stops::before {
+  background: var(--white-soft);
+}
+
+.hud-line-done {
+  background: var(--signal);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--move-long) var(--ease);
+}
+
+.hud-stop {
+  position: relative;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  display: grid;
+  place-items: center;
+}
+
+.hud-stop-ring,
+.hud-stop-core {
+  grid-area: 1 / 1;
+  box-sizing: border-box;
+  border-radius: 50%;
+}
+
+/* A stop still ahead: a small pale ring. */
+.hud-stop-ring {
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--white-soft);
+  background: var(--ink);
+}
+
+.hud-stop-core {
+  width: 4px;
+  height: 4px;
+  background: var(--white);
+  opacity: 0;
+}
+
+/* The next stop: a white ring whose lamp blinks slowly. */
+.hud-stop.is-next .hud-stop-ring {
+  width: 12px;
+  height: 12px;
+  border-color: var(--white);
+}
+
+.hud-stop.is-next .hud-stop-core {
+  animation: hud-next 1.4s ease-in-out infinite;
+  animation-play-state: var(--pulse);
+}
+
+@keyframes hud-next {
+  0%,
+  100% {
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* A stop served: route colour inside a white border. */
+.hud-stop.is-served .hud-stop-ring {
+  width: 12px;
+  height: 12px;
+  border-color: var(--white);
+  background: var(--signal);
+}
+
+/* The terminus: a double ring. */
+.hud-stop.is-terminus .hud-stop-ring {
+  width: 16px;
+  height: 16px;
+}
+
+.hud-stop.is-terminus .hud-stop-core {
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--white-soft);
+  background: transparent;
+  opacity: 1;
+  animation: none;
+}
+
+.hud-stop.is-terminus.is-next .hud-stop-core {
+  border-color: var(--white);
+  animation: hud-terminus-next 1.4s ease-in-out infinite;
+  animation-play-state: var(--pulse);
+}
+
+@keyframes hud-terminus-next {
+  0%,
+  100% {
+    background-color: transparent;
+  }
+  50% {
+    background-color: var(--white);
+  }
+}
+
+.hud-stop.is-terminus.is-served .hud-stop-core {
+  border-color: var(--white);
+  background: var(--signal);
+}
+
+/* Momentum: a thin line along the foot of the strip that fills as flow builds. */
+.hud-pace {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  overflow: hidden;
+  background: var(--white-faint);
+  transition: background-color var(--move-long) linear;
+}
+
+.hud-pace.is-fed {
+  background: var(--white);
+  transition-duration: 0ms;
+}
+
+.hud-pace-fill {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-right: 2px solid var(--signal);
+  background: var(--signal);
+  transform: translateX(-100%);
+}
+
+/* The tip of the line is white while the pace is high enough to add to it. */
+.hud-pace.is-held .hud-pace-fill {
+  border-right-color: var(--white);
+}
+
+/* Under the strip: the note before the clock starts, or a stop notice. One at a time. */
+.hud-under {
+  width: 100%;
+  margin-top: 8px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+}
+
+.hud-under > * {
+  grid-area: 1 / 1;
+}
+
+.hud-note {
+  box-sizing: border-box;
+  height: 24px;
+  padding: 1px 10px 0;
+  background: var(--ink-plate);
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 200ms linear;
+}
+
+.hud-note.is-shown {
+  opacity: 1;
+}
+
+/* A notice takes the place of the note (being put back at a stop before the first move). */
+.hud-notice.is-shown + .hud-note {
+  opacity: 0;
+}
+
+/* Stop notice: in over 140 ms, out over 200 ms; the hold is timed by the HUD. */
+.hud-notice {
+  max-width: 100%;
+  height: 44px;
+  background: var(--ink-plate);
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  clip-path: inset(0 100% 0 0);
+  transition:
+    opacity 200ms linear,
+    visibility 0s linear 200ms,
+    clip-path 0s linear 200ms;
+}
+
+.hud-notice.is-shown {
+  opacity: 1;
+  visibility: visible;
+  clip-path: inset(0 0 0 0);
+  transition:
+    opacity 140ms linear,
+    clip-path var(--move) var(--ease);
+}
+
+.hud-notice-block {
+  position: relative;
+  box-sizing: border-box;
+  align-self: stretch;
+  flex: none;
+  min-width: 44px;
+  padding: 2px 10px 0;
+  background: var(--signal);
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.hud-notice-block.is-terminus::before,
+.hud-notice-block.is-terminus::after {
+  content: '';
+  box-sizing: border-box;
+  grid-area: 1 / 1;
+  border: 3px solid var(--white);
+  border-radius: 50%;
+}
+
+.hud-notice-block.is-terminus::before {
+  width: 24px;
+  height: 24px;
+}
+
+.hud-notice-block.is-terminus::after {
+  width: 10px;
+  height: 10px;
+}
+
+.hud-notice-name {
+  min-width: 0;
+  padding: 1px 14px 0;
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+}
+
+.hud-notice-split {
+  flex: none;
+  padding: 2px 14px 0 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* A stop with no name of its own: the block reads "STOP 04" and the time follows it directly. */
+.hud-notice-name[hidden] + .hud-notice-split {
+  padding-left: 14px;
+}
+
+.hud-chip {
+  box-sizing: border-box;
+  flex: none;
+  height: 28px;
+  margin-right: 8px;
+  padding: 2px 8px 0;
+  background: var(--paper);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.hud-chip.is-ahead {
+  background: var(--signal);
+  color: var(--white);
+}
+
+/* Control hints, bottom left: the lower line is where the player stands, the upper one is E. */
+.hud-hints {
+  position: absolute;
+  left: 24px;
+  bottom: 24px;
+  max-width: calc(100% - 48px);
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.hud-hint {
+  box-sizing: border-box;
+  max-width: 100%;
+  height: 40px;
+  padding: 0 14px 0 6px;
+  background: var(--ink-plate);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 200ms linear,
+    visibility 0s linear 200ms,
+    transform var(--move) var(--ease);
+}
+
+.hud-hint.is-shown {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 140ms linear,
+    transform var(--move) var(--ease);
+}
+
+/* With no hint below it, the E line takes the bottom place itself. */
+.hud-hints:not(.has-zone) > .hud-hint:last-child {
+  transform: translateY(46px);
+}
+
+.hud-hint-keys {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* "or" between two keys that do the same thing, on the dark plate of a hint. */
+.hud .key-or {
+  padding: 2px 2px 0;
+  color: var(--paper);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.hud .keycap {
+  min-width: 28px;
+  height: 28px;
+  padding: 2px 8px 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 15px;
+}
+
+/* Hints are a word or two; one too long for the window is cut short rather than let out of it. */
+.hud-hint-label {
+  min-width: 0;
+  padding-top: 2px;
+  overflow: hidden;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.hud.is-finished .hud-hints {
+  display: none;
+}
+
+/* ------------------------------------------------------------------ 5. Menu panel */
+
+.menu {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  --panel: clamp(360px, calc(34 * var(--vw)), 520px);
+  --pad: clamp(24px, calc(var(--panel) * 0.074), 36px);
+  --row: 56px;
+  /*
+   * The wordmark spans the column where the panel is tall enough, and is held smaller where it
+   * is not. --wordmark-em is its width per unit of font size, measured by the menu for whichever
+   * font of the stack is in use; the fallback suits the widest of them.
+   */
+  --column: calc(var(--panel) - 12px - 2 * var(--pad));
+  --wordmark: min(calc(var(--column) / var(--wordmark-em, 2.9)), calc(24 * var(--vh) - 62px));
+  /* What lies under the lettering; the skip is cut in this colour. */
+  --ground: var(--paper);
+}
+
+/* Pause: the scene stays visible under a veil of Ink. Clicks pass through it to the view. */
+.menu-veil {
+  position: absolute;
+  inset: 0;
+  background: var(--ink-veil);
+  animation: menu-fade var(--fade) linear both;
+}
+
+@keyframes menu-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/*
+ * The control hints stand where the pause panel opens. They wait for the run to go on, so that a
+ * long one cannot stick out from behind the panel.
+ */
+#ui:has(> .menu[data-screen='pause']) .hud-hints {
+  opacity: 0;
+}
+
+.menu-panel {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  box-sizing: border-box;
+  width: var(--panel);
+  border-right: 12px solid var(--signal);
+  background: var(--paper);
+  color: var(--ink);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink) transparent;
+  pointer-events: auto;
+  animation: panel-in var(--move-long) var(--ease) both;
+}
+
+@keyframes panel-in {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+.menu-view {
+  box-sizing: border-box;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  animation: view-in var(--move) var(--ease) both;
+}
+
+@keyframes view-in {
+  from {
+    transform: translateX(calc(-1.5 * var(--nudge)));
+  }
+}
+
+/* The brand block: label, wordmark, strip, tagline. */
+.brand {
+  padding: calc(5 * var(--vh)) var(--pad) calc(3.6 * var(--vh));
+}
+
+.brand-mark {
+  display: inline-flex;
+  flex-direction: column;
+  margin-top: calc(2.6 * var(--vh));
+  font-size: var(--wordmark);
+}
+
+/*
+ * SKIP over STOP, both rows set to the same width. Row height is cap height plus the gap between
+ * the rows, so the two words sit as one block.
+ */
+.wordmark {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-size: 1em;
+  font-weight: 700;
+  line-height: 0.86;
+}
+
+.wordmark-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.05em;
+  white-space: nowrap;
+}
+
+/*
+ * The skip: a band of the ground colour laid over each letter, 7 percent of the cap height thick
+ * and centred at 58 percent of it. It is an inline box placed from the baseline, so it lands in
+ * the same place whichever font of the stack is in use (0.7em stands in where `cap` is unknown).
+ */
+.wordmark-letter::after {
+  content: '';
+  display: inline-block;
+  width: 100%;
+  margin-left: -100%;
+  height: calc(0.07 * 0.7em);
+  height: 0.07cap;
+  vertical-align: calc(0.545 * 0.7em);
+  vertical-align: 0.545cap;
+  background: var(--ground);
+}
+
+/* The strip: stops on a line, alternately served and skipped. */
+.strip {
+  position: relative;
+  margin-top: 0.15em;
+  height: 0.13em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--signal);
+}
+
+.strip::before {
+  content: '';
+  position: absolute;
+  left: 0.06em;
+  right: 0.06em;
+  top: calc(50% - 0.017em);
+  height: 0.034em;
+  background: currentColor;
+}
+
+.strip-stop {
+  position: relative;
+  box-sizing: border-box;
+  width: 0.13em;
+  height: 0.13em;
+  border: 0.034em solid currentColor;
+  border-radius: 50%;
+  background: var(--ground);
+}
+
+.strip-stop.is-served {
+  background: currentColor;
+}
+
+.brand-tagline {
+  margin: calc(2.4 * var(--vh)) 0 0;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* Best time, pinned to the foot of the panel. */
+.best {
+  margin-top: auto;
+  padding: 18px var(--pad) 22px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.best-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.best-time {
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Head of the pause menu and of the sub-screens. */
+.view-head {
+  padding: calc(5 * var(--vh)) var(--pad) 22px;
+}
+
+.view-title {
+  margin: 12px 0 0;
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.view-head.is-pause .view-title {
+  font-size: 56px;
+}
+
+/*
+ * "0:31.42 / STOP 03 OF 09 / RISE". Every part carries a slash in a zone on its left, and
+ * the row of parts is shifted left by the width of that zone under a clip: the slash of whichever
+ * part starts a line falls outside it, so a wrapped line never begins or ends with a separator.
+ */
+.pause-line {
+  margin: 14px 0 0;
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  --slash: 24px;
+}
+
+.pause-parts {
+  margin-left: calc(-1 * var(--slash));
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+
+.pause-part {
+  position: relative;
+  padding-left: var(--slash);
+}
+
+.pause-part::before {
+  content: '/';
+  position: absolute;
+  left: 0;
+  width: var(--slash);
+  color: var(--ink-soft);
+  letter-spacing: 0;
+  text-align: center;
+}
+
+.pause-part.is-fixed {
+  white-space: nowrap;
+}
+
+/*
+ * The notice area of the pause menu. It is two lines tall whether it holds the standing hint or
+ * a message from the game, so the rows below never move when a message arrives.
+ */
+.menu-notice {
+  box-sizing: border-box;
+  min-height: 48px;
+  margin: 14px 0 0;
+  padding: 2px 12px 0;
+  border-left: 4px solid var(--ink-rule);
+  color: var(--ink-soft);
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.menu-notice.is-alert {
+  border-left-color: var(--signal);
+  background: var(--paper-press);
+  color: var(--ink);
+}
+
+/* ------------------------------------------------------------------ 6. Sign rows and their controls */
+
+.rows {
+  border-top: 1px solid var(--ink);
+}
+
+.row {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--row);
+  margin: 0;
+  padding: 0 var(--pad);
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  appearance: none;
+  outline: none;
+  transition: background-color var(--fade) linear;
+}
+
+/*
+ * The selected row: a bar grows in from the edge of the panel and the lettering steps aside.
+ * Selection follows :focus-within, which (unlike :focus) keeps matching while the browser window
+ * itself is not the active one, so the menu never looks abandoned.
+ */
+.row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: var(--ink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--move) var(--ease);
+}
+
+.row:focus-within {
+  background: var(--paper-press);
+}
+
+.row:focus-within::before {
+  transform: scaleX(1);
+}
+
+/* A setting steps aside whole, so its caption stays in line with its control. */
+.row-label,
+.row-setting > * {
+  transition: transform var(--move) var(--ease);
+}
+
+.row:focus-within > .row-label,
+.row-setting:focus-within > * {
+  transform: translateX(var(--nudge));
+}
+
+/*
+ * While the selection is moved by keys (the menu sets data-input), the selected row is also
+ * framed, so keyboard focus is unmistakable. A row under the pointer needs no second marker.
+ */
+.menu[data-input='keys'] .row:focus-within {
+  outline: 3px solid var(--ink);
+  outline-offset: -3px;
+}
+
+.row-label {
+  padding-top: 2px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* The primary action is route colour from edge to edge. */
+.row-primary,
+.row-primary:focus-within {
+  background: var(--signal);
+  color: var(--white);
+}
+
+.row-primary .row-label {
+  font-size: 20px;
+}
+
+.row-primary::before {
+  background: var(--white);
+}
+
+.menu[data-input='keys'] .row-primary:focus-within {
+  outline-color: var(--white);
+}
+
+/* End of an action row: a short line and a ring, the next stop along. It fills when selected. */
+.row-glyph {
+  position: relative;
+  flex: none;
+  width: 34px;
+  height: 12px;
+  margin-left: auto;
+}
+
+.row-glyph::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 11px;
+  top: 5px;
+  height: 2px;
+  background: currentColor;
+}
+
+.row-glyph::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 0;
+  box-sizing: border-box;
+  width: 12px;
+  height: 12px;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  transition: background-color var(--fade) linear;
+}
+
+.row:focus-within > .row-glyph::after {
+  background: currentColor;
+}
+
+.row > .keycap {
+  margin-left: auto;
+}
+
+.row > .keycap + .row-glyph {
+  margin-left: 0;
+}
+
+/* The way back points the other way: the ring leads. */
+.row-back .row-glyph {
+  order: -1;
+  margin-left: 0;
+}
+
+.row-back .row-glyph::before {
+  left: 11px;
+  right: 0;
+}
+
+.row-back .row-glyph::after {
+  left: 0;
+  right: auto;
+}
+
+/* A setting: caption and readout above, the control on its line below. */
+.row-setting {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 5px;
+  cursor: default;
+}
+
+.row-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.row-caption {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 14px;
+  text-transform: uppercase;
+}
+
+.row-value {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 14px;
+}
+
+/* Slider: a line with one stop that slides. The real range input lies over it, invisible. */
+.slider {
+  position: relative;
+  height: 20px;
+  --knob: 16px;
+  --t: 0;
+}
+
+.slider-line,
+.slider-fill,
+.slider-knob {
+  position: absolute;
+  pointer-events: none;
+}
+
+.slider-line {
+  left: 0;
+  right: 0;
+  top: 9px;
+  height: 2px;
+  background: var(--ink);
+}
+
+.slider-fill {
+  left: 0;
+  top: 8px;
+  width: calc(var(--knob) / 2 + var(--t) * (100% - var(--knob)));
+  height: 4px;
+  background: var(--signal);
+}
+
+.slider-knob {
+  left: calc(var(--t) * (100% - var(--knob)));
+  top: 2px;
+  width: var(--knob);
+  height: var(--knob);
+  border-radius: 50%;
+  background: var(--signal);
+}
+
+.slider-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  appearance: none;
+}
+
+.slider-input::-webkit-slider-thumb {
+  width: var(--knob);
+  height: 20px;
+  appearance: none;
+}
+
+.slider-input::-moz-range-thumb {
+  width: var(--knob);
+  height: 20px;
+  border: 0;
+}
+
+.menu[data-input='keys'] .slider-input:focus ~ .slider-knob {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* Stepper: one stop per value, named on the line. */
+.stepper {
+  height: 20px;
+  display: flex;
+  align-items: center;
+}
+
+.stepper-stop {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.stepper-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.stepper-dot {
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  transition:
+    background-color var(--fade) linear,
+    border-color var(--fade) linear;
+}
+
+.stepper-text {
+  padding-top: 1px;
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 14px;
+  text-transform: uppercase;
+}
+
+.stepper-input:checked + .stepper-dot {
+  border-color: var(--signal);
+  background: var(--signal);
+}
+
+.stepper-input:checked ~ .stepper-text {
+  color: var(--ink);
+}
+
+.menu[data-input='keys'] .stepper-input:focus + .stepper-dot {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.stepper-link {
+  flex: 1;
+  min-width: 10px;
+  height: 2px;
+  margin: 0 8px;
+  background: var(--ink);
+}
+
+/* Toggle: two stops and a knob that sits on one of them. */
+.toggle-state {
+  min-width: 28px;
+  margin-left: auto;
+  padding-top: 1px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+.toggle-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.toggle {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 16px;
+}
+
+.toggle::before,
+.toggle::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  box-sizing: border-box;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+}
+
+.toggle::before {
+  left: 2px;
+}
+
+.toggle::after {
+  right: 2px;
+}
+
+.toggle-line {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 7px;
+  height: 2px;
+  background: var(--ink);
+}
+
+.toggle-knob {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--ink);
+  transition:
+    transform var(--move) var(--ease),
+    background-color var(--fade) linear;
+}
+
+.toggle-input:checked ~ .toggle .toggle-knob {
+  background: var(--signal);
+  transform: translateX(28px);
+}
+
+.menu[data-input='keys'] .toggle-input:focus ~ .toggle .toggle-knob {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------ 7. Key to the line */
+
+.key-marks {
+  margin: 18px 0 0;
+  padding: 0 var(--pad);
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px 12px;
+}
+
+.key-mark {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+/* A square of route enamel with one white mark on it, as on the course. */
+.mark-tile {
+  display: block;
+  width: 44px;
+  height: 44px;
+  background: var(--signal);
+}
+
+.mark-tile svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.mark-paint {
+  fill: var(--white);
+}
+
+.mark-ring {
+  fill: none;
+  stroke: var(--white);
+}
+
+.key-mark-name {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.key-list {
+  margin: 18px 0 0;
+  padding: 14px var(--pad) 0;
+  border-top: 1px solid var(--ink);
+  display: grid;
+  gap: 5px;
+}
+
+.key-row {
+  display: grid;
+  grid-template-columns: minmax(118px, 38%) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+
+.key-caps {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.key-or {
+  color: var(--ink-soft);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.key-list dd {
+  margin: 0;
+  padding-top: 1px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.key-advice {
+  margin: 14px var(--pad) 22px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ink);
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+/* ------------------------------------------------------------------ 8. Finish screen */
+
+.finish {
+  position: absolute;
+  inset: 0;
+  color: var(--white);
+  pointer-events: auto;
+  --ground: var(--signal);
+}
+
+/* The route colour takes the whole screen: a circle of ink growing from the centre. */
+.finish-ground {
+  position: absolute;
+  inset: 0;
+  background: var(--signal);
+  animation: finish-wipe var(--wipe) var(--ease) both;
+}
+
+@keyframes finish-wipe {
+  from {
+    clip-path: circle(0% at 50% 50%);
+  }
+  to {
+    clip-path: circle(72% at 50% 50%);
+  }
+}
+
+.finish-scroll {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  display: grid;
+  scrollbar-width: thin;
+  scrollbar-color: var(--white) transparent;
+  animation: menu-fade var(--fade) linear calc(var(--wipe) * 0.8) both;
+}
+
+/* Auto margins centre the sheet while it fits and let it scroll from its top when it does not. */
+.finish-body {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1680px;
+  margin: auto;
+  padding: clamp(24px, calc(6 * var(--vh)), 72px) clamp(24px, calc(4.5 * var(--vw)), 88px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(372px, calc(36 * var(--vw)), 540px);
+  align-items: center;
+  gap: clamp(28px, calc(4 * var(--vw)), 72px);
+}
+
+.finish-lead {
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.finish-kicker {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.finish-title {
+  margin: 14px 0 0;
+  font-size: clamp(30px, calc(3.6 * var(--vw)), 60px);
+  font-size: clamp(30px, 7cqw, 60px);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+/* The completion time, as large as the column allows. */
+.finish-time {
+  margin: 0.06em 0 0 -0.03em;
+  font-size: min(15vw, calc(30 * var(--vh)), 280px);
+  font-size: min(28cqw, calc(30 * var(--vh)), 280px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.finish-time.is-long {
+  font-size: min(13vw, calc(30 * var(--vh)), 280px);
+  font-size: min(24.5cqw, calc(30 * var(--vh)), 280px);
+}
+
+/* The stamp of a new best: a slip of Paper printed in route colour. */
+.finish-stamp {
+  margin: 14px 0 0;
+  padding: 11px 16px 9px;
+  background: var(--paper);
+  color: var(--ink);
+  display: inline-flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  text-transform: uppercase;
+  animation: stamp-in var(--move) var(--ease) calc(var(--wipe) + 260ms) both;
+}
+
+.finish-stamp-main {
+  color: var(--signal);
+  font-size: 28px;
+  letter-spacing: 0.05em;
+}
+
+@keyframes stamp-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.finish-actions {
+  margin-top: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Sign rows again, standing alone on the route colour (so their lettering stays put). */
+.finish .row {
+  --nudge: 0px;
+  width: auto;
+  min-width: 150px;
+  min-height: 56px;
+  padding: 0 18px 0 22px;
+  border: 2px solid var(--white);
+  background: transparent;
+  color: var(--white);
+}
+
+.finish .row::before {
+  background: var(--white);
+}
+
+.finish .row-label {
+  font-size: 20px;
+}
+
+.finish .row-primary {
+  min-width: 232px;
+  border-color: var(--paper);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.finish .row-primary::before {
+  background: var(--ink);
+}
+
+.menu[data-input='keys'] .finish .row:focus-within {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* The timetable of the run: a Paper card. */
+.finish-card {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 24px 26px 14px;
+  background: var(--paper);
+  color: var(--ink);
+  --ground: var(--paper);
+}
+
+.finish-stats {
+  margin: 18px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 30px;
+}
+
+.stat dt {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.stat dd {
+  margin: 7px 0 0;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.stat.is-ahead dd {
+  color: var(--signal);
+}
+
+/* Every stop of the run down one line: served stops filled, skipped stops open. */
+.finish-stops {
+  margin: 20px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--ink);
+  list-style: none;
+}
+
+.finish-stop {
+  position: relative;
+  min-height: 38px;
+  padding-left: 28px;
+  border-bottom: 1px solid var(--ink-rule);
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto 68px;
+  align-items: center;
+  column-gap: 10px;
+}
+
+.finish-stop:last-child {
+  border-bottom: 0;
+}
+
+/* The line through the stops. */
+.finish-stop::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: -1px;
+  bottom: -1px;
+  width: 2px;
+  background: var(--signal);
+}
+
+.finish-stop:first-child::before {
+  top: 50%;
+}
+
+.finish-stop:last-child::before {
+  bottom: 50%;
+}
+
+.finish-stop::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: calc(50% - 7px);
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--signal);
+  border-radius: 50%;
+  background: var(--signal);
+}
+
+.finish-stop.is-skipped::after {
+  background: var(--paper);
+}
+
+.finish-stop.is-terminus::after {
+  left: -3px;
+  top: calc(50% - 10px);
+  width: 20px;
+  height: 20px;
+  outline: 3px solid var(--paper);
+  outline-offset: -6px;
+}
+
+.finish-stop-number {
+  padding-top: 1px;
+  color: var(--ink-soft);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* A long stop name takes a second line; it is never cut short. */
+.finish-stop-name {
+  min-width: 0;
+  padding: 5px 0 4px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  text-transform: uppercase;
+}
+
+.finish-stop.is-terminus .finish-stop-name {
+  grid-column: 1 / 3;
+}
+
+.finish-stop-time {
+  padding-top: 1px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.finish-stop.is-skipped .finish-stop-time {
+  color: var(--ink-soft);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.finish-stop .chip {
+  grid-column: 4;
+  justify-self: end;
+}
+
+/* ------------------------------------------------------------------ 9. Short and narrow windows */
+
+@media (max-height: 660px) {
+  .menu {
+    --row: 48px;
+    --wordmark: min(calc(var(--column) / var(--wordmark-em, 2.9)), calc(12 * var(--vh)));
+  }
+
+  .brand {
+    padding-top: 18px;
+    padding-bottom: 14px;
+  }
+
+  .brand-mark {
+    margin-top: 10px;
+  }
+
+  .brand-tagline {
+    margin-top: 10px;
+    font-size: 15px;
+  }
+
+  .best {
+    padding-top: 10px;
+    padding-bottom: 12px;
+  }
+
+  .best-time {
+    font-size: 28px;
+  }
+
+  .view-head {
+    padding-top: 18px;
+    padding-bottom: 14px;
+  }
+
+  .view-title {
+    margin-top: 10px;
+    font-size: 30px;
+  }
+
+  .view-head.is-pause .view-title {
+    font-size: 36px;
+  }
+
+  .pause-line,
+  .menu-notice {
+    margin-top: 10px;
+  }
+
+  .menu-notice {
+    min-height: 40px;
+  }
+
+  .row-setting {
+    gap: 3px;
+  }
+
+  .finish-title {
+    margin-top: 10px;
+  }
+
+  .finish-actions {
+    margin-top: 16px;
+  }
+
+  .finish .row {
+    min-height: 48px;
+  }
+
+  .finish-card {
+    padding: 16px 20px 8px;
+  }
+
+  .finish-stats {
+    margin-top: 12px;
+  }
+
+  .stat dd {
+    font-size: 26px;
+  }
+
+  .finish-stops {
+    margin-top: 12px;
+  }
+
+  .finish-stop {
+    min-height: 32px;
+  }
+
+  /* The key to the line closes up so that all of it fits a window 600 px tall. */
+  .key-marks {
+    margin-top: 12px;
+    row-gap: 6px;
+  }
+
+  .key-list {
+    margin-top: 12px;
+    padding-top: 10px;
+    gap: 3px;
+  }
+
+  .key-advice {
+    margin-top: 10px;
+    margin-bottom: 12px;
+    padding-top: 8px;
+  }
+}
+
+/*
+ * Shorter still: with rows and a heading this size the whole pause menu, and a timetable of nine
+ * stops, fit a window 500 px tall.
+ */
+@media (max-height: 540px) {
+  .menu {
+    --row: 44px;
+  }
+
+  .view-head {
+    padding-top: 12px;
+    padding-bottom: 10px;
+  }
+
+  .view-title {
+    margin-top: 8px;
+  }
+
+  .view-head.is-pause .view-title {
+    font-size: 28px;
+  }
+
+  .pause-line,
+  .menu-notice {
+    margin-top: 8px;
+  }
+
+  .finish-card {
+    padding: 12px 20px 6px;
+  }
+
+  .finish-stop {
+    min-height: 30px;
+  }
+}
+
+/* The panel is at its narrowest here: the key list tightens so that no action wraps. */
+@media (max-width: 1060px) {
+  .key-row {
+    grid-template-columns: 108px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .key-list dd {
+    font-size: 13px;
+    letter-spacing: 0.03em;
+  }
+}
+
+/*
+ * Too narrow for the clock and a stop notice to stand clear of the pause panel, which gives the
+ * time and the stop itself: the top of the in-run display waits for the run to go on.
+ */
+@media (max-width: 1279px) {
+  #ui:has(> .menu[data-screen='pause']) .hud-top {
+    opacity: 0;
+  }
+}
+
+/* Too narrow for two columns: the timetable goes under the time and the sheet scrolls. */
+@media (max-width: 760px) {
+  .finish-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ------------------------------------------------------------------ 10. Large displays */
+
+/*
+ * Above 1440p the whole overlay is magnified, so a 4K display shows the 1080p layout at twice
+ * the size instead of a postage stamp. The steps keep a 4 px grid on whole pixels. Viewport
+ * units are magnified along with everything else, hence the corrected --vw and --vh. A browser
+ * without `zoom` keeps the unmagnified layout, which is small there but complete.
+ */
+@supports (zoom: 2) {
+  @media (min-width: 2400px) and (min-height: 1350px) {
+    #ui {
+      zoom: 1.25;
+      --vw: 0.8vw;
+      --vh: 0.8vh;
+    }
+  }
+
+  @media (min-width: 2880px) and (min-height: 1620px) {
+    #ui {
+      zoom: 1.5;
+      --vw: calc(1vw / 1.5);
+      --vh: calc(1vh / 1.5);
+    }
+  }
+
+  @media (min-width: 3840px) and (min-height: 2160px) {
+    #ui {
+      zoom: 2;
+      --vw: 0.5vw;
+      --vh: 0.5vh;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ 11. Reduced motion */
+
+/*
+ * When the system asks for reduced motion, or camera motion is set to Off, nothing in the
+ * interface travels: moves become instant and only fades remain. The Reduced setting keeps the
+ * small moves but drops the full-screen wipe.
+ */
+@media (prefers-reduced-motion: reduce) {
+  #ui {
+    --move: 0ms;
+    --move-long: 0ms;
+    --wipe: 0ms;
+    --nudge: 0px;
+    --pulse: paused;
+  }
+}
+
+#ui[data-motion='off'] {
+  --move: 0ms;
+  --move-long: 0ms;
+  --wipe: 0ms;
+  --nudge: 0px;
+  --pulse: paused;
+}
+
+#ui[data-motion='reduced'] {
+  --wipe: 0ms;
+}

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "slug": "fable52-max-ultracode",
+  "title": "SKIPSTOP",
+  "blurb": "Skip the streets, stop the clock: a magenta transit line run across pale green rooftops",
+  "model": {
+    "family": "Fable 5.2",
+    "id": "claude-fable-5-2",
+    "provider": "claudeAgent",
+    "effort": "max-ultracode"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-23T12:36:55.435Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "SKIPSTOP: original transit-line theme in magenta, pale green and bone. Clean console. The first bar needs E or Space to vault; real key presses clear it and the slide after it. The model's own scripted playthrough of the production build finishes in 54.8 s."
+  },
+  "fixRounds": [],
+  "notes": ""
+}
