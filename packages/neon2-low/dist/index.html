@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SKYLINE STRIDE — First-Person Rooftop Parkour</title>
+    <script type="module" crossorigin src="./assets/index-jsVJWejw.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Dr7rZUzE.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- In-Game HUD -->
+      <div id="hud" class="hidden">
+        <div id="crosshair">
+          <span class="dot"></span>
+        </div>
+
+        <div id="hud-top-left">
+          <div id="timer-label">TIME</div>
+          <div id="timer-value">00:00.00</div>
+          <div id="section-label">SECTION 1 — ROOFTOP START</div>
+        </div>
+
+        <div id="hud-top-right">
+          <div id="speed-value">0.0</div>
+          <div id="speed-unit">M/S</div>
+          <div id="state-badge">READY</div>
+        </div>
+
+        <div id="checkpoint-toast" class="hidden">CHECKPOINT REACHED</div>
+
+        <div id="hint-banner" class="hidden">
+          <span id="hint-text"></span>
+        </div>
+
+        <div id="hud-bottom-left">
+          <span><kbd>R</kbd> Checkpoint</span>
+          <span><kbd>ESC</kbd> Pause</span>
+        </div>
+      </div>
+
+      <!-- Main Menu -->
+      <div id="main-menu" class="overlay">
+        <div class="menu-card">
+          <div class="brand-accent"></div>
+          <h1 class="game-title">SKYLINE <span>STRIDE</span></h1>
+          <p class="game-subtitle">HIGH-ALTITUDE ROOFTOP PARKOUR</p>
+
+          <div class="menu-actions">
+            <button id="btn-start" class="btn btn-primary">START RUN</button>
+            <button id="btn-controls" class="btn btn-secondary">CONTROLS</button>
+          </div>
+
+          <div class="settings-panel">
+            <div class="setting-row">
+              <label for="sensitivity-slider">Mouse Sensitivity</label>
+              <div class="setting-control">
+                <input
+                  id="sensitivity-slider"
+                  type="range"
+                  min="0.2"
+                  max="2.5"
+                  step="0.05"
+                  value="1.0"
+                />
+                <span id="sensitivity-value">1.00</span>
+              </div>
+            </div>
+            <div class="setting-row">
+              <label for="reduced-motion-toggle">Reduce Camera Motion</label>
+              <input id="reduced-motion-toggle" type="checkbox" />
+            </div>
+          </div>
+
+          <div id="best-time-menu" class="best-time-tag hidden">
+            BEST TIME: <span id="best-time-menu-val">--:--.--</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls Modal -->
+      <div id="controls-modal" class="overlay hidden">
+        <div class="menu-card controls-card">
+          <div class="brand-accent"></div>
+          <h2>CONTROLS</h2>
+          <div class="controls-grid">
+            <div class="ctrl-row"><kbd>W A S D</kbd><span>Move</span></div>
+            <div class="ctrl-row"><kbd>MOUSE</kbd><span>Look Around</span></div>
+            <div class="ctrl-row"><kbd>SHIFT</kbd><span>Sprint</span></div>
+            <div class="ctrl-row"><kbd>SPACE</kbd><span>Jump / Wall-Jump</span></div>
+            <div class="ctrl-row"><kbd>CTRL / C</kbd><span>Slide (while moving)</span></div>
+            <div class="ctrl-row"><kbd>E</kbd><span>Vault Low Obstacles</span></div>
+            <div class="ctrl-row"><kbd>R</kbd><span>Restart from Checkpoint</span></div>
+            <div class="ctrl-row"><kbd>ESC</kbd><span>Pause / Unlock Mouse</span></div>
+          </div>
+          <p class="controls-tip">
+            Follow the <strong>signal red</strong> ramps, vents, walls, and markers across the rooftops.
+            Jump into marked walls at speed to wall-run, and press Space to launch off.
+          </p>
+          <button id="btn-controls-back" class="btn btn-primary">BACK</button>
+        </div>
+      </div>
+
+      <!-- Pause Menu -->
+      <div id="pause-menu" class="overlay hidden">
+        <div class="menu-card">
+          <div class="brand-accent"></div>
+          <h2>PAUSED</h2>
+          <div class="menu-actions">
+            <button id="btn-resume" class="btn btn-primary">RESUME</button>
+            <button id="btn-restart-checkpoint" class="btn btn-secondary">LAST CHECKPOINT</button>
+            <button id="btn-restart-level" class="btn btn-secondary">RESTART LEVEL</button>
+            <button id="btn-pause-controls" class="btn btn-secondary">CONTROLS</button>
+          </div>
+          <div class="settings-panel">
+            <div class="setting-row">
+              <label for="pause-sensitivity-slider">Mouse Sensitivity</label>
+              <div class="setting-control">
+                <input
+                  id="pause-sensitivity-slider"
+                  type="range"
+                  min="0.2"
+                  max="2.5"
+                  step="0.05"
+                  value="1.0"
+                />
+                <span id="pause-sensitivity-value">1.00</span>
+              </div>
+            </div>
+            <div class="setting-row">
+              <label for="pause-reduced-motion-toggle">Reduce Camera Motion</label>
+              <input id="pause-reduced-motion-toggle" type="checkbox" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Finish Screen -->
+      <div id="finish-screen" class="overlay hidden">
+        <div class="menu-card finish-card">
+          <div class="brand-accent"></div>
+          <div class="finish-kicker">COURSE CLEARED</div>
+          <h2>LEVEL COMPLETE</h2>
+          <div class="finish-stats">
+            <div class="stat-box">
+              <div class="stat-label">COMPLETION TIME</div>
+              <div id="finish-time" class="stat-value">00:00.00</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">BEST TIME</div>
+              <div id="finish-best-time" class="stat-value">00:00.00</div>
+            </div>
+          </div>
+          <div id="new-record-badge" class="new-record hidden">NEW PERSONAL BEST</div>
+          <div class="menu-actions">
+            <button id="btn-finish-restart" class="btn btn-primary">RUN AGAIN</button>
+            <button id="btn-finish-menu" class="btn btn-secondary">MAIN MENU</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </body>
+</html>

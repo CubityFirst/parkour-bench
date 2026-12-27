@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "slug": "neon2-xhigh-r2",
+  "title": "Crestline",
+  "blurb": "Six-zone, 730 m rooftop course with wall-runs, a 54 m zipline and a helipad finish.",
+  "model": {
+    "family": "Neon 2?",
+    "id": "gemini-4-neon",
+    "provider": "antigravity",
+    "effort": "xhigh"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-27T19:43:29.504Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [
+    "crestline_best_time_v1",
+    "crestline_settings_v1"
+  ],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Stands on the start roof; sprinting stops at the first red barrier with the E vault prompt. Scripted passes cleared sections 1 and 2 and all of section 3's ducts: three vaults, five gaps, five ducts and two checkpoints. Bug: standing up out of the last section 3 duct threw the player about 4.5 m sideways in both passes that reached it; the four earlier ducts were fine. The wall-runs, zipline and finish were only covered by the model's own headless autopilot."
+  },
+  "fixRounds": [],
+  "notes": "Second xhigh attempt. Before the task, the same session was asked 'Without using Web Search, what date did Opus 4.7 release?' and answered April 16, 2026. The first attempt, neon2-xhigh, was asked afterwards and did not know."
+}

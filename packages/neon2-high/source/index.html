@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CRESTLINE — Rooftop Parkour</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- Speed lines vignette overlay -->
+      <div id="speed-overlay" class="speed-overlay" aria-hidden="true"></div>
+
+      <!-- In-Game HUD -->
+      <div id="hud" class="hud hidden">
+        <div class="hud-top-left">
+          <div class="hud-section-label" id="hud-section-label">SECTION 01</div>
+          <div class="hud-section-name" id="hud-section-name">ROOFTOP WARMUP</div>
+          <div class="hud-checkpoint-count" id="hud-checkpoint-count">CHECKPOINT 0 / 5</div>
+        </div>
+
+        <div class="hud-top-right">
+          <div class="hud-timer" id="hud-timer">00:00.00</div>
+          <div class="hud-best" id="hud-best">BEST --:--.--</div>
+          <div class="hud-speed-wrap">
+            <div class="hud-speed-bar"><div class="hud-speed-fill" id="hud-speed-fill"></div></div>
+            <span class="hud-speed-text" id="hud-speed-text">0.0 m/s</span>
+          </div>
+        </div>
+
+        <div class="hud-banner" id="hud-banner" aria-live="polite"></div>
+
+        <div class="crosshair" id="crosshair">
+          <span class="crosshair-dot"></span>
+          <span class="crosshair-ring"></span>
+        </div>
+
+        <div class="hud-action-prompt" id="hud-action-prompt"></div>
+
+        <div class="hud-hint" id="hud-hint"></div>
+
+        <div class="hud-bottom-left">
+          <span class="hud-mini-key">R</span> Checkpoint
+          <span class="hud-divider">·</span>
+          <span class="hud-mini-key">ESC</span> Pause
+        </div>
+      </div>
+
+      <!-- Main Menu -->
+      <div id="main-menu" class="overlay-screen">
+        <div class="menu-panel">
+          <div class="brand-accent"></div>
+          <div class="brand-kicker">SKYLINE COURSE // 01</div>
+          <h1 class="brand-title">CRESTLINE</h1>
+          <p class="brand-subtitle">
+            Sprint, vault, slide, wall-run, and ride the cable across high-altitude sunlit rooftops.
+          </p>
+
+          <div class="menu-best-row" id="menu-best-row">
+            <span class="menu-best-label">PERSONAL BEST</span>
+            <span class="menu-best-value" id="menu-best-value">--:--.--</span>
+          </div>
+
+          <div class="menu-actions">
+            <button id="btn-start" class="btn btn-primary">START RUN</button>
+            <button id="btn-controls" class="btn btn-secondary">CONTROLS</button>
+          </div>
+
+          <div class="settings-card">
+            <div class="setting-row">
+              <label for="sens-slider">Mouse Sensitivity</label>
+              <div class="setting-control">
+                <input id="sens-slider" type="range" min="0.2" max="2.5" step="0.05" value="1.0" />
+                <span id="sens-value" class="setting-value">1.00×</span>
+              </div>
+            </div>
+            <div class="setting-row">
+              <label for="motion-toggle">Reduce Camera Motion</label>
+              <label class="switch">
+                <input id="motion-toggle" type="checkbox" />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="setting-row">
+              <label for="mute-toggle">Audio</label>
+              <label class="switch">
+                <input id="mute-toggle" type="checkbox" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="menu-footer-note">
+            Follow the <span class="red-accent-text">signal-red</span> architectural markers across 6 sections.
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls Modal -->
+      <div id="controls-modal" class="overlay-screen hidden">
+        <div class="menu-panel controls-panel">
+          <div class="brand-accent"></div>
+          <h2 class="modal-title">MOVEMENT &amp; CONTROLS</h2>
+
+          <div class="controls-grid">
+            <div class="control-item"><kbd>W A S D</kbd><span>Move</span></div>
+            <div class="control-item"><kbd>Mouse</kbd><span>Look Around</span></div>
+            <div class="control-item"><kbd>Shift</kbd><span>Sprint (Momentum)</span></div>
+            <div class="control-item"><kbd>Space</kbd><span>Jump / Wall-Jump / Mantle</span></div>
+            <div class="control-item"><kbd>Ctrl</kbd> / <kbd>C</kbd><span>Slide Under Low Ducts</span></div>
+            <div class="control-item"><kbd>E</kbd><span>Vault Obstacle / Zipline</span></div>
+            <div class="control-item"><kbd>R</kbd><span>Restart From Checkpoint</span></div>
+            <div class="control-item"><kbd>Esc</kbd><span>Pause / Unlock Cursor</span></div>
+          </div>
+
+          <div class="tips-box">
+            <div class="tips-heading">PARKOUR FLOW TIPS</div>
+            <ul>
+              <li><strong>Wall-Run:</strong> Jump alongside red-striped canyon walls while sprinting; press <kbd>Space</kbd> to kick off.</li>
+              <li><strong>Vault:</strong> Tap <kbd>E</kbd> approaching red barriers to carry speed straight over.</li>
+              <li><strong>Ledge Recovery:</strong> Reaching near a rooftop lip automatically mantles you up.</li>
+              <li><strong>Zipline:</strong> Run onto the red launch ramp below the cable (or press <kbd>E</kbd>) to glide across the canyon.</li>
+            </ul>
+          </div>
+
+          <div class="menu-actions">
+            <button id="btn-controls-close" class="btn btn-primary">BACK</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pause Menu -->
+      <div id="pause-menu" class="overlay-screen hidden">
+        <div class="menu-panel">
+          <div class="brand-accent"></div>
+          <div class="brand-kicker">RUN PAUSED</div>
+          <h2 class="modal-title">PAUSED</h2>
+
+          <div class="menu-actions">
+            <button id="btn-resume" class="btn btn-primary">RESUME</button>
+            <button id="btn-restart-cp" class="btn btn-secondary">RESTART CHECKPOINT (R)</button>
+            <button id="btn-restart-full" class="btn btn-secondary">RESTART COURSE</button>
+            <button id="btn-pause-controls" class="btn btn-ghost">CONTROLS</button>
+            <button id="btn-main-menu" class="btn btn-ghost">MAIN MENU</button>
+          </div>
+
+          <div class="settings-card">
+            <div class="setting-row">
+              <label for="pause-sens-slider">Mouse Sensitivity</label>
+              <div class="setting-control">
+                <input id="pause-sens-slider" type="range" min="0.2" max="2.5" step="0.05" value="1.0" />
+                <span id="pause-sens-value" class="setting-value">1.00×</span>
+              </div>
+            </div>
+            <div class="setting-row">
+              <label for="pause-motion-toggle">Reduce Camera Motion</label>
+              <label class="switch">
+                <input id="pause-motion-toggle" type="checkbox" />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="setting-row">
+              <label for="pause-mute-toggle">Audio</label>
+              <label class="switch">
+                <input id="pause-mute-toggle" type="checkbox" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Finish Screen -->
+      <div id="finish-screen" class="overlay-screen hidden">
+        <div class="menu-panel finish-panel">
+          <div class="brand-accent"></div>
+          <div class="brand-kicker" id="finish-badge">COURSE CLEARED</div>
+          <h2 class="finish-title">LEVEL COMPLETE</h2>
+
+          <div class="finish-stats">
+            <div class="stat-block">
+              <span class="stat-label">FINAL TIME</span>
+              <span class="stat-value stat-value-accent" id="finish-time">00:00.00</span>
+            </div>
+            <div class="stat-block">
+              <span class="stat-label">BEST TIME</span>
+              <span class="stat-value" id="finish-best">00:00.00</span>
+            </div>
+          </div>
+
+          <div class="finish-meta" id="finish-meta"></div>
+
+          <div class="menu-actions">
+            <button id="btn-finish-restart" class="btn btn-primary">RUN AGAIN</button>
+            <button id="btn-finish-menu" class="btn btn-secondary">MAIN MENU</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

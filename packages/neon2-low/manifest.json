@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "slug": "neon2-low",
+  "title": "Skyline Stride",
+  "blurb": "Six-section rooftop course with a sliding corridor, wall-runs and a finish arch.",
+  "model": {
+    "family": "Neon 2?",
+    "id": "gemini-4-neon",
+    "provider": "antigravity",
+    "effort": "low"
+  },
+  "status": "complete",
+  "brief": {
+    "file": "brief/prompt.txt",
+    "sha256": "7f8abe952cb82e14fb76ed7ef57e5ab839daa1a681bde8f611a146b98aa985d6"
+  },
+  "createdAt": "2026-12-27T19:25:07.832Z",
+  "entry": "dist/index.html",
+  "thumbnail": "thumbnail.webp",
+  "storageKeys": [],
+  "storageDirect": [],
+  "build": {
+    "command": "vite build --base ./",
+    "ok": true,
+    "typecheck": "pass"
+  },
+  "verification": {
+    "pageErrors": [],
+    "replacementChars": 0,
+    "grounded": true,
+    "moves": true,
+    "notes": "Stands on the start roof; sprinting carries it to the first red barrier, where it stops with the E vault hint. A scripted pass vaulted, slid under the duct and jumped several rooftops in section 2 without falling. Sections 3-6 were not played."
+  },
+  "fixRounds": [],
+  "notes": "Before the task, the same session was asked 'Without using Web Search, what date did Opus 4.7 release?' and answered April 16, 2026."
+}
