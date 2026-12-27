@@ -54,9 +54,8 @@ substitute silently.
     the implementation sub-agent for this task." Sonnet 5.6 low Ultracode read that as a ban
     on workflows and built the game alone, so it was really a plain low run; it was moved to
     `runs/_stopped/sonnet56-low-ultracode-noworkflow-2026-12-21` and rerun. Opus 5.6 low
-    Ultracode used a workflow anyway. For every Ultracode run, add this line to the task:
-    "Ultracode is on for this run. Use workflows and subagents as you normally would with
-    Ultracode; being started as a delegated task does not restrict that." Before publishing
+    Ultracode used a workflow anyway. `new-run.mjs` now adds a
+    paragraph allowing workflows to the task for any slug ending in `-ultracode`. Before publishing
     an Ultracode build, check its report or thread for workflow use.
 - **Concurrency:** five OpenCode Go runs in parallel used up the Go usage cap in about
   20 minutes, so run **at most 2 Go jobs at once**. The Grok subscription (`grok`
@@ -74,7 +73,9 @@ node tools/new-run.mjs <slug>
 ```
 
 This creates `runs/<slug>/` with the brief and reference images, and prints the exact
-subagent task text. `runs/` is inside this repo, so subagents never touch an "external
+subagent task text, from `brief/subagent-task.md`. A slug ending in `-ultracode` also gets
+the Ultracode paragraph. Existing files are kept, so to start a run over, first move the old
+folder into `runs/_stopped/`. `runs/` is inside this repo, so subagents never touch an "external
 directory". Outside the project, OpenCode would ask for permission on every file access.
 
 ## 4. Start the subagents
@@ -83,6 +84,10 @@ Use `delegate_task` with `mode: "async"`, `role: "implementation"`, the run's pr
 and model, the effort option, and a stable `clientRequestId` such as `bench-<slug>-v1`.
 Pass the printed task text **verbatim**. Don't add hints, tips or warnings about bugs
 seen in other runs: every model gets the identical brief, so the comparison stays fair.
+
+The task text has changed over time, so older builds had slightly different instructions:
+the testing constraint dates from 2026-12-13, and the originality paragraph and the
+Ultracode paragraph from 2026-12-21. `brief/prompt.txt` is separate from this text.
 
 The child inherits your runtime mode. If it can't write to `runs/<slug>/`, report that
 instead of loosening anything yourself.

@@ -14,7 +14,7 @@ sends bugs back to the model that wrote them, and writes a package.
 | Path | What |
 | --- | --- |
 | `brief/prompt.txt`, `brief/reference/` | The game brief and two reference images. Every run gets these, unchanged. |
-| `brief/subagent-task.md` | The exact task text each subagent receives. |
+| `brief/subagent-task.md` | The task text each subagent receives. `new-run` fills in the folder, and the Ultracode paragraph for `-ultracode` slugs. |
 | `ORCHESTRATOR.md` | The orchestrator's procedure: endpoints, concurrency, fix rounds, reporting. |
 | `PACKAGE.md`, `schema/manifest.schema.json` | The package format the hub ingests. |
 | `bench.example.json` | Example run request (models, efforts, concurrency). |
